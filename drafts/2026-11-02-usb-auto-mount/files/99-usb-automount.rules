@@ -1,0 +1,21 @@
+# /etc/udev/rules.d/99-usb-automount.rules
+#
+# 作用：U 盘（含移动硬盘）分区出现时，请求 systemd 拉起 usb-automount@.service 完成挂载。
+#
+# 为什么不在 udev 里直接 RUN+="/bin/mount ..."：
+#   systemd-udevd.service 带 PrivateMounts=yes，udev 的 event worker 跑在私有挂载命名空间里，
+#   在里面执行 mount 不会传播到主机命名空间——设备和挂载点看上去"什么都没发生"。
+#   因此这里只负责"发请求"，真正 mount 的动作交给 systemd 的 service 做。
+#
+# 匹配顺序说明：本文件按字母序在 60-persistent-storage.rules 之后执行，
+# 此时 ID_BUS / ID_FS_TYPE / ID_FS_LABEL 已由 blkid、usb_id 两个 builtin 填好。
+# 分区设备本身不带 ID_BUS，需要用 IMPORT{parent} 从父设备（整盘）继承。
+
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", \
+    IMPORT{parent}="ID_BUS", ENV{ID_BUS}=="usb", ENV{ID_FS_TYPE}!="", \
+    TAG+="systemd", ENV{SYSTEMD_WANTS}+="usb-automount@%k.service"
+
+# 兼容"整盘直接格式化"的 U 盘（无分区表，superfloppy 格式）
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", \
+    ENV{ID_BUS}=="usb", ENV{ID_FS_TYPE}!="", \
+    TAG+="systemd", ENV{SYSTEMD_WANTS}+="usb-automount@%k.service"

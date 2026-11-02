@@ -1,0 +1,25 @@
+# /etc/systemd/system/usb-automount@.service
+#
+# 模板服务：@ 后面是内核设备名（如 sda1），由 udev 规则通过 SYSTEMD_WANTS 拉起。
+#
+# BindsTo=dev-%i.device 是关键：
+#   把服务的生命周期绑到设备单元上，设备从内核消失（拔出 / 驱动 unbind）时，
+#   systemd 会自动停掉本服务，从而触发 ExecStop 完成卸载——
+#   不需要再单独写一条 ACTION=="remove" 的 udev 规则，也不会漏掉异常掉线的情况。
+
+[Unit]
+Description=U 盘自动挂载 /dev/%I
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/usb-automount mount %i
+ExecStop=/usr/local/sbin/usb-automount umount %i
+# mount 卡住（介质损坏、FUSE 无响应）时不要无限等待，避免拖住 systemd 关机流程
+TimeoutStartSec=30
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
