@@ -1,0 +1,9 @@
+# 工作记忆目录（会话状态，不属于内容资产）
+.workbuddy/
+
+# 系统与临时文件
+Thumbs.db
+.DS_Store
+desktop.ini
+*.tmp
+*~
