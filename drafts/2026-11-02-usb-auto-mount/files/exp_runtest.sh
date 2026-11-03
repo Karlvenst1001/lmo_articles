@@ -2,6 +2,8 @@
 # exp_runtest.sh — 验证：udev RUN+= 里执行的 mount 是否对主机可见
 # 原理：systemd-udevd.service 带 PrivateMounts=yes，event worker 在私有挂载命名空间运行。
 # 若 mount 真的对主机可见，/media/runtest 会出现在 /proc/mounts；反之只有 worker 自己"挂成功"。
+# 注意：默认配置下 mount 往往先被 seccomp 挡掉（rc=32），看不到命名空间那一层；
+#       要分层验证请用 exp_worker_caps.sh。
 set -u
 
 RULE=/etc/udev/rules.d/98-exp-runmount-test.rules
@@ -31,10 +33,11 @@ if grep -q "runtest" /proc/mounts; then
     grep runtest /proc/mounts
     echo "结论：主机可见（假设被推翻）"
 elif grep -q "mount_rc=32" "$LOG" 2>/dev/null; then
-    echo "结论：RUN+= 里的 mount 直接被拒绝（rc=32, permission denied）。"
-    echo "原因：systemd 243 起 udev event worker 不再持有 CAP_SYS_ADMIN，"
-    echo "且 systemd-udevd 带 PrivateMounts=yes —— 就算 caps 被放开，"
-    echo "worker 里的挂载也只存在于私有命名空间，主机同样看不到。"
+    echo "结论：RUN+= 里的 mount 被拒绝（rc=32, permission denied）。"
+    echo "第一道拦截是 seccomp：systemd-udevd 的 SystemCallFilter=@system-service"
+    echo "白名单里不含 mount/umount2（被拦时内核返回 EPERM）。"
+    echo "第二道是 PrivateMounts=yes 的私有挂载命名空间 —— 即使放开 seccomp，"
+    echo "worker 里的挂载也不会传播到主机。分层验证见 exp_worker_caps.sh。"
 else
     echo "结论：worker 内 mount 成功但主机不可见 —— PrivateMounts 隔离坐实"
 fi

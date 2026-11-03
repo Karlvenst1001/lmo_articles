@@ -34,9 +34,15 @@ XFCE 自动挂载链路：thunar-volman → gvfs-udisks2-volume-monitor → udis
 2. **--automount=yes 是惰性 autofs**：插盘后不真正挂载，要等有进程"踩进" /media/usb0 才触发
    （journal 实录：访问后出现 "Mounting /media/usb0..." → "Mounted /media/usb0"）。
    所以 lsblk/df 平时看不到挂载点 → 用户体感"没挂载"
-3. **ext 分支在 RUN+= 里直接 mount**：udev event worker 无 CAP_SYS_ADMIN（systemd 243 起）
-   + systemd-udevd 带 PrivateMounts=yes。实测 exp_runtest.sh：mount 返回 rc=32 permission denied，
-   主机 /proc/mounts 无任何痕迹
+3. **ext 分支在 RUN+= 里直接 mount**：实测 rc=32 permission denied。
+   2026-11-03 分层复测（`files/exp_worker_caps.sh`）修正了此前的判断：
+   - worker **有** cap_sys_admin（CapEff=0x1f7fdffffff），不是能力问题；
+   - 第一道拦截是 seccomp：`SystemCallFilter=@system-service @module @raw-io bpf`，
+     白名单里没有 mount/umount2（`systemctl show systemd-udevd -p SystemCallFilter | tr ' ' '\n' | grep -cxE 'mount|umount2'` → 0）；
+     tmpfs、bind 挂载同样 rc=32，证明与块设备权限无关；
+   - 第二道是命名空间：drop-in 置空 SystemCallFilter 后三个测试全 rc=0，
+     但主机 /proc/mounts 无记录（worker mnt ns 4026533382 ≠ host 4026531841，PrivateMounts=yes）。
+   结论：两层叠加，RUN+ 里做挂载无成功路径。此前"systemd 243 起剥 CAP_SYS_ADMIN"的说法不成立，已从文章删除。
 
 ## 我们的方案（files/ 目录）
 - `99-usb-automount.rules`：匹配 ENV{ID_BUS}=="usb"（分区用 IMPORT{parent} 从父设备继承），
@@ -59,6 +65,10 @@ XFCE 自动挂载链路：thunar-volman → gvfs-udisks2-volume-monitor → udis
 | 6 | authorized=1 重新插入 | 4 秒内重新挂到同一目录 |
 | 7 | 停用厂商规则后独立运行 | 再次拔插正常，/media/usb0 不再生成 |
 | 8 | 日志去重（log 只走 logger） | 通过 |
+| 9 | udev worker 分层诊断（2026-11-03） | worker 有 cap_sys_admin；mount/tmpfs/bind 全 rc=32（seccomp）；放开 seccomp 后 rc=0 但主机不可见（PrivateMounts） |
+| 10 | udisks2 方案体量（apt -s 模拟） | 38 个包、Installed-Size 合计约 12 MB；出厂镜像 apt 索引为空，update 下载 51.5 MB |
+| 11 | eMMC 是否会被误挂 | `mmcblk0` 无 ID_BUS 属性，不匹配规则 |
+| 12 | 换 USB 口后挂载点 | 跟 UUID 走，路径不变（sda1/sdb1 互换后仍分别挂 7096-5 / 9B25-C） |
 
 journal 关键证据行：
 ```
