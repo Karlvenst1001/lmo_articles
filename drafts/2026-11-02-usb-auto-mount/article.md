@@ -170,24 +170,30 @@ systemd[1]: media-usb0.automount: Got automount request for /media/usb0, trigger
 
 `RUN+=` 里的命令由 udev 的 event worker 执行。**很多资料（包括我最初的判断）会说"udev worker 没有 `CAP_SYS_ADMIN`，所以 mount 失败"——实测下来这个说法是错的**，至少在这台机器的 systemd 249 上不成立：worker 里 `cap_sys_admin` 明明在。
 
-真正的原因得测。写个诊断脚本，让 worker 把自己的现场打到文件里（`files/exp_worker_caps.sh`，由一条临时 udev 规则触发）：
+真正的原因得测。写个诊断脚本（`files/exp_worker_caps.sh`），让 worker 把自己的现场打到文件里。脚本自包含，一条命令跑完全程——它自己造 loop 测试设备、自己挂临时 udev 规则（规则里的 `KERNEL` 自动匹配实际分配到的 loop 名）、触发 add 事件、打印 worker 现场，最后自动清理：
 
 ```bash
 # 目标板，root
-# 1. 造一个 loop 设备
-dd if=/dev/zero of=/tmp/cap.img bs=1M count=20 status=none
-mkfs.ext4 -q -L CAPTEST /tmp/cap.img
-losetup -f --show /tmp/cap.img          # 假设输出 /dev/loop2
-
-# 2. 挂一条临时规则，让 worker 执行诊断脚本
-echo 'ACTION=="add", KERNEL=="loop2", RUN+="/bin/sh /tmp/capdump.sh /dev/%k"' \
-    > /etc/udev/rules.d/97-capdump.rules
-udevadm control --reload-rules
-udevadm trigger --action=add --sysname-match=loop2
-sleep 2 && cat /tmp/capdump.txt
+$ sudo sh exp_worker_caps.sh
+[1/4] 造 loop 测试设备
+      实际设备: /dev/loop0（规则将使用 KERNEL=="loop0"）
+[2/4] 写 worker 现场采集脚本 + 临时 udev 规则
+[3/4] 触发 add 事件，等 worker 执行
+[4/4] worker 眼里看到的世界（/tmp/capdump.txt）
+================================================
 ```
 
-worker 眼里看到的世界：
+**两个实现细节说一下**，自己动手写这类脚本时容易踩：
+
+- **规则里的 `KERNEL` 必须等于 `losetup` 实际分配的名字**（可能是 `loop0` 也可能是 `loop2`），硬编码示例里的名字直接抄会匹配不上；
+- **udev 的 `RUN+=` 执行失败是静默的**——worker 执行不了脚本、脚本不存在，都不会报错给用户，只进 journal。如果 `/tmp/capdump.txt` 没生成，第一反应应该是：
+
+```bash
+# 目标板
+$ journalctl -t systemd-udevd -n 20 --no-pager
+```
+
+脚本打印出来的现场如下：
 
 ```
 == 身份/能力 ==
