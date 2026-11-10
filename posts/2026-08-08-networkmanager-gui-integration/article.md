@@ -6,7 +6,7 @@ updated: 2026-10-23
 product: "EASY-EAI-Monster"
 labels: [文件系统, 环境搭建, ETHERNET, 配置兼容]
 status: published
-views: 104
+views: 113
 likes: 0
 images: 5
 source: https://developer.easy-eai.com/othersInfo/410

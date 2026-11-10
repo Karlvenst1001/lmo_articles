@@ -6,7 +6,7 @@ updated: 2026-08-04
 product: "EASY-EAI-Monster"
 labels: [驱动, 算法, 配置兼容]
 status: published
-views: 89
+views: 95
 likes: 0
 images: 7
 source: https://developer.easy-eai.com/othersInfo/410

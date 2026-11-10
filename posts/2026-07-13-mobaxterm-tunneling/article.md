@@ -6,7 +6,7 @@ updated: 2026-08-07
 product: "EASY-EAI-Orin-Nano"
 labels: [环境搭建, 配置兼容]
 status: published
-views: 213
+views: 228
 likes: 1
 images: 7
 source: https://developer.easy-eai.com/othersInfo/410

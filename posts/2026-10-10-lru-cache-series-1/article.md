@@ -6,7 +6,7 @@ updated: 2026-10-15
 product: "EASY-EAI-Nano-TB"
 labels: [算法, 应用开发]
 status: published
-views: 34
+views: 47
 likes: 0
 images: 5
 source: https://developer.easy-eai.com/othersInfo/410

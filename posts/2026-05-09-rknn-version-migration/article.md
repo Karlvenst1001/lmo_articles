@@ -6,7 +6,7 @@ updated: 2026-07-25
 product: "EASY-EAI-Nano-TB"
 labels: [配置兼容]
 status: published
-views: 127
+views: 128
 likes: 0
 images: 3
 source: https://developer.easy-eai.com/othersInfo/410

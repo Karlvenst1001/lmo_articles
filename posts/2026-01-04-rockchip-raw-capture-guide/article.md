@@ -6,7 +6,7 @@ updated: 2026-01-04
 product: "EASY-EAI-Nano-TB"
 labels: [CAMERA, GRAPHIC, 应用开发]
 status: published
-views: 205
+views: 210
 likes: 0
 images: 3
 source: https://developer.easy-eai.com/othersInfo/410

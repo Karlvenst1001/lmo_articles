@@ -2,11 +2,11 @@
 post_id: 655
 title: "深入解析Linux链接：软链接与硬链接的本质区别与实战指南"
 date: 2026-10-24
-updated: 2026-10-28
+updated: 2026-11-04
 product: "EASY-EAI-Nano-TB"
 labels: [文件系统, 底层开发, 应用开发]
 status: published
-views: 37
+views: 47
 likes: 0
 images: 2
 source: https://developer.easy-eai.com/othersInfo/410
@@ -192,9 +192,7 @@ lrwxrwxrwx 1 user group 8 Jun 15 10:05 symlink.txt -> file.txt
 
 ****
 
-### 五、战应用场景
-
-​
+### 五、实战应用场景
 
 #### 1. 硬链接的最佳应用
 

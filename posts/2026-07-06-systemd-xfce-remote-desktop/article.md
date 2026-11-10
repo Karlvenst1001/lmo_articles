@@ -6,7 +6,7 @@ updated: 2026-10-21
 product: "EASY-EAI-Orin-Nano"
 labels: [文件系统, 配置兼容]
 status: published
-views: 223
+views: 237
 likes: 0
 images: 23
 source: https://developer.easy-eai.com/othersInfo/410

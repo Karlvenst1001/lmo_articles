@@ -6,7 +6,7 @@ updated: 2026-05-11
 product: "EASY-EAI-Nano-TB"
 labels: [硬件, EMMC/SD-CARD/FLASH]
 status: published
-views: 37
+views: 38
 likes: 0
 images: 8
 source: https://developer.easy-eai.com/othersInfo/410

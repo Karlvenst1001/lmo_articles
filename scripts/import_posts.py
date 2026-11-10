@@ -33,6 +33,7 @@ RAW_DIR = os.path.join(ROOT, "raw")
 
 # ---- 文章 slug 映射（按 post_id）。新增线上文章时在此补一行，否则回退为 post-<id> ----
 SLUGS = {
+    670: "usb-auto-mount-monster",
     377: "decrypt-loop-device",
     384: "rockchip-raw-capture-guide",
     434: "update-rknpu-driver-kernel",
