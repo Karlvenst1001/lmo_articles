@@ -32,6 +32,10 @@ POSTS_DIR = os.path.join(ROOT, "posts")
 RAW_DIR = os.path.join(ROOT, "raw")
 
 # ---- 文章 slug 映射（按 post_id）。新增线上文章时在此补一行，否则回退为 post-<id> ----
+# EXCLUDE_IDS：社区 API 会把问题帖等非博客内容一并返回，这些不同步到本地
+EXCLUDE_IDS = {
+    669,  # 板卡userdata分区文件系统数据损坏（问题帖，非博客文章）
+}
 SLUGS = {
     670: "usb-auto-mount-monster",
     377: "decrypt-loop-device",
@@ -423,6 +427,8 @@ def main():
     made = skipped = 0
     for p in sorted(posts, key=lambda x: str(x.get("created_at", ""))):
         pid = p["id"]
+        if pid in EXCLUDE_IDS:   # 非博客文章（问题帖等），不同步
+            continue
         date = str(p.get("created_at", ""))[:10]
         slug = SLUGS.get(pid, "post-%d" % pid)
         folder = os.path.join(POSTS_DIR, "%s-%s" % (date, slug))
