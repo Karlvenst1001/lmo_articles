@@ -1,7 +1,7 @@
 # 文章索引
 
 > 本文件由 `scripts/render_index.py` 自动生成，请勿手工编辑。
-> 最后更新：2026-11-10 14:19　｜　共 48 篇
+> 最后更新：2026-11-10 14:24　｜　共 47 篇
 
 ## 全部文章（按发布日期倒序）
 
@@ -15,7 +15,6 @@
 | 2026-10-10 | [LRU缓存原理与C语言实现：嵌入式开发实战详解（一）](./posts/2026-10-10-lru-cache-series-1/article.md) | 645 | EASY-EAI-Nano-TB | 算法、应用开发 | 47 |
 | 2026-09-24 | [如何查找sdk里的iqfile？](./posts/2026-09-24-find-iqfile-in-sdk/article.md) | 630 | EASY-EAI-Nano-TB | 驱动、文件系统 | 16 |
 | 2026-09-24 | [为什么拉下来的sdk编译错误？](./posts/2026-09-24-sdk-build-error/article.md) | 629 | EASY-EAI-Nano-TB | 驱动、文件系统 | 9 |
-| 2026-09-20 | [LRU缓存详解：用C语言实现高效数据管理](./posts/2026-09-20-lru-cache-c-implementation/article.md) | 625 | EASY-EAI-Nano-TB | 算法、应用开发 | 21 |
 | 2026-09-15 | [bashrc 配置：嵌入式终端效率优化](./posts/2026-09-15-bashrc-terminal-efficiency/article.md) | 619 | EASY-EAI-Nano-TB | 文件系统、配置兼容、应用开发 | 77 |
 | 2026-09-12 | [如何查看系统中所有已经被内核驱动占用的 GPIO 引脚状态](./posts/2026-09-12-gpio-pin-status-check/article.md) | 613 | EASY-EAI-Nano-TB | 硬件、文件系统 | 11 |
 | 2026-09-12 | [如何查看板载eMMC / SD卡的硬件信息](./posts/2026-09-12-emmc-sdcard-hardware-info/article.md) | 612 | EASY-EAI-Nano-TB | 硬件、文件系统 | 8 |
@@ -64,9 +63,9 @@
 | 配置兼容 | 15 |
 | 硬件 | 11 |
 | 底层开发 | 9 |
-| 应用开发 | 9 |
 | 驱动 | 9 |
-| 算法 | 6 |
+| 应用开发 | 8 |
+| 算法 | 5 |
 | EMMC/SD-CARD/FLASH | 4 |
 | 环境搭建 | 3 |
 | CAMERA | 3 |
@@ -80,6 +79,6 @@
 
 | 机型 | 篇数 |
 | --- | --- |
-| EASY-EAI-Nano-TB | 39 |
+| EASY-EAI-Nano-TB | 38 |
 | EASY-EAI-Monster | 6 |
 | EASY-EAI-Orin-Nano | 3 |
