@@ -153,4 +153,5 @@ SPL: failed to boot from all boot devices
 - [x] 第（一）篇正常基线日志
 - [x] boot 分区坏 / uboot 单槽 / 双槽坏 / idbloader 清零 四组异常日志
 - [x] Maskrom 烧录恢复流程实测（用户操作，烧厂商初始固件成功）
-- [ ] idbloader 清零后的板卡恢复（Maskrom 烧 MiniLoaderAll.bin @0x40）
+- [x] idbloader 清零后的板卡恢复（用户 Maskrom 烧厂商 MiniLoaderAll.bin @0x40，重启后五级链路完整，`log-recovered-normal.log`）
+- [x] 初稿 article.md 完成（约 1300 字，4 代码块，判定表 3 行）
