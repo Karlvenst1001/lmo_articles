@@ -1,6 +1,6 @@
 ---
 post_id: null
-title: "RV1126B 启动排障：从串口最后几行日志，判定板子卡死在哪一级"
+title: "RV1126B 启动排障：串口日志定位卡死级"
 date: 2026-11-11
 updated: 2026-11-11
 product: "EASY-EAI-Nano-TB"
