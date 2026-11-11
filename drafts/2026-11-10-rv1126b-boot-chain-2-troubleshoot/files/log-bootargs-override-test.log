@@ -1,0 +1,1092 @@
+===== COM6@1500000 Wed Nov 11 10:18:23 2026 trigger=boot keys= =====
+
+bootargs=storagemedia=emmc androidboot.mode=normal root=PARTUUID=00000000-0000 rootwait console=ttyFIQ0 earlycon=uart8250,mmio32,0x20810000
+__SH_95849_1__
+=> boot
+## Booting FIT Image at 0xb9ddb7c0 with size 0x0181da00
+Fdt Ramdisk skip relocation
+## Loading kernel from FIT Image at b9ddb7c0 ...
+   Using 'conf' configuration
+## Verified-boot: 0
+   Trying 'kernel' kernel subimage
+     Description:  unavailable
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0xb9deebc0
+     Data Size:    16607240 Bytes = 15.8 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x40200000
+     Entry Point:  0x40200000
+     Hash algo:    sha256
+     Hash value:   dac349aa6d17df4004a2928833445c775582847fc579c6e121a9c40377fd2934
+   Verifying Hash Integrity ... sha256+ OK
+## Loading ramdisk from FIT Image at b9ddb7c0 ...
+   Using 'conf' configuration
+   Trying 'ramdisk' ramdisk subimage
+     Description:  unavailable
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0xbadc55c0
+     Data Size:    8600487 Bytes = 8.2 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x4a200000
+     Entry Point:  unavailable
+     Hash algo:    sha256
+     Hash value:   69388c3a7f2062389f3c2f7cedefc1ab2b47982b20f1fa068e4becbd6a05cc0f
+   Verifying Hash Integrity ... sha256+ OK
+   Loading ramdisk from 0xbadc55c0 to 0x4a200000
+## Loading fdt from FIT Image at b9ddb7c0 ...
+   Using 'conf' configuration
+   Trying 'fdt' fdt subimage
+     Description:  unavailable
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0xb9ddbfc0
+     Data Size:    76405 Bytes = 74.6 KiB
+     Architecture: AArch64
+     Load Address: 0x48300000
+     Hash algo:    sha256
+     Hash value:   cee5395d86a8320d0d4e2ba4776311695271287004ddd48dff4e3fdf3f332d71
+   Verifying Hash Integrity ... sha256+ OK
+   Using fdt from load-in fdt
+   Loading fdt from 0xb9ddbfc0 to 0x48300000
+   Booting using the fdt blob at 0x48300000
+   Loading Kernel Image from 0xb9deebc0 to 0x40200000 ... OK
+   kernel loaded at 0x40200000, end = 0x411d6808
+   Using Device Tree in place at 0000000048300000, end 0000000048315a74
+## reserved-memory:
+  drm-logo@0: addr=bde00000 size=17c000
+Adding bank: 0x40200000 - 0xc0000000 (size: 0x7fe00000)
+Total: 15132.254/15398.31 ms
+
+Starting kernel ...
+
+[   15.400747] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[   15.400760] Linux version 6.1.141 (majianyang@mjy-jammy) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #1 SMP Mon Nov  9 01:29:01 UTC 2026
+[   15.402264] random: crng init done
+[   15.404632] Machine model: Rockchip RV1126B NANO V10 Board
+[   15.405375] earlycon: uart8250 at MMIO32 0x0000000020810000 (options '')
+[   15.409820] printk: bootconsole [uart8250] enabled
+[   15.446665] Zone ranges:
+[   15.446915]   Normal   [mem 0x0000000040200000-0x00000000bfffffff]
+[   15.447484] Movable zone start for each node
+[   15.447874] Early memory node ranges
+[   15.448203]   node   0: [mem 0x0000000040200000-0x00000000bfffffff]
+[   15.448777] Initmem setup node 0 [mem 0x0000000040200000-0x00000000bfffffff]
+[   15.458487] On node 0, zone Normal: 512 pages in unavailable ranges
+[   15.458501] cma: Reserved 16 MiB at 0x00000000be800000
+[   15.459548] cma: Reserved 32 MiB at 0x00000000b9c00000
+[   15.460095] psci: probing for conduit method from DT.
+[   15.460562] psci: PSCIv1.1 detected in firmware.
+[   15.460985] psci: Using standard PSCI v0.2 function IDs
+[   15.461466] psci: MIGRATE_INFO_TYPE not supported.
+[   15.461911] psci: SMC Calling Convention v1.5
+[   15.462457] percpu: Embedded 19 pages/cpu s38184 r8192 d31448 u77824
+[   15.463146] Detected VIPT I-cache on CPU0
+[   15.463555] CPU features: kernel page table isolation disabled by kernel configuration
+[   15.464281] CPU features: detected: ARM erratum 845719
+[   15.464751] alternatives: applying boot alternatives
+[   15.465235] Built 1 zonelists, mobility grouping on.  Total pages: 515592
+[   15.465863] Kernel command line: storagemedia=emmc androidboot.mode=normal root=PARTUUID=614e0000-0000 rootwait console=ttyFIQ0 earlycon=uart8250,mmio32,0x20810000 rw rootfstype=ext4 snd_soc_core.prealloc_buffer_size_kbytes=16 coherent_pool=32K net.ifnames=0 androidboot.fwver=ddr-v1.09-6d04c3b809,bl31-v1.13,uboot-g4613569ed-09/21/2026
+[   15.468814] Unknown kernel command line parameters "storagemedia=emmc", will be passed to user space.
+[   15.469901] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[   15.470730] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[   15.471444] mem auto-init: stack:off, heap alloc:off, heap free:off
+[   15.505004] Memory: 1978564K/2095104K available (9408K kernel code, 1434K rwdata, 3608K rodata, 1664K init, 450K bss, 67388K reserved, 49152K cma-reserved)
+[   15.506347] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[   15.507088] rcu: Hierarchical RCU implementation.
+[   15.507528] 	Tracing variant of Tasks RCU enabled.
+[   15.507962] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[   15.508672] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[   15.510218] Root IRQ handler: gic_handle_irq
+[   15.510624] GIC: Using split EOI/Deactivate mode
+[   15.511160] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[   15.519832] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[   15.520418] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[   15.521419] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[   15.522718] Console: colour dummy device 80x25
+[   15.523154] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[   15.524137] pid_max: default: 32768 minimum: 301
+[   15.524594] LSM: Security Framework initializing
+[   15.525030] Yama: becoming mindful.
+[   15.525422] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[   15.526113] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[   15.527294] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[   15.528165] cblist_init_generic: Setting adjustable number of callback queues.
+[   15.528835] cblist_init_generic: Setting shift to 2 and lim to 1.
+[   15.529495] rcu: Hierarchical SRCU implementation.
+[   15.529940] rcu: 	Max phase no-delay instances is 1000.
+[   15.530972] smp: Bringing up secondary CPUs ...
+[   15.531679] Detected VIPT I-cache on CPU1
+[   15.531745] cacheinfo: Unable to detect cache hierarchy for CPU 1
+[   15.531775] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[   15.532099] Detected VIPT I-cache on CPU2
+[   15.532151] cacheinfo: Unable to detect cache hierarchy for CPU 2
+[   15.532167] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[   15.532454] Detected VIPT I-cache on CPU3
+[   15.532508] cacheinfo: Unable to detect cache hierarchy for CPU 3
+[   15.532523] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[   15.532567] smp: Brought up 1 node, 4 CPUs
+[   15.537543] SMP: Total of 4 processors activated.
+[   15.537980] CPU features: detected: 32-bit EL0 Support
+[   15.538454] CPU features: detected: CRC32 instructions
+[   15.538962] CPU: All CPU(s) started at EL2
+[   15.539341] alternatives: applying system-wide alternatives
+[   15.540443] devtmpfs: initialized
+[   15.550117] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[   15.551037] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[   15.552792] pinctrl core: initialized pinctrl subsystem
+[   15.554089] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[   15.555752] DMA: preallocated 32 KiB GFP_KERNEL pool for atomic allocations
+[   15.558052] Registered FIQ tty driver
+[   15.558592] thermal_sys: Registered thermal governor 'step_wise'
+[   15.558631] cpuidle: using governor menu
+[   15.559827] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[   15.560518] ASID allocator initialised with 65536 entries
+[   15.564086] /csi2-dphy0: Fixed dependency cycle(s) with /mipi0-csi2
+[   15.564718] /mipi0-csi2: Fixed dependency cycle(s) with /csi2-dphy0
+[   15.565434] /csi2-dphy3: Fixed dependency cycle(s) with /mipi2-csi2
+[   15.566073] /mipi2-csi2: Fixed dependency cycle(s) with /csi2-dphy3
+[   15.567099] /mipi0-csi2: Fixed dependency cycle(s) with /rkcif-mipi-lvds
+[   15.567762] /rkcif-mipi-lvds: Fixed dependency cycle(s) with /mipi0-csi2
+[   15.568557] /mipi2-csi2: Fixed dependency cycle(s) with /rkcif-mipi-lvds2
+[   15.569223] /rkcif-mipi-lvds2: Fixed dependency cycle(s) with /mipi2-csi2
+[   15.570094] /rkcif-mipi-lvds-sditf: Fixed dependency cycle(s) with /rkisp-vir0
+[   15.570802] /rkisp-vir0: Fixed dependency cycle(s) with /rkcif-mipi-lvds-sditf
+[   15.571583] /rkcif-mipi-lvds2-sditf: Fixed dependency cycle(s) with /rkisp-vir1
+[   15.572293] /rkisp-vir1: Fixed dependency cycle(s) with /rkcif-mipi-lvds2-sditf
+[   15.573209] /rkisp-vir0-sditf: Fixed dependency cycle(s) with /rkvpss-vir0
+[   15.573888] /rkvpss-vir0: Fixed dependency cycle(s) with /rkisp-vir0-sditf
+[   15.574635] /rkisp-vir1-sditf: Fixed dependency cycle(s) with /rkvpss-vir1
+[   15.575309] /rkvpss-vir1: Fixed dependency cycle(s) with /rkisp-vir1-sditf
+[   15.580602] /i2c@21110000/sc450ai@30: Fixed dependency cycle(s) with /csi2-dphy0
+[   15.581363] /i2c@21110000/imx415@36: Fixed dependency cycle(s) with /csi2-dphy0
+[   15.582068] /i2c@21110000/sc231hai@30: Fixed dependency cycle(s) with /csi2-dphy0
+[   15.582803] /i2c@21110000/gc2093@7e: Fixed dependency cycle(s) with /csi2-dphy0
+[   15.583505] /i2c@21110000/sc850sl@30: Fixed dependency cycle(s) with /csi2-dphy0
+[   15.584843] /i2c@21130000/sc450ai@30: Fixed dependency cycle(s) with /csi2-dphy3
+[   15.585592] /i2c@21130000/imx415@36: Fixed dependency cycle(s) with /csi2-dphy3
+[   15.586295] /i2c@21130000/sc231hai@30: Fixed dependency cycle(s) with /csi2-dphy3
+[   15.587023] /i2c@21130000/gc2093@7e: Fixed dependency cycle(s) with /csi2-dphy3
+[   15.587727] /i2c@21130000/sc850sl@30: Fixed dependency cycle(s) with /csi2-dphy3
+[   15.589420] rockchip_hwspinlock 21210000.hwspinlock: hwlock user id 5, locks 64, maximum user 15
+[   15.594920] /dsi@22120000: Fixed dependency cycle(s) with /dsi@22120000/panel@0
+[   15.595700] /dsi@22120000/panel@0: Fixed dependency cycle(s) with /dsi@22120000
+[   15.596844] /dsi@22120000: Fixed dependency cycle(s) with /vop@22150000
+[   15.597497] /vop@22150000: Fixed dependency cycle(s) with /dsi@22120000
+[   15.600174] /pinctrl: Fixed dependency cycle(s) with /pinctrl/sound-card/spk-ctl
+[   15.600869] /pinctrl: Fixed dependency cycle(s) with /pinctrl/mobile/mobile-rst
+[   15.604283] rockchip-gpio 20600000.gpio: probed /pinctrl/gpio@20600000
+[   15.605284] rockchip-gpio 21300000.gpio: probed /pinctrl/gpio@21300000
+[   15.606242] rockchip-gpio 21700000.gpio: probed /pinctrl/gpio@21700000
+[   15.607206] rockchip-gpio 21e00000.gpio: probed /pinctrl/gpio@21e00000
+[   15.608279] rockchip-gpio 21800000.gpio: probed /pinctrl/gpio@21800000
+[   15.609310] rockchip-gpio 21900000.gpio: probed /pinctrl/gpio@21900000
+[   15.610315] rockchip-gpio 21a00000.gpio: probed /pinctrl/gpio@21a00000
+[   15.611268] rockchip-gpio 21b00000.gpio: probed /pinctrl/gpio@21b00000
+[   15.611929] rockchip-pinctrl pinctrl: probed pinctrl
+[   15.621918] rk_dvbm rkdvbm: probe start
+[   15.622288] rk_dvbm rkdvbm: probe success
+[   15.623242] fiq_debugger fiq_debugger.0: error -ENXIO: IRQ fiq not found
+[   15.623875] fiq_debugger fiq_debugger.0: error -ENXIO: IRQ wakeup not found
+[   15.624538] fiq_debugger_probe: could not install nmi irq handler
+[[   15.625167] printk: console [ttyFIQ0] enabled
+   15.625167] printk: console [ttyFIQ0] enabled
+[   15.625952] printk: bootconsole [uart8250] disabled
+[   15.625952] printk: bootconsole [uart8250] disabled
+[   15.626519] Registered fiq debugger ttyFIQ0
+[   15.628195] iommu: Default domain type: Translated 
+[   15.628208] iommu: DMA domain TLB invalidation policy: strict mode 
+[   15.628433] SCSI subsystem initialized
+[   15.628594] usbcore: registered new interface driver usbfs
+[   15.628625] usbcore: registered new interface driver hub
+[   15.628652] usbcore: registered new device driver usb
+[   15.628743] mc: Linux media interface: v0.10
+[   15.628773] videodev: Linux video capture interface: v2.00
+[   15.628794] pps_core: LinuxPPS API ver. 1 registered
+[   15.628800] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[   15.628816] PTP clock support registered
+[   15.629958] Advanced Linux Sound Architecture Driver Initialized.
+[   15.630257] Bluetooth: Core ver 2.22
+[   15.630292] NET: Registered PF_BLUETOOTH protocol family
+[   15.630298] Bluetooth: HCI device and connection manager initialized
+[   15.630308] Bluetooth: HCI socket layer initialized
+[   15.630315] Bluetooth: L2CAP socket layer initialized
+[   15.630327] Bluetooth: SCO socket layer initialized
+[   15.630660] rockchip-cpuinfo cpuinfo: SoC		: 11262b01
+[   15.630669] rockchip-cpuinfo cpuinfo: Serial		: 1bd02fe225952a7a
+[   15.631343] clocksource: Switched to clocksource arch_sys_counter
+[   15.635846] NET: Registered PF_INET protocol family
+[   15.635958] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[   15.637311] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[   15.637334] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[   15.637346] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[   15.637445] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[   15.637798] TCP: Hash tables configured (established 16384 bind 16384)
+[   15.637880] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[   15.637919] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[   15.638019] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[   15.638320] RPC: Registered named UNIX socket transport module.
+[   15.638329] RPC: Registered udp transport module.
+[   15.638334] RPC: Registered tcp transport module.
+[   15.638339] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[   15.639237] Unpacking initramfs...
+[   15.639441] rockchip-thermal 20bb0000.tsadc: width=0x34042648, bias=0x4c, offset=0x963f
+[   15.639750] rockchip-thermal 20bb0000.tsadc: tsadc is probed successfully!
+[   15.644835] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 counters available
+[   15.646202] Initialise system trusted keyrings
+[   15.646362] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[   15.646583] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[   15.646771] ntfs: driver 2.1.32 [Flags: R/W DEBUG].
+[   15.646797] ntfs3: Enabled Linux POSIX ACLs support
+[   15.646803] ntfs3: Warning: Activated 64 bits per cluster. Windows does not support this
+[   15.646807] ntfs3: Read-only LZX/Xpress compression included
+[   15.646935] fuse: init (API version 7.38)
+[   15.675674] Key type asymmetric registered
+[   15.675703] Asymmetric key parser 'x509' registered
+[   15.675769] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[   15.675778] io scheduler mq-deadline registered
+[   15.675784] io scheduler kyber registered
+[   15.675813] io scheduler bfq registered
+[   15.677320] rockchip-csi2-dphy-hw 21c40000.csi2-dphy0-hw: csi2 dphy hw probe successfully!
+[   15.677404] rockchip-csi2-dphy-hw 21c50000.csi2-dphy1-hw: csi2 dphy hw probe successfully!
+[   15.677842] rockchip-csi2-dphy csi2-dphy0: csi2 dphy0 probe successfully!
+[   15.678070] rockchip-csi2-dphy csi2-dphy3: csi2 dphy3 probe successfully!
+[   15.679497] rockchip-usb2phy 21400000.usb2-phy: error -ENXIO: IRQ index 0 not found
+[   15.683723] pwm-backlight backlight: supply power not found, using dummy regulator
+[   15.686552] rk-dma 20b80000.dma-controller: NR_LCH-48 NR_PCH-2 PCH_BUF-128x16Bytes AXI_LEN-16 ADDR-32Bits V1.1
+[   15.688817] (NULL device *): Lowpower RKDMA: NR_LCH-4 NR_PCH-1 PCH_BUF-4x8Bytes AXI_LEN-16 ADDR-32Bits V1.1
+[   15.689062] aoa-middleware aoa_middleware: am_d[0] mapped phys=0x000000003ff20000 size=65536
+[   15.689217] aoa-middleware aoa_middleware: aoa_middleware_probe: all aoa middlewares are registered
+[   15.689443] rockchip-system-monitor rockchip-system-monitor: system monitor probe
+[   15.690456] Serial: 8250/16550 driver, 8 ports, IRQ sharing disabled
+[   15.690930] dw-apb-uart 21170000.serial: [RS485 DEBUG] Final delay: before=3, after=3
+[   15.690977] 21170000.serial: ttyS2 at MMIO 0x21170000 (irq = 65, base_baud = 1500000) is a 16550A
+[   15.691422] dw-apb-uart 211b0000.serial: [RS485 DEBUG] Final delay: before=3, after=3
+[   15.691468] 211b0000.serial: ttyS6 at MMIO 0x211b0000 (irq = 66, base_baud = 1500000) is a 16550A
+[   15.691857] dw-apb-uart 211c0000.serial: [RS485 DEBUG] Final delay: before=3, after=3
+[   15.691900] 211c0000.serial: ttyS7 at MMIO 0x211c0000 (irq = 67, base_baud = 1500000) is a 16550A
+[   15.697084] rockchip-vop 22150000.vop: Adding to iommu group 10
+[   15.697794] /dsi@22120000: Fixed dependency cycle(s) with /dsi@22120000/panel@0
+[   15.697904] /dsi@22120000/panel@0: Fixed dependency cycle(s) with /dsi@22120000
+[   15.700973] rockchip-drm display-subsystem: bound 22150000.vop (ops 0xffffffc0089ca478)
+[   15.701024] dw-mipi-dsi-rockchip 22120000.dsi: failed to find panel or bridge: -517
+[   15.702336] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[   15.703636] rockchip-spi 211e0000.spi: no high_speed pinctrl state
+[   15.704300] rockchip-spi 211e0000.spi: probed, poll=0, rsd=0, cs-inactive=0, ready=0
+[   15.704687] rockchip-spi 211f0000.spi: no high_speed pinctrl state
+[   15.705292] rockchip-spi 211f0000.spi: probed, poll=0, rsd=0, cs-inactive=0, ready=0
+[   15.707202] CAN device driver interface
+[   15.708187] rk_gmac-dwmac 21c70000.ethernet: IRQ eth_lpi not found
+[   15.708396] rk_gmac-dwmac 21c70000.ethernet: supply phy not found, using dummy regulator
+[   15.708509] rk_gmac-dwmac 21c70000.ethernet: clock input or output? (output).
+[   15.708519] rk_gmac-dwmac 21c70000.ethernet: TX delay(0x30).
+[   15.708528] rk_gmac-dwmac 21c70000.ethernet: Can not read property: rx_delay.
+[   15.708535] rk_gmac-dwmac 21c70000.ethernet: set rx_delay to 0xffffffff
+[   15.708552] rk_gmac-dwmac 21c70000.ethernet: integrated PHY? (no).
+[   15.708563] rk_gmac-dwmac 21c70000.ethernet: cannot get clock mac_clk_rx
+[   15.708572] rk_gmac-dwmac 21c70000.ethernet: cannot get clock mac_clk_tx
+[   15.708591] rk_gmac-dwmac 21c70000.ethernet: cannot get clock clk_mac_speed
+[   15.708818] rk_gmac-dwmac 21c70000.ethernet: init for RGMII_RXID
+[   15.708964] rk_gmac-dwmac 21c70000.ethernet: User ID: 0x40, Synopsys ID: 0x51
+[   15.708975] rk_gmac-dwmac 21c70000.ethernet: 	DWMAC4/5
+[   15.708985] rk_gmac-dwmac 21c70000.ethernet: DMA HW capability register supported
+[   15.708992] rk_gmac-dwmac 21c70000.ethernet: RX Checksum Offload Engine supported
+[   15.708999] rk_gmac-dwmac 21c70000.ethernet: TX Checksum insertion supported
+[   15.709006] rk_gmac-dwmac 21c70000.ethernet: Wake-Up On Lan supported
+[   15.709054] rk_gmac-dwmac 21c70000.ethernet: TSO supported
+[   15.709061] rk_gmac-dwmac 21c70000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[   15.709068] rk_gmac-dwmac 21c70000.ethernet: TSO feature enabled
+[   15.709076] rk_gmac-dwmac 21c70000.ethernet: Using 40/40 bits DMA host/device width
+[   15.900717] Freeing initrd memory: 8396K
+[   15.905154] usbcore: registered new device driver r8152-cfgselector
+[   15.905196] usbcore: registered new interface driver r8152
+[   15.905225] usbcore: registered new interface driver asix
+[   15.905260] usbcore: registered new interface driver ax88179_178a
+[   15.905284] usbcore: registered new interface driver cdc_ether
+[   15.905306] usbcore: registered new interface driver net1080
+[   15.905333] usbcore: registered new interface driver rndis_host
+[   15.905356] usbcore: registered new interface driver cdc_subset
+[   15.905378] usbcore: registered new interface driver zaurus
+[   15.905411] usbcore: registered new interface driver cdc_ncm
+[   15.905434] usbcore: registered new interface driver qmi_wwan
+[   15.905456] usbcore: registered new interface driver cdc_mbim
+[   15.905481] usbcore: registered new interface driver r8153_ecm
+[   15.909173] usbcore: registered new interface driver cdc_wdm
+[   15.909302] usbcore: registered new interface driver uas
+[   15.909337] usbcore: registered new interface driver usb-storage
+[   15.909400] usbcore: registered new interface driver option
+[   15.909420] usbserial: USB Serial support registered for GSM modem (1-port)
+[   15.910305] rtc rtc0: invalid alarm value: 2021-11-20T32:12:51
+[   15.910573] rockchip-rtc 21280000.rtc: registered as rtc0
+[   15.910612] rockchip-rtc 21280000.rtc: setting system clock to 2026-11-11T02:18:26 UTC (1794363506)
+[   15.910752] i2c_dev: i2c /dev entries driver
+[   15.911350] ehci-platform 21480000.usb: EHCI Host Controller
+[   15.911365] ohci-platform 214c0000.usb: Generic Platform OHCI controller
+[   15.911375] ehci-platform 21480000.usb: new USB bus registered, assigned bus number 1
+[   15.911385] ohci-platform 214c0000.usb: new USB bus registered, assigned bus number 2
+[   15.911449] ehci-platform 21480000.usb: irq 86, io mem 0x21480000
+[   15.911461] ohci-platform 214c0000.usb: irq 87, io mem 0x214c0000
+[   15.911609] /i2c@21100000/rk801@27: Fixed dependency cycle(s) with /i2c@21100000/rk801@27/regulators/DCDC_REG2
+[   15.912970] rk808 0-0027: chip id: 0x8013
+[   15.913927] rk808 0-0027: source: on=0x20, off=0x00
+[   15.919269] rk801-regulator rk801-regulator: req pwrctrl dvs: 0, act: high
+[   15.931379] ehci-platform 21480000.usb: USB 2.0 started, EHCI 1.00
+[   15.931561] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[   15.931573] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   15.931582] usb usb1: Product: EHCI Host Controller
+[   15.931589] usb usb1: Manufacturer: Linux 6.1.141 ehci_hcd
+[   15.931599] usb usb1: SerialNumber: 21480000.usb
+[   15.931927] hub 1-0:1.0: USB hub found
+[   15.931957] hub 1-0:1.0: 1 port detected
+[   15.935815] input: rk805 pwrkey as /devices/platform/21100000.i2c/i2c-0/0-0027/rk805-pwrkey/input/input0
+[   15.937182] i2c i2c-1: 1 i2c clients have been registered at 0x30
+[   15.937581] i2c i2c-1: 2 i2c clients have been registered at 0x30
+[   15.938724] Goodix-TS 3-0014: supply AVDD28 not found, using dummy regulator
+[   15.938812] Goodix-TS 3-0014: supply VDDIO not found, using dummy regulator
+[   15.975512] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.01
+[   15.975526] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   15.975536] usb usb2: Product: Generic Platform OHCI controller
+[   15.975543] usb usb2: Manufacturer: Linux 6.1.141 ohci_hcd
+[   15.975553] usb usb2: SerialNumber: 214c0000.usb
+[   15.975867] hub 2-0:1.0: USB hub found
+[   15.975898] hub 2-0:1.0: 1 port detected
+[   16.035509] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   16.063487] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   16.091346] Goodix-TS 3-0014: I2C communication failure: -6
+[   16.092501] i2c i2c-4: 1 i2c clients have been registered at 0x30
+[   16.092901] i2c i2c-4: 2 i2c clients have been registered at 0x30
+[   16.093966] rtc-pcf85063 5-0051: RTC chip is not present
+[   16.094681] rkaiisp_hw 21fa0000.rkaiisp: Adding to iommu group 7
+[   16.094921] rkaiisp_hw 21fa0000.rkaiisp: Missing rockchip,grf property
+[   16.095037] rkaiisp_hw 21fa0000.rkaiisp: probe end.
+[   16.095209] rkaiisp rkaiisp-vir0: rkaiisp driver version: v00.01.01
+[   16.095260] rkaiisp rkaiisp-vir0: dev_id 0
+[   16.095467] rkaiisp rkaiisp-vir0: Entity type for entity rkaiisp-subdev was not initialized!
+[   16.095543] rkaiisp-vir0: probe end.
+[   16.095591] rkaiisp rkaiisp-vir1: rkaiisp driver version: v00.01.01
+[   16.095638] rkaiisp rkaiisp-vir1: dev_id 1
+[   16.095775] rkaiisp rkaiisp-vir1: Entity type for entity rkaiisp-subdev was not initialized!
+[   16.095847] rkaiisp-vir1: probe end.
+[   16.096332] rockchip_avsp 21f90000.rkavsp: Adding to iommu group 6
+[   16.096879] rkcifhw 21d10000.rkcif: Adding to iommu group 2
+[   16.097036] rkcifhw 21d10000.rkcif: No reserved memory region assign to CIF
+[   16.097100] rkcif rkcif-mipi-lvds: rkcif driver version: v00.02.00
+[   16.097219] rkcif rkcif-mipi-lvds: attach to cif hw node
+[   16.097227] rkcif rkcif-mipi-lvds: rkcif wait line 0
+[   16.097234] rkcif rkcif-mipi-lvds: rkcif fastboot reserve bufs num 3
+[   16.097242] rkcif rkcif-mipi-lvds: rkcif pins used group 0
+[   16.097253] rkcif rkcif-mipi-lvds: rkcif is_detect_group_sync 1
+[   16.097264] : terminal subdev does not exist
+[   16.097272] : terminal subdev does not exist
+[   16.097279] : terminal subdev does not exist
+[   16.097285] : terminal subdev does not exist
+[   16.097291] : get_remote_sensor: video pad[0] is null
+[   16.097297] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097305] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.097315] : get_remote_sensor: video pad[0] is null
+[   16.097320] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097326] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.097334] : get_remote_sensor: video pad[0] is null
+[   16.097339] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097345] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.097353] : get_remote_sensor: video pad[0] is null
+[   16.097358] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097364] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.097373] : get_remote_sensor: video pad[0] is null
+[   16.097378] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097385] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.097393] : get_remote_sensor: video pad[0] is null
+[   16.097398] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097403] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.097411] : get_remote_sensor: video pad[0] is null
+[   16.097416] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.097422] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098337] rkcif rkcif-mipi-lvds: No memory-region-thunderboot specified
+[   16.098465] rkcif rkcif-mipi-lvds2: rkcif driver version: v00.02.00
+[   16.098541] rkcif rkcif-mipi-lvds2: attach to cif hw node
+[   16.098549] rkcif rkcif-mipi-lvds2: rkcif wait line 0
+[   16.098556] rkcif rkcif-mipi-lvds2: rkcif fastboot reserve bufs num 3
+[   16.098564] rkcif rkcif-mipi-lvds2: rkcif pins used group 0
+[   16.098572] rkcif rkcif-mipi-lvds2: rkcif is_detect_group_sync 1
+[   16.098583] : terminal subdev does not exist
+[   16.098591] : terminal subdev does not exist
+[   16.098597] : terminal subdev does not exist
+[   16.098603] : terminal subdev does not exist
+[   16.098609] : get_remote_sensor: video pad[0] is null
+[   16.098614] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098621] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098632] : get_remote_sensor: video pad[0] is null
+[   16.098637] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098643] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098651] : get_remote_sensor: video pad[0] is null
+[   16.098656] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098662] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098670] : get_remote_sensor: video pad[0] is null
+[   16.098675] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098681] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098689] : get_remote_sensor: video pad[0] is null
+[   16.098695] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098702] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098710] : get_remote_sensor: video pad[0] is null
+[   16.098715] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098721] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.098729] : get_remote_sensor: video pad[0] is null
+[   16.098733] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[   16.098739] : rkcif_scale_set_fmt: req(40, 30) src out(0, 0)
+[   16.099616] rkcif rkcif-mipi-lvds2: No memory-region-thunderboot specified
+[   16.100578] rockchip-mipi-csi2-hw 21c00000.mipi0-csi2-hw: enter mipi csi2 hw probe!
+[   16.100750] rockchip-mipi-csi2-hw 21c00000.mipi0-csi2-hw: probe success, v4l2_dev:mipi0-csi2-hw!
+[   16.100798] rockchip-mipi-csi2-hw 21c10000.mipi1-csi2-hw: enter mipi csi2 hw probe!
+[   16.100920] rockchip-mipi-csi2-hw 21c10000.mipi1-csi2-hw: probe success, v4l2_dev:mipi1-csi2-hw!
+[   16.100969] rockchip-mipi-csi2-hw 21c20000.mipi2-csi2-hw: enter mipi csi2 hw probe!
+[   16.101075] rockchip-mipi-csi2-hw 21c20000.mipi2-csi2-hw: probe success, v4l2_dev:mipi2-csi2-hw!
+[   16.101120] rockchip-mipi-csi2-hw 21c30000.mipi3-csi2-hw: enter mipi csi2 hw probe!
+[   16.101229] rockchip-mipi-csi2-hw 21c30000.mipi3-csi2-hw: probe success, v4l2_dev:mipi3-csi2-hw!
+[   16.101485] rockchip-mipi-csi2 mipi0-csi2: attach to csi2 hw node
+[   16.101519] rkcif rkcif-mipi-lvds: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[   16.101531] rockchip-mipi-csi2: Async registered subdev
+[   16.101551] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds!
+[   16.101720] rockchip-mipi-csi2 mipi2-csi2: attach to csi2 hw node
+[   16.101745] rkcif rkcif-mipi-lvds2: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[   16.101754] rockchip-mipi-csi2: Async registered subdev
+[   16.101764] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds2!
+[   16.102215] rkfec_hw 21f80000.rkfec: Adding to iommu group 5
+[   16.102285] rkfec_hw 21f80000.rkfec: rkfec driver version: v00.01.00
+[   16.102367] rkfec_hw 21f80000.rkfec: request fec_irq : 116
+[   16.102530] rkfec_offline: rkfec_register_offline success
+[   16.102539] rkfec_hw 21f80000.rkfec: rkfec_hw_probe success
+[   16.102938] rkisp_hw 21d00000.isp: Adding to iommu group 1
+[   16.103035] rkisp_hw 21d00000.isp: is_thunderboot: 0
+[   16.103044] rkisp_hw 21d00000.isp: Missing rockchip,grf property
+[   16.103081] rkisp_hw 21d00000.isp: max input:0x0@0fps
+[   16.103388] rkisp_hw 21d00000.isp: no find phandle sram
+[   16.103605] rkisp rkisp-vir0: rkisp driver version: v03.02.00
+[   16.103722] rkisp rkisp-vir0: No memory-region-thunderboot specified
+[   16.103844] rkisp rkisp-vir0: Entity type for entity rkisp-isp-subdev was not initialized!
+[   16.104616] rkisp rkisp-vir1: rkisp driver version: v03.02.00
+[   16.104692] rkisp rkisp-vir1: No memory-region-thunderboot specified
+[   16.104767] rkisp rkisp-vir1: Entity type for entity rkisp-isp-subdev was not initialized!
+[   16.106437] rkvpss_hw 21d20000.vpss: Adding to iommu group 3
+[   16.106692] rkvpss_hw 21d20000.vpss: failed to get cru reset
+[   16.106971] rkvpss rkvpss-vir0: rkvpss driver version: v00.01.00
+[   16.107628] rkvpss-vir0: Async subdev notifier completed
+[   16.107726] rkvpss rkvpss-vir1: rkvpss driver version: v00.01.00
+[   16.108337] rkvpss-vir1: Async subdev notifier completed
+[   16.108644] usbcore: registered new interface driver uvcvideo
+[   16.109279] Bluetooth: HCI UART driver ver 2.3
+[   16.109290] Bluetooth: HCI UART protocol H4 registered
+[   16.109493] cpu cpu0: bin=0
+[   16.109534] cpu cpu0: idc=7
+[   16.110469] cpu cpu0: pvtm=1830
+[   16.110563] cpu cpu0: pvtm-volt-sel=4
+[   16.110576] cpu cpu0: soc version=0, speed=4
+[   16.111404] cpu cpu0: avs=0
+[   16.111507] cpu cpu0: l=10000 h=2147483647 hyst=5000 l_limit=0 h_limit=0 h_table=0
+[   16.112750] Synopsys Designware Multimedia Card Interface Driver
+[   16.113455] dwmmc_rockchip 21470000.mmc: IDMAC supports 32-bit address mode.
+[   16.113483] dwmmc_rockchip 21470000.mmc: Using internal DMA controller.
+[   16.113498] dwmmc_rockchip 21470000.mmc: Version ID is 270a
+[   16.113542] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[   16.113545] dwmmc_rockchip 21470000.mmc: DW MMC controller at irq 125,32 bit host data width,256 deep fifo
+[   16.113551] dwmmc_rockchip 21f60000.mmc: No normal pinctrl state
+[   16.113563] dwmmc_rockchip 21f60000.mmc: No idle pinctrl state
+[   16.113647] dwmmc_rockchip 21f60000.mmc: IDMAC supports 32-bit address mode.
+[   16.113665] dwmmc_rockchip 21f60000.mmc: Using internal DMA controller.
+[   16.113676] dwmmc_rockchip 21f60000.mmc: Version ID is 270a
+[   16.113695] mmc_host mmc0: card is non-removable.
+[   16.113706] dwmmc_rockchip 21f60000.mmc: DW MMC controller at irq 126,32 bit host data width,256 deep fifo
+[   16.113924] dwmmc_rockchip 21f60000.mmc: allocated mmc-pwrseq
+[   16.113941] mmc_host mmc2: card is non-removable.
+[   16.115609] RKCE 20940000.crypto: will run requests pump with realtime priority
+[   16.115680] RKCE 20940000.crypto: will run requests pump with realtime priority
+[   16.115695] RKCE 20940000.crypto: register to cryptodev ok!
+[   16.115704] RKCE 20940000.crypto: RKCE Accelerator successfully registered
+[   16.116126] cryptodev: driver 1.12 loaded.
+[   16.116243] usbcore: registered new interface driver usbhid
+[   16.116250] usbhid: USB HID core driver
+[   16.120621] rk_dsm 209a0000.acdcdig-dsm: no need pa-ctl gpio
+[   16.122205] rk-multicodecs acodec-sound: Has no ADC channel
+[   16.122305] rk-multicodecs acodec-sound: ASoC: Property 'rockchip,audio-routing' does not exist or its length is not even
+[   16.122653] rk-multicodecs acodec-sound: Don't need to map headset detect gpio to irq
+[   16.123207] rk-multicodecs acodec-sound: ASoC: driver name too long 'rockchip,rv1126b-acodec' -> 'rockchip_rv1126'
+[   16.124110] NET: Registered PF_INET6 protocol family
+[   16.124802] Segment Routing with IPv6
+[   16.124826] In-situ OAM (IOAM) with IPv6
+[   16.124875] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[   16.125254] NET: Registered PF_PACKET protocol family
+[   16.125263] can: controller area network core
+[   16.125290] NET: Registered PF_CAN protocol family
+[   16.125297] can: raw protocol
+[   16.125304] can: broadcast manager protocol
+[   16.125313] can: netlink gateway - max_hops=1
+[   16.125511] Bluetooth: RFCOMM TTY layer initialized
+[   16.125526] Bluetooth: RFCOMM socket layer initialized
+[   16.125549] Bluetooth: RFCOMM ver 1.11
+[   16.125560] [BT_RFKILL]: Enter rfkill_rk_init
+[   16.125566] [WLAN_RFKILL]: Enter rfkill_wlan_init
+[   16.126356] mmc_host mmc0: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[   16.126995] Loading compiled-in X.509 certificates
+[   16.131736] rga2 209f0000.rga: Adding to iommu group 0
+[   16.132113] rga2 209f0000.rga: probe successfully, irq = 68, hw_version:4.1.34669
+[   16.132365] rga: IOMMU binding successfully, default mapping core[0x4]
+[   16.132505] rga: Module initialized. v1.3.11
+[   16.151303] rockchip-drm display-subsystem: bound 22150000.vop (ops 0xffffffc0089ca478)
+[   16.151375] dw-mipi-dsi-rockchip 22120000.dsi: failed to find panel or bridge: -517
+[   16.152102] panel-simple-dsi 22120000.dsi.0: Expected bpc in {6,8} but got: 0
+[   16.152583] input: adc-keys as /devices/platform/adc-keys/input/input1
+[   16.153332] gc2093 1-007e: driver version: 00.01.02
+[   16.154171] dwmmc_rockchip 21d60000.mmc: IDMAC supports 32-bit address mode.
+[   16.154200] dwmmc_rockchip 21d60000.mmc: Using internal DMA controller.
+[   16.154212] dwmmc_rockchip 21d60000.mmc: Version ID is 270a
+[   16.154258] dwmmc_rockchip 21d60000.mmc: DW MMC controller at irq 130,32 bit host data width,256 deep fifo
+[   16.167325] mmc_host mmc1: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[   16.175680] gc2093 1-007e: i2c read failed at addr: 3f0
+[   16.175920] gc2093 1-007e: i2c read failed at addr: 3f1
+[   16.175931] gc2093 1-007e: Failed to read sensor id, (-6)
+[   16.176614] gc2093 4-007e: driver version: 00.01.02
+[   16.187409] usb 1-1: new high-speed USB device number 2 using ehci-platform
+[   16.195680] gc2093 4-007e: i2c read failed at addr: 3f0
+[   16.195921] gc2093 4-007e: i2c read failed at addr: 3f1
+[   16.195932] gc2093 4-007e: Failed to read sensor id, (-6)
+[   16.196445] imx415 1-0036: driver version: 00.01.08
+[   16.196464] imx415 1-0036:  Get hdr mode failed! no hdr default
+[   16.196484] imx415 1-0036: detect imx415 lane 4
+[   16.196545] imx415 1-0036: Failed to get power-gpios
+[   16.196555] imx415 1-0036: could not get default pinstate
+[   16.196563] imx415 1-0036: could not get sleep pinstate
+[   16.231415] cam_sw_regulator_bulk_init param is null
+[   16.261969] imx415 1-0036: Unexpected sensor id(000000), ret(-5)
+[   16.262735] imx415 4-0036: driver version: 00.01.08
+[   16.262771] imx415 4-0036:  Get hdr mode failed! no hdr default
+[   16.262803] imx415 4-0036: detect imx415 lane 4
+[   16.262908] imx415 4-0036: Failed to get power-gpios
+[   16.262929] imx415 4-0036: could not get default pinstate
+[   16.262945] imx415 4-0036: could not get sleep pinstate
+[   16.303477] cam_sw_regulator_bulk_init param is null
+[   16.334076] imx415 4-0036: Unexpected sensor id(000000), ret(-5)
+[   16.334821] sc231hai 1-0030-1: driver version: 00.01.02
+[   16.334860] sc231hai 1-0030-1: could not get sync mode!
+[   16.334960] sc231hai 1-0030-1: Failed to get pwdn-gpios
+[   16.334981] sc231hai 1-0030-1: could not get default pinstate
+[   16.334998] sc231hai 1-0030-1: could not get sleep pinstate
+[   16.335385] cam_sw_regulator_bulk_init param is null
+[   16.344354] sc231hai 1-0030-1: Unexpected sensor id(000000), ret(-5)
+[   16.345077] sc231hai 4-0030-1: driver version: 00.01.02
+[   16.345116] sc231hai 4-0030-1: could not get sync mode!
+[   16.345214] sc231hai 4-0030-1: Failed to get pwdn-gpios
+[   16.345235] sc231hai 4-0030-1: could not get default pinstate
+[   16.345250] sc231hai 4-0030-1: could not get sleep pinstate
+[   16.345602] cam_sw_regulator_bulk_init param is null
+[   16.346746] usb 1-1: New USB device found, idVendor=05e3, idProduct=0610, bcdDevice= 6.63
+[   16.346777] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[   16.346798] usb 1-1: Product: USB2.1 Hub
+[   16.346816] usb 1-1: Manufacturer: GenesysLogic
+[   16.347686] hub 1-1:1.0: USB hub found
+[   16.347993] hub 1-1:1.0: 4 ports detected
+[   16.355596] sc231hai 4-0030-1: Unexpected sensor id(000000), ret(-5)
+[   16.356335] sc450ai 1-0030: driver version: 00.01.04
+[   16.356371] sc450ai 1-0030: sc450ai->standby_hw = 0
+[   16.356391] sc450ai 1-0030: could not get sync mode!
+[   16.356406] sc450ai 1-0030: ========= is_thunderboot 0
+[   16.356424] sc450ai 1-0030:  Get hdr mode failed! no hdr default
+[   16.356455] sc450ai 1-0030: detect sc450ai lane: 2
+[   16.356575] sc450ai 1-0030: could not get default pinstate
+[   16.356593] sc450ai 1-0030: could not get sleep pinstate
+[   16.356951] cam_sw_regulator_bulk_init param is null
+[   16.366538] sc450ai 1-0030: Unexpected sensor id(000000), ret(-5)
+[   16.367254] sc450ai 4-0030: driver version: 00.01.04
+[   16.367291] sc450ai 4-0030: sc450ai->standby_hw = 0
+[   16.367312] sc450ai 4-0030: could not get sync mode!
+[   16.367328] sc450ai 4-0030: ========= is_thunderboot 0
+[   16.367375] sc450ai 4-0030:  Get hdr mode failed! no hdr default
+[   16.367408] sc450ai 4-0030: detect sc450ai lane: 2
+[   16.367528] sc450ai 4-0030: could not get default pinstate
+[   16.367546] sc450ai 4-0030: could not get sleep pinstate
+[   16.367883] cam_sw_regulator_bulk_init param is null
+[   16.376372] sc450ai 4-0030: Unexpected sensor id(000000), ret(-5)
+[   16.377146] sc850sl 1-0030-2: driver version: 00.01.06
+[   16.377184] sc850sl 1-0030-2:  Get hdr mode failed! no hdr default
+[   16.377300] sc850sl 1-0030-2: could not get default pinstate
+[   16.377318] sc850sl 1-0030-2: could not get sleep pinstate
+[   16.377696] cam_sw_regulator_bulk_init param is null
+[   16.394019] sc850sl 1-0030-2: Unexpected sensor id(000000), ret(-5)
+[   16.394759] sc850sl 4-0030-2: driver version: 00.01.06
+[   16.394799] sc850sl 4-0030-2:  Get hdr mode failed! no hdr default
+[   16.394913] sc850sl 4-0030-2: could not get default pinstate
+[   16.394932] sc850sl 4-0030-2: could not get sleep pinstate
+[   16.395284] cam_sw_regulator_bulk_init param is null
+[   16.411824] sc850sl 4-0030-2: Unexpected sensor id(000000), ret(-5)
+[   16.416035] rockchip-drm display-subsystem: bound 22150000.vop (ops 0xffffffc0089ca478)
+[   16.416240] rockchip-drm display-subsystem: bound 22120000.dsi (ops 0xffffffc0089cb970)
+[   16.417859] [drm] Initialized rockchip 4.0.0 20140818 for display-subsystem on minor 0
+[   16.419266] rockchip-drm display-subsystem: [drm] run display error_event monitor
+[   16.420690] rkcif rkcif-mipi-lvds: clear unready subdev num: 5
+[   16.421238] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   16.421269] rkcif-mipi-lvds: Async subdev notifier completed
+[   16.421303] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   16.421320] rkcif-mipi-lvds: There is not terminal subdev, not synchronized with ISP
+[   16.421340] rkcif rkcif-mipi-lvds2: clear unready subdev num: 5
+[   16.421838] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   16.421863] rkcif-mipi-lvds2: Async subdev notifier completed
+[   16.421895] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   16.421911] rkcif-mipi-lvds2: There is not terminal subdev, not synchronized with ISP
+[   16.421948] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   16.421970] rkcif-mipi-lvds2: There is not terminal subdev, not synchronized with ISP
+[   16.422009] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   16.422031] rkcif-mipi-lvds: There is not terminal subdev, not synchronized with ISP
+[   16.423310] RKNPU 22000000.npu: Adding to iommu group 8
+[   16.423569] RKNPU 22000000.npu: RKNPU: rknpu iommu is enabled, using iommu mode
+[   16.423898] RKNPU 22000000.npu: can't request region for resource [mem 0x22000000-0x22007fff]
+[   16.424142] RKNPU 22000000.npu: RKNPU: Initialized RKNPU driver: v0.9.8 for 20240828
+[   16.424405] RKNPU 22000000.npu: RKNPU: bin=0
+[   16.424470] RKNPU 22000000.npu: idc=5
+[   16.425814] RKNPU 22000000.npu: pvtm=1064
+[   16.426438] RKNPU 22000000.npu: pvtm-volt-sel=3
+[   16.426553] debugfs: Directory '22000000.npu-rknpu' with parent 'vdd_npu' already present!
+[   16.427747] RKNPU 22000000.npu: avs=0
+[   16.427988] RKNPU 22000000.npu: l=10000 h=2147483647 hyst=5000 l_limit=0 h_limit=0 h_table=0
+[   16.428826] RKNPU 22000000.npu: RKNPU: nbuf region: [0x000000003ff30000, 0x000000003ffb0000), nbuf size: 0x80000
+[   16.429433] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   16.439620] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   16.441405] cfg80211: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   16.441517] clk: Disabling unused clocks
+[   16.442656] rockchip-pm rockchip-suspend: not set pwm-regulator-config
+[   16.443065] rockchip-suspend not set sleep-mode-config for mem-lite
+[   16.443082] rockchip-suspend not set wakeup-config for mem-lite
+[   16.443102] rockchip-suspend not set sleep-mode-config for mem-ultra
+[   16.443115] rockchip-suspend not set wakeup-config for mem-ultra
+[   16.444791] rkisp rkisp-vir0: clear unready subdev num: 1
+[   16.445142] rkisp-vir0: Async subdev notifier completed
+[   16.445167] rkisp rkisp-vir1: clear unready subdev num: 1
+[   16.445170] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[   16.445187] cfg80211: failed to load regulatory.db
+[   16.445388] rkisp-vir1: Async subdev notifier completed
+[   16.445419] ALSA device list:
+[   16.445430]   #0: rockchip,rv1126b-acodec
+[   16.455495] mmc_host mmc2: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[   16.468620] Freeing unused kernel memory: 1664K
+[   16.468768] Run /init as init process
+[   16.483478] mmc_host mmc2: Bus speed (slot 0) = 50000000Hz (slot req 50000000Hz, actual 50000000HZ div = 0)
+[   16.484985] mmc2: new high speed SDIO card at address 0001
+Buildroot Git Commit: e001d7e76e08bcffa4e4374c41a703da6c6a348c
+Build Date: 2026年 06月 28日 星期日 17:41:39 CST
+Build Host: chm-jammy
+Buildroot Branch: master
+[   16.527823] mmc_host mmc0: Bus speed (slot 0) = 50000000Hz (slot req 52000000Hz, actual 50000000HZ div = 0)
+[   16.527965] mmc_host mmc0: Bus speed (slot 0) = 198000000Hz (slot req 200000000Hz, actual 198000000HZ div = 0)
+[   16.667428] usb 1-1.3: new high-speed USB device number 3 using ehci-platform
+[   16.735944] dwmmc_rockchip 21470000.mmc: Successfully tuned phase to 104
+[   16.736563] mmc0: new HS200 MMC card at address 0001
+[   16.737337] mmcblk0: mmc0:0001 A31M8C 58.2 GiB 
+[   16.740593]  mmcblk0: p1 p2 p3 p4 p5
+[   16.742053] mmcblk0boot0: mmc0:0001 A31M8C 4.00 MiB 
+[   16.742750] mmcblk0boot1: mmc0:0001 A31M8C 4.00 MiB 
+[   16.743494] mmcblk0rpmb: mmc0:0001 A31M8C 4.00 MiB, chardev (243:0)
+[   16.750589] block device autoloading is deprecated and will be removed.
+[   16.787090] vendor storage:20190527 ret = 0
+[   16.805369] usb 1-1.3: New USB device found, idVendor=0bda, idProduct=8153, bcdDevice=31.00
+[   16.805411] usb 1-1.3: New USB device strings: Mfr=1, Product=2, SerialNumber=6
+[   16.805423] usb 1-1.3: Product: USB 10/100/1000 LAN
+[   16.805434] usb 1-1.3: Manufacturer: Realtek
+[   16.805444] usb 1-1.3: SerialNumber: 000000000000
+[   16.931456] r8152-cfgselector 1-1.3: reset high-speed USB device number 3 using ehci-platform
+[   17.075179] r8152 1-1.3:1.0: Direct firmware load for rtl_nic/rtl8153b-2.fw failed with error -2
+[   17.075209] r8152 1-1.3:1.0: unable to load firmware patch rtl_nic/rtl8153b-2.fw (-2)
+[   17.135425] r8152 1-1.3:1.0 eth1: v1.12.13
+Checking /dev/mmcblk0p5 ...
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/mmcblk0p5: 43223/3793664 files (6.4% non-contiguous), 700753/15198203 blocks
+resize2fs 1.47.0 (5-Feb-2023)
+The filesystem is already 15198203 (4k) blocks long.  Nothing to do!
+
+[   18.546011] EXT4-fs (mmcblk0p5): mounted filesystem with ordered data mode. Quota mode: disabled.
+[   18.806853] systemd[1]: systemd 255.4-1ubuntu8.17 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+
+[   18.806919] systemd[1]: Detected architecture arm64.
+Welcome to [1mUbuntu 24.04.5 LTS[0m!
+
+[   18.810469] systemd[1]: Hostname set to <EASY-EAI-NANO-TB>.
+[   19.321424] systemd[1]: Queued start job for default target graphical.target.
+[   19.324398] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[   19.325470] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[   19.325920] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[   19.326192] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[   19.326400] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[   19.326645] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/binfmt_misc).
+         Expecting device [0;1;39mdev-ttyFIQ0.device[0m - /dev/ttyFIQ0...
+[   19.326712] systemd[1]: Expecting device dev-ttyFIQ0.device - /dev/ttyFIQ0...
+         Expecting device [0;1;39msys-subsystem-net…[0m/sys/subsystem/net/devices/wlan0...
+[   19.326809] systemd[1]: Expecting device sys-subsystem-net-devices-wlan0.device - /sys/subsystem/net/devices/wlan0...
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[   19.326926] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[   19.327048] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[   19.327221] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[   19.327410] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[   19.327528] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[   19.327669] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Listening on [0;1;39mrpcbind.socket[0m - RPCbind Server Activation Socket.
+[   19.328287] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msyslog.socket[0m - Syslog Socket.
+[   19.328744] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[   19.329016] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[   19.329379] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[   19.329820] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-networkd.socket[0m - Network Service Netlink Socket.
+[   19.330419] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[   19.330592] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[   19.330998] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+         Mounting [0;1;39mproc-fs-nfsd.mount[0m - NFSD configuration filesystem...
+[   19.331392] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[   19.331786] systemd[1]: dev-hugepages.mount - Huge Pages File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/mm/hugepages).
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[   19.332011] systemd[1]: dev-mqueue.mount - POSIX Message Queue File System was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/mqueue).
+         Starting [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout...
+[   19.351676] systemd[1]: Mounting proc-fs-nfsd.mount - NFSD configuration filesystem...
+[   19.353821] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   19.354363] systemd[1]: sys-kernel-tracing.mount - Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+[   19.355262] systemd[1]: systemd-journald.service: unit configures an IP firewall, but the local system does not support BPF/cgroup firewalling.
+[   19.355293] systemd[1]: systemd-journald.service: (This warning is only shown for the first unit using IP firewalling.)
+[   19.357459] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   19.357855] systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS was skipped because of an unmet condition check (ConditionPathExists=/etc/krb5.keytab).
+[   19.361156] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[   19.364051] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   19.372605] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[   19.375506] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
+[   19.383806] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   19.387619] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+[   19.398669] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[   19.409614] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+         Starting [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop...
+[   19.410345] systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup was skipped because of an unmet condition check (ConditionFileIsExecutable=/usr/bin/ovs-vsctl).
+         Starting [0;1;39mrkaiq_3A.service[0m - Enable Rockchip camera engine rkaiq...
+[   19.412815] systemd[1]: Starting rkaiq_3A.service - Enable Rockchip camera engine rkaiq...
+[   19.423298] systemd-journald[235]: Collecting audit messages is disabled.
+[   19.428027] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[   19.428294] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[   19.434561] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[   19.434957] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[   19.437471] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[   19.441368] systemd[1]: Mounted proc-fs-nfsd.mount - NFSD configuration filesystem.
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-fs-nfsd.mount[0m - NFSD configuration filesystem.
+[   19.442072] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[   19.442972] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[   19.454489] loop: module loaded
+[   19.464806] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   19.465270] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[   19.466653] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[   19.467099] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod.
+[   19.469259] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   19.469675] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   19.470825] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[   19.471286] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   19.473082] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[   19.473511] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   19.474854] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[   19.475483] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[   19.478832] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[   19.488565] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[   19.488943] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[   19.496129] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[   19.497236] systemd[1]: Started rkaiq_3A.service - Enable Rockchip camera engine rkaiq.
+[[0;32m  OK  [0m] Started [0;1;39mrkaiq_3A.service[0m - Enable Rockchip camera engine rkaiq.
+[   19.498034] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[   19.498891] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[   19.501018] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database was skipped because of an unmet condition check (ConditionNeedsUpdate=/etc).
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[   19.501213] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[   19.503790] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   19.512536] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[   19.512916] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[   19.536709] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[   19.539925] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[   19.579970] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+         Mounting [0;1;39mtmp.mount[0m - /tmp...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - /tmp.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m…tension Image Management (Varlink).
+         Starting [0;1;39mconsole-setup.service[0m - Set console font and keymap...
+         Starting [0;1;39mipc-drv-ko.service[0m - Load IPC DRV KO modules...
+         Starting [0;1;39mrknpu.service[0m - RKNN Server init script...
+         Starting [0;1;39musbdevice.service[0m - Manage USB device functions...
+         Starting [0;1;39mwifibt-init.service[0m - Init Rockchip Wifi/BT...
+[[0;32m  OK  [0m] Finished [0;1;39mconsole-setup.service[0m - Set console font and keymap.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+         Starting [0;1;39msystemd-networkd.service[0m - Network Configuration...
+[[0;32m  OK  [0m] Finished [0;1;39mwifibt-init.service[0m - Init Rockchip Wifi/BT.
+[   19.896059] plat_soc:EMERG]0:emerg log.
+[   19.896087] plat_soc:ALERT]1:alert log.
+[   19.896091] plat_soc:CRIT]2:crit log.
+[   19.896094] plat_soc:E]3:err log.
+[   19.896100] plat_soc:E]custom ini[plat kern log level]: 7.
+[   19.899055] plat_soc:E]board_power_gpio_init::get power_gpio_idx invalid, value=[-1]. 
+[   19.900528] plat_soc:E]board_wakeup_gpio_init::get wkup_gpio_idx invalid, value=[-1]. 
+[   19.929213] mpp_iommu_probe:597: 
+[   19.930765] mpp_iommu_probe:597: 
+[   19.930804] rkvdec2_init:1216: failed on clk_get clk_core
+[   19.930811] rkvdec2_init:1219: failed on clk_get clk_cabac
+[   19.930840] mpp_rkvdec2 22140100.rkvdec: shared_niu_a is not found!
+[   19.930846] rkvdec2_init:1243: No niu aclk reset resource define
+[   19.930854] mpp_rkvdec2 22140100.rkvdec: shared_niu_h is not found!
+[   19.930860] rkvdec2_init:1246: No niu hclk reset resource define
+[   19.930867] mpp_rkvdec2 22140100.rkvdec: shared_video_core is not found!
+[   19.930872] rkvdec2_init:1249: No core reset resource define
+[   19.930879] mpp_rkvdec2 22140100.rkvdec: shared_video_cabac is not found!
+[   19.930884] rkvdec2_init:1252: No cabac reset resource define
+[   19.930937] mpp_rkvdec2 22140100.rkvdec: could not find property rcb-iova
+[   19.932272] mpp_iommu_probe:597: 
+[   19.932580] mpp_rkvenc2 21f40000.rkvenc: error -ENODEV: _opp_set_regulators: no regulator (venc) found
+[   19.935266] mpp_rkvenc2 21f40000.rkvenc: failed to set opp config
+[   19.935292] mpp_rkvenc2 21f40000.rkvenc: failed to init opp info
+[   19.935299] mpp_rkvenc2 21f40000.rkvenc: failed to init_opp_table
+[   19.935305] rkvenc_init:2926: failed to add venc devfreq
+[   19.943135] plat_soc:E]hcc diag log service ini ok
+[   20.022689] plat_soc:E]pm_svc_open::first svc open, pm_svc_power_on! 
+[[0;32m  OK  [0m] Found device [0;1;39msys-subsystem-net-dev…[0m- /sys/subsystem/net/devices/wlan0.
+[[0;32m  OK  [0m] Started [0;1;39mnetplan-wpa-wlan0.service[0m - WPA supplicant for netplan wlan0.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39mrknpu.service[0m - RKNN Server init script.
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0me Volatile Files and Directories...
+[[0;32m  OK  [0m] Finished [0;1;39mipc-drv-ko.service[0m - Load IPC DRV KO modules.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-networkd.service[0m - Network Configuration.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyFIQ0.device[0m - /dev/ttyFIQ0.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mate Volatile Files and Directories.
+         Mounting [0;1;39mrun-rpc_pipefs.mount[0m - RPC Pipe File System...
+         Starting [0;1;39mrpcbind.service[0m - RPC bind portmap service...
+         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-timesyncd.service[0m - Network Time Synchronization...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-rpc_pipefs.mount[0m - RPC Pipe File System.
+[   20.426847] plat_soc:E]firmware_download_etc begin
+[   20.433179] plat_soc:E][/etc/ws73/ws73.bin] file sha256: [42fcf640951f32fe743fd0d29012123a323c5469590b13e066fd82c43ee39f89]
+[   20.433208] plat_soc:E][/etc/ws73/ws73.bin] calc sha256: [42fcf640951f32fe743fd0d29012123a323c5469590b13e066fd82c43ee39f89]
+[   20.433224] plat_soc:E][/etc/ws73/ws73.bin] sha256sum check succ!!
+[   20.472456] plat_soc:E][/etc/ws73/wifi_cali.bin] file sha256: [c3b02cb256c1878e535c5a0990751baf2f8ddb018ff4ee19f044925238efb582]
+[   20.472494] plat_soc:E][/etc/ws73/wifi_cali.bin] calc sha256: [c3b02cb256c1878e535c5a0990751baf2f8ddb018ff4ee19f044925238efb582]
+[   20.472504] plat_soc:E][/etc/ws73/wifi_cali.bin] sha256sum check succ!!
+[   20.479738] plat_soc:E][/etc/ws73/btc_cali.bin] file sha256: [a2d693eb4bce94107b248b6297a17dd0f890552589caee3a6fcbf2376000c2a7]
+[   20.479769] plat_soc:E][/etc/ws73/btc_cali.bin] calc sha256: [a2d693eb4bce94107b248b6297a17dd0f890552589caee3a6fcbf2376000c2a7]
+[   20.479777] plat_soc:E][/etc/ws73/btc_cali.bin] sha256sum check succ!!
+[   20.486199] plat_soc:E]firmware_download_etc::succ! 
+[   20.503521] plat_soc:E]plat handle hcc msg dev_bsp_ready_cb. 
+[   20.503546] plat_soc:E]===BSP READY==
+[   20.512500] plat_soc:E]ini get mac_addr failed
+[   20.523513] plat_soc:E]pm_svc_open::wlan open. 
+[   20.523526] plat_soc:E]pm_svc_open::SUCC! 
+[   20.523535] plat_soc:E]wlan_power_open_cmd
+[   20.539502] plat_soc:E]===wlan READY==
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[   20.649870] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[1] get remote terminal sensor failed!
+[   20.649907] rkcif_tools_id1: update sensor info failed -19
+[   20.654493] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   20.654536] rkcif_tools_id0: update sensor info failed -19
+[   20.670700] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[2] get remote terminal sensor failed!
+[   20.670726] rkcif_tools_id2: update sensor info failed -19
+[   20.671805] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[2] get remote terminal sensor failed!
+[   20.671823] stream_cif_mipi_id2: update sensor info failed -19
+[   20.677761] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[1] get remote terminal sensor failed!
+[   20.677797] stream_cif_mipi_id1: update sensor info failed -19
+[   20.681284] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   20.681323] stream_cif_mipi_id0: update sensor info failed -19
+[   20.682786] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[3] get remote terminal sensor failed!
+[   20.682815] stream_cif_mipi_id3: update sensor info failed -19
+[   20.684853] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   20.684884] rkcif_scale_ch0: update sensor info failed -19
+[   20.687069] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[1] get remote terminal sensor failed!
+[   20.687092] rkcif_scale_ch1: update sensor info failed -19
+[   20.687900] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   20.687921] stream_cif_mipi_id0: update sensor info failed -19
+[   20.691084] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[2] get remote terminal sensor failed!
+[   20.691110] stream_cif_mipi_id2: update sensor info failed -19
+[   20.698661] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[1] get remote terminal sensor failed!
+[   20.698695] stream_cif_mipi_id1: update sensor info failed -19
+[   20.702182] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[3] get remote terminal sensor failed!
+[   20.702216] rkcif_scale_ch3: update sensor info failed -19
+[   20.703305] rkcif-mipi-lvds: rkcif_update_sensor_info: stream[2] get remote terminal sensor failed!
+[   20.703369] rkcif_scale_ch2: update sensor info failed -19
+[   20.705873] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[1] get remote terminal sensor failed!
+[   20.705898] rkcif_scale_ch1: update sensor info failed -19
+[   20.706801] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   20.706826] rkcif_scale_ch0: update sensor info failed -19
+[   20.718652] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[3] get remote terminal sensor failed!
+[   20.718682] rkcif_scale_ch3: update sensor info failed -19
+[   20.719291] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[3] get remote terminal sensor failed!
+[   20.719306] stream_cif_mipi_id3: update sensor info failed -19
+[   20.730663] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[0] get remote terminal sensor failed!
+[   20.730713] rkcif_tools_id0: update sensor info failed -19
+[   20.731805] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[2] get remote terminal sensor failed!
+[   20.731826] rkcif_scale_ch2: update sensor info failed -19
+[   20.736303] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[1] get remote terminal sensor failed!
+[   20.736332] rkcif_tools_id1: update sensor info failed -19
+[   20.739327] rkcif-mipi-lvds2: rkcif_update_sensor_info: stream[2] get remote terminal sensor failed!
+[   20.739385] rkcif_tools_id2: update sensor info failed -19
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dba…[0m - Slice /system/systemd-backlight.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpc_pipefs.target[0m.
+[   20.795501] plat_soc:E]===wlan READY==
+[   20.808100] plat_soc:E]wlan_close_etc, exit_later_func
+[   20.808255] plat_soc:E]pm_svc_close::not rmmod svc [0], return. 
+[   20.808298] plat_soc:E]pm_svc_open::not insmod service[0], return already opened. 
+[   20.808306] plat_soc:E]wlan_power_open_cmd
+[   20.811509] plat_soc:E]===wlan READY==
+         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop...
+         Starting [0;1;39mnfs-blkmap.service[0m - pNFS block layout mapping daemon...
+         Starting [0;1;39mnfsdcld.service[0m - NFSv4 Client Tracking Daemon...
+         Starting [0;1;39mrkaiq_3A.service[0m - Enable Rockchip camera engine rkaiq...
+[[0;32m  OK  [0m] Reached target [0;1;39mnfs-client.target[0m - NFS client services.
+         Starting [0;1;39msystemd-backlight@backlig…[0mrightness of backlight:backlight...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-timesyncd.service[0m - Network Time Synchronization.
+[   20.991484] plat_soc:E]===wlan READY==
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[[0;32m  OK  [0m] Started [0;1;39mrpcbind.service[0m - RPC bind portmap service.
+[[0;32m  OK  [0m] Started [0;1;39mnfs-blkmap.service[0m - pNFS block layout mapping daemon.
+[[0;32m  OK  [0m] Started [0;1;39mnfsdcld.service[0m - NFSv4 Client Tracking Daemon.
+[   21.110150] plat_soc:E]***hbsle_hcc_custom_ini_data_buf:152 ***********
+[[0;32m  OK  [0m] Started [0;1;39mrkaiq_3A.service[0m - Enable Rockchip camera engine rkaiq.
+[   21.127498] plat_soc:E]pm_svc_open::SUCC! 
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-backlight@backlig…[0m Brightness of backlight:backlight.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mrpcbind.target[0m - RPC Port Mapper.
+[[0;32m  OK  [0m] Reached target [0;1;39mtime-set.target[0m - System Time Set.
+[[0;32m  OK  [0m] Reached target [0;1;39musb-gadget.target[0m - Hardware activated USB gadget.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+         Starting [0;1;39msystemd-rfkill.service[0m - Load/Save RF Kill Switch Status...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-rfkill.service[0m - Load/Save RF Kill Switch Status.
+[   21.220750] plat_soc:E]pm_svc_open::SUCC! 
+         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop...
+         Starting [0;1;39mrkaiq_3A.service[0m - Enable Rockchip camera engine rkaiq...
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[[0;32m  OK  [0m] Started [0;1;39mrkaiq_3A.service[0m - Enable Rockchip camera engine rkaiq.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mmotd-news.timer[0m - Message of the Day.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mssh.socket[0m - OpenBSD Secure Shell server socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39malsa-restore.service[0m - Save/Restore Sound Card State...
+         Starting [0;1;39mbluetooth.service[0m - Bluetooth service...
+[[0;32m  OK  [0m] Started [0;1;39mcron.service[0m - Regular background program processing daemon.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[[0;32m  OK  [0m] Started [0;1;39mdmesg.service[0m - Save initial kernel messages after boot.
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[[0;32m  OK  [0m] Started [0;1;39mfsidd.service[0m - NFS FSID Daemon.
+         Starting [0;1;39mrsyslog.service[0m - System Logging Service...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+         Starting [0;1;39mzramswap.service[0m - Linux zramswap setup...
+[[0;32m  OK  [0m] Finished [0;1;39musbdevice.service[0m - Manage USB device functions.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39malsa-restore.service[0m - Save/Restore Sound Card State.
+[[0;32m  OK  [0m] Reached target [0;1;39msound.target[0m - Sound Card.
+         Starting [0;1;39mwpa_supplicant.service[0m - WPA supplicant...
+[[0;32m  OK  [0m] Started [0;1;39mbluetooth.service[0m - Bluetooth service.
+[[0;32m  OK  [0m] Reached target [0;1;39mbluetooth.target[0m - Bluetooth Support.
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[[0;32m  OK  [0m] Started [0;1;39mwpa_supplicant.service[0m - WPA supplicant.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork-online.target[0m - Network is Online.
+         Starting [0;1;39mnfs-idmapd.service[0m - NFSv4 ID-name mapping service...
+         Starting [0;1;39mnfs-mountd.service[0m - NFS Mount Daemon...
+         Starting [0;1;39mrc-local.service[0m - /etc/rc.local Compatibility...
+         Starting [0;1;39mrpc-statd.service[0m - NFS s…tus monitor for NFSv2/3 locking....
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39mzramswap.service[0m - Linux zramswap setup.
+[[0;32m  OK  [0m] Started [0;1;39mnfs-idmapd.service[0m - NFSv4 ID-name mapping service.
+[[0;32m  OK  [0m] Started [0;1;39mrsyslog.service[0m - System Logging Service.
+[[0;32m  OK  [0m] Started [0;1;39mrc-local.service[0m - /etc/rc.local Compatibility.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd.service[0m - NFS status monitor for NFSv2/3 locking..
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyFIQ0.service[0m - Serial Getty on ttyFIQ0.
+         Starting [0;1;39msetvtrgb.service[0m - Set console scheme...
+[[0;32m  OK  [0m] Started [0;1;39mnfs-mountd.service[0m - NFS Mount Daemon.
+         Starting [0;1;39mnfs-server.service[0m - NFS server and services...
+[[0;32m  OK  [0m] Finished [0;1;39msetvtrgb.service[0m - Set console scheme.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-utmp-runle…[0m- Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Finished [0;1;39mnfs-server.service[0m - NFS server and services.
+         Starting [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp-runle…e[0m - Record Runlevel Change in UTMP.
+[[0;32m  OK  [0m] Started [0;1;39mrpc-statd-notify.service[0m - Notify NFS peers of a restart.
+[?2004h]0;root@EASY-EAI-NANO-TB: /root@EASY-EAI-NANO-TB:/# 
+===== 结束 Wed Nov 11 10:19:13 2026 hit=False =====
