@@ -81,3 +81,7 @@ Maskrom 恢复时烧了 SDK 新编译的 `MiniLoaderAll.bin`，RKDevTool 报"下
 - 动手前先备份：`dd if=/dev/mmcblk0 bs=1M count=272` 一条命令保住 GPT 到 recovery 的全部引导区。
 - uboot 分区有 A/B 冗余，单槽报错可不管；boot 分区坏优先试 `ums` 自救，省一次烧录。
 - 烧录文件认准厂商 rockdev 版本。
+
+### 结语
+
+排障的全部思路，就是把"板子坏了"缩小成"哪一级坏了"：完全无输出查 idbloader，`Not fit magic` 查 uboot 分区，`No fit blob` 查 boot 分区。多数情况其实不用烧录——单槽报错是冗余在干活，boot 分区坏还能用 `ums` 从 PC 侧写回。真走到 Maskrom 那一步时，记住两件事：先有备份，再认准厂商 rockdev 版本的文件，就不会越救越坏。

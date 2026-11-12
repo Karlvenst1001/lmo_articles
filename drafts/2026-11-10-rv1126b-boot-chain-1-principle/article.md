@@ -1,13 +1,13 @@
----
-post_id: null
-title: "RV1126B 启动链路：五级引导从 BootROM 到 Rootfs"
-date: 2026-11-11
-updated: 2026-11-12
-product: "EASY-EAI-Nano-TB"
-labels: [底层开发, 硬件, 配置兼容]
-status: draft
-source: null
----
+\---  
+post_id: null  
+title: "RV1126B 启动链路：五级引导从 BootROM 到 Rootfs"  
+date: 2026-11-11  
+updated: 2026-11-12  
+product: "EASY-EAI-Nano-TB"  
+labels: [底层开发, 硬件, 配置兼容]  
+status: draft  
+source: null  
+\---
 
 # RV1126B 启动链路：五级引导从 BootROM 到 Rootfs
 
@@ -17,24 +17,24 @@ RV1126B 上电后，串口会连续吐出两百多行日志。它们不是同一
 
 本文用一次冷启动（EASY-EAI-Nano-TB，串口 1500000 8N1）的实测日志，把五级引导逐个拆开：每级在干什么、日志里哪一行是它的"开场白"、对应 SDK 里的哪个文件。
 
-| 级 | 开场日志 | 谁打的 | 开源 |
-|---|---|---|---|
-| BootROM | 无任何输出 | 芯片内固化 | 闭源 |
-| idbloader | `DDR ... fwver: v1.09` | DDR 初始化 bin + U-Boot SPL | 半 |
-| BL31 | `NOTICE: BL31: v2.12` | ARM 可信固件（ATF） | 闭源 |
-| U-Boot | `U-Boot next-dev-...` | U-Boot | 开源 |
-| Kernel / Rootfs | `Booting Linux on physical CPU` | 内核 + Ubuntu 24.04 | 开源 |
+| 级               | 开场日志                            | 谁打的                      | 开源 |
+| --------------- | ------------------------------- | ------------------------ | -- |
+| BootROM         | 无任何输出                           | 芯片内固化                    | 闭源 |
+| idbloader       | `DDR ... fwver: v1.09`          | DDR 初始化 bin + U-Boot SPL | 半  |
+| BL31            | `NOTICE: BL31: v2.12`           | ARM 可信固件（ATF）            | 闭源 |
+| U-Boot          | `U-Boot next-dev-...`           | U-Boot                   | 开源 |
+| Kernel / Rootfs | `Booting Linux on physical CPU` | 内核 + Ubuntu 24.04        | 开源 |
 
 ### 先对齐几个名词
 
-| 名词 | 是什么 |
-|---|---|
-| BootROM | 芯片出厂固化的第一段代码，只认一种固定格式的启动文件 |
-| idbloader | 烧在 eMMC 32KiB 处的一个文件，内容是"DDR 初始化 + SPL"两段 |
-| SPL | 跑在片内小内存里的搬运工，负责把 U-Boot 从 eMMC/SD 读进内存 |
-| U-Boot | 引导程序本体，负责读内核、准备启动参数，再交给内核 |
-| FIT | 一种镜像容器格式，一个文件装多个组件，自带哈希校验清单 |
-| ATF / BL31 | ARM 的"安全世界"固件，U-Boot 启动前必须由它转交一次 |
+| 名词         | 是什么                                       |
+| ---------- | ----------------------------------------- |
+| BootROM    | 芯片出厂固化的第一段代码，只认一种固定格式的启动文件                |
+| idbloader  | 烧在 eMMC 32KiB 处的一个文件，内容是"DDR 初始化 + SPL"两段 |
+| SPL        | 跑在片内小内存里的搬运工，负责把 U-Boot 从 eMMC/SD 读进内存    |
+| U-Boot     | 引导程序本体，负责读内核、准备启动参数，再交给内核                 |
+| FIT        | 一种镜像容器格式，一个文件装多个组件，自带哈希校验清单               |
+| ATF / BL31 | ARM 的"安全世界"固件，U-Boot 启动前必须由它转交一次          |
 
 ### 级 1：BootROM，全程静默
 
@@ -164,8 +164,8 @@ make.sh --spl-new
 
 | 命令 | 本板输出（节选） | 能回答 |
 |---|---|---|
-| `uname -a` | `Linux 6.1.141 ... aarch64 ... #1 SMP Mon Nov 9 01:29:01 UTC 2026` | 内核版本、架构、编译时间 |
-| `lsb_release -a` | `Ubuntu 24.04` / `noble` | 发行版（rootfs 用户态） |
+| `uname -a` | `Linux EASY-EAI-NANO-TB 6.1.141 #1 SMP Mon Sep 21 03:24:10 UTC 2026 aarch64 GNU/Linux` | 内核版本、架构、编译时间 |
+| `lsb_release -a` | `Ubuntu 24.04.5 LTS` / `noble` | 发行版（rootfs 用户态） |
 | `cat /proc/cmdline` | `... androidboot.fwver=ddr-v1.09-6d04c3b809,bl31-v1.13,uboot-g4613569ed-09/21/2026` | **引导固件三级版本** |
 
 为什么必须看最后一条：DDR 初始化、BL31、U-Boot 在系统起来之后都已不运行，内核没法报它们，`uname` 也看不到。U-Boot 在启动时把自己的版本拼进内核命令行，这是进系统后唯一的查询途径。
@@ -178,9 +178,15 @@ make.sh --spl-new
 
 用途很直接：重烧 loader 或 U-Boot 后重启，这三段变了才算真生效；客户报"我烧的是 xx 版"，用这一行就能对账，不用再问"你确定烧进去了吗"。串口还在手上时，启动第一屏也有同样的信息，只是要往上翻。
 
+上面这张表还有个隐藏彩蛋：`uname -a` 里的编译时间 `Sep 21 03:24:10 UTC 2026`，与 `fwver` 里 uboot 的 `09/21/2026` 是同一天——同一次固件构建的三样产物，版本号在这里互相印证。如果哪天只换了内核没换 loader，这两处日期就会错开，一眼能看出"改了哪一层"。
+
 ### 总结
 
 - 五个阶段、四个来源，先认清是"谁"在打印，再判断正常与否。
 - 三句"看着像报错、其实正常"：`mmc init failed with error: -123`（SD 槽没卡）、`Error initializing runtime service opteed_fast`（没启用 TEE）、`Could not find baseparameter partition`（开机 logo 用默认）。
 - 版本对账分两层：内核和系统用 `uname -a`、`lsb_release -a`；引导固件（DDR / BL31 / U-Boot）看 `/proc/cmdline` 里的 `androidboot.fwver`。
 - 卡住了怎么定位，见下一篇《RV1126B 启动排障：串口日志定位卡死级》。
+
+### 结语
+
+五级链路看着层级多，其实每一级的"台词"都是固定的：BootROM 不说话，DDR 报 `fwver`，SPL 数槽位，BL31 报 Entry，U-Boot 打两次 Model。记住这些开场白，两百行串口日志就只是五段重复的短剧，而不是一本天书。下一篇我们把这个剧本反过来用——从最后一句台词，倒推戏是在哪一幕断的。
