@@ -1,0 +1,28 @@
+<svg viewBox="0 0 680 230" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>A/B 双槽回退流程</title>
+<desc>SPL 先尝试 A 槽校验失败后自动回退 B 槽，启动不受影响。</desc>
+<defs>
+<marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="40" y="60" width="130" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="105" y="79" text-anchor="middle" dominant-baseline="central" font-family="var(--font-sans)" font-size="13" font-weight="500" fill="#2C2C2A">SPL</text>
+<text x="105" y="98" text-anchor="middle" dominant-baseline="central" font-family="var(--font-sans)" font-size="11" fill="#5F5E5A">DDR 训练完成后</text>
+<rect x="190" y="60" width="130" height="52" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="255" y="79" text-anchor="middle" dominant-baseline="central" font-family="var(--font-mono)" font-size="12" font-weight="500" fill="#4A1B0C">A 槽 0x4000</text>
+<text x="255" y="98" text-anchor="middle" dominant-baseline="central" font-family="var(--font-sans)" font-size="11" fill="#993C1D">Not fit magic（坏）</text>
+<rect x="340" y="60" width="130" height="52" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="405" y="79" text-anchor="middle" dominant-baseline="central" font-family="var(--font-mono)" font-size="12" font-weight="500" fill="#173404">B 槽 0x5000</text>
+<text x="405" y="98" text-anchor="middle" dominant-baseline="central" font-family="var(--font-sans)" font-size="11" fill="#3B6D11">sha256 全 OK（好）</text>
+<rect x="490" y="60" width="150" height="52" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="565" y="79" text-anchor="middle" dominant-baseline="central" font-family="var(--font-mono)" font-size="12" font-weight="500" fill="#173404">Jumping to U-Boot</text>
+<text x="565" y="98" text-anchor="middle" dominant-baseline="central" font-family="var(--font-sans)" font-size="11" fill="#3B6D11">启动无感</text>
+<text x="185" y="48" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#5F5E5A">Trying fit at 0x4000</text>
+<text x="335" y="48" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="#5F5E5A">Trying fit at 0x5000</text>
+<line x1="170" y1="86" x2="188" y2="86" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar5)"/>
+<line x1="320" y1="86" x2="338" y2="86" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar5)"/>
+<line x1="470" y1="86" x2="488" y2="86" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar5)"/>
+<text x="40" y="160" font-family="var(--font-sans)" font-size="12" fill="#444441">结论：单槽损坏不影响启动——日志里出现一条 Not fit magic 是冗余在干活，不是故障。</text>
+<text x="40" y="184" font-family="var(--font-sans)" font-size="12" fill="#444441">A/B 两个槽的启动元数据存放在 misc 分区，SPL 日志的 tries-remain: 7 就是剩余重试次数。</text>
+</svg>

@@ -42,6 +42,8 @@ RV1126B 上电后，串口会连续吐出两百多行日志。它们不是同一
 
 位置是写死的：GPT 分区表占前 17KiB，idbloader 从 **32KiB**（0x40 扇区）开始，所以烧录工具里 loader 的地址永远填 `0x40`。也正因为是固定位置，只要介质按同样布局写入 idbloader，就能用它引导——这是 SD 卡救援能成立的原理。
 
+![eMMC 引导区布局：各区域与地址对应关系](images/03-emmc-layout.svg)
+
 ### 级 2-1：DDR 初始化，一段"内存自检记录"
 
 **DDR 就是板子的运行内存（这块板是 2GB DDR4）。** 每次上电，内存控制器并不知道手上这颗颗粒的最佳时序参数，只能现场试：先用低频跑通，再逐档升频，每升一档都测一遍读写的采样窗口够不够宽。这段日志本质是"自检 + 调参记录"：
@@ -80,6 +82,8 @@ Trying fit image at 0x4000 sector
 - `MMC2` 是 SD 卡槽，`MMC1` 是 eMMC。SPL **先试 SD 再试 eMMC**，`-123` 不是故障，是 `-ENOMEDIUM`（没插卡）。反过来说，插一张带系统的 SD 卡会优先从 SD 启动——"同一块板换个人就启动行为不一样"，多半是这个原因。
 - `A/B-slot: _a, tries-remain: 7` 表示 U-Boot 在 eMMC 里存了两份（A 槽、B 槽），现在用 A，失败还能重试 7 次。双保险，坏一份不影响开机。
 - `Trying fit image at 0x4000 sector`：0x4000 扇区 × 512 字节 = 8MiB，正是 A 槽 U-Boot 的起点。这个数字和分区表里的 `uboot 0x00002000@0x00004000` 完全一致——**日志说的位置和分区表写的位置能互相验证**，排障时很好用。
+
+![A/B 双槽回退流程：A 槽校验失败自动切 B 槽](images/05-ab-slot-fallback.svg)
 
 ### 级 3：BL31，那句 ERROR 是正常配置
 
@@ -131,6 +135,8 @@ Starting kernel ...
 
 内核（未压缩 15.8MiB）、内存盘（8.2MiB）、设备树（74.6KiB）三样装在一个文件里，各带 sha256。校验全 OK 才往下走，任何一项不对就停在这里——这就是排障篇里"U-Boot 停住"那一级的由来。
 
+![boot.img FIT 容器结构与 sha256 校验](images/04-fit-container.svg)
+
 ### 级 5：Kernel 与 Rootfs
 
 ```
@@ -154,19 +160,23 @@ make.sh --spl-new
  └─ mkimage -f u-boot.its -E u-boot.itb → uboot.img（atf-1..4 + uboot + fdt）
 ```
 
+![RV1126B 构建链路：构建步骤、产物镜像与 eMMC 落位](images/01-build-chain.svg)
+
 闭源边界很清楚：BootROM 在芯片内部，DDR bin、BL31、BL32 在 SDK 的 `rkbin/` 下只有二进制，没有源码。**能改的是 SPL、U-Boot、内核**；想调 DDR 参数只能换 bin 或改 ini。
 
 两个"为什么合成一个文件"也顺带说清：BootROM 只认一个连续镜像，所以 DDR 初始化程序和 SPL 被打包成 `MiniLoaderAll.bin`；`uboot.img` 用 FIT 把 BL31、U-Boot、设备树装进同一个带哈希清单的容器，SPL 读一次就能校验全部六项，不必依赖文件系统。uboot 分区 4MiB 里装了 A/B 两份（A 在 0x4000、B 在 0x5000 扇区），单份坏了 SPL 自动切另一份。
+
+![五级引导的开源与闭源边界](images/02-open-closed-boundary.svg)
 
 ### 查"板上到底跑的是哪版固件"
 
 `uname -a` 和 `lsb_release -a` 是日常最常用的两条，但它们只覆盖最上面一层。三条命令各管一段：
 
-| 命令 | 本板输出（节选） | 能回答 |
-|---|---|---|
-| `uname -a` | `Linux EASY-EAI-NANO-TB 6.1.141 #1 SMP Mon Sep 21 03:24:10 UTC 2026 aarch64 GNU/Linux` | 内核版本、架构、编译时间 |
-| `lsb_release -a` | `Ubuntu 24.04.5 LTS` / `noble` | 发行版（rootfs 用户态） |
-| `cat /proc/cmdline` | `... androidboot.fwver=ddr-v1.09-6d04c3b809,bl31-v1.13,uboot-g4613569ed-09/21/2026` | **引导固件三级版本** |
+| 命令                  | 本板输出（节选）                                                                               | 能回答             |
+| ------------------- | -------------------------------------------------------------------------------------- | --------------- |
+| `uname -a`          | `Linux EASY-EAI-NANO-TB 6.1.141 #1 SMP Mon Sep 21 03:24:10 UTC 2026 aarch64 GNU/Linux` | 内核版本、架构、编译时间    |
+| `lsb_release -a`    | `Ubuntu 24.04.5 LTS` / `noble`                                                         | 发行版（rootfs 用户态） |
+| `cat /proc/cmdline` | `... androidboot.fwver=ddr-v1.09-6d04c3b809,bl31-v1.13,uboot-g4613569ed-09/21/2026`    | **引导固件三级版本**    |
 
 为什么必须看最后一条：DDR 初始化、BL31、U-Boot 在系统起来之后都已不运行，内核没法报它们，`uname` 也看不到。U-Boot 在启动时把自己的版本拼进内核命令行，这是进系统后唯一的查询途径。
 

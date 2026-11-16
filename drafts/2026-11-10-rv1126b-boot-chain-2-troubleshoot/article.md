@@ -1,13 +1,13 @@
----
-post_id: null
-title: "RV1126B 启动排障：串口日志定位卡死级"
-date: 2026-11-11
-updated: 2026-11-16
-product: "EASY-EAI-Nano-TB"
-labels: [底层开发, 硬件, 配置兼容]
-status: draft
-source: null
----
+\---  
+post_id: null  
+title: "RV1126B 启动排障：串口日志定位卡死级"  
+date: 2026-11-11  
+updated: 2026-11-16  
+product: "EASY-EAI-Nano-TB"  
+labels: [底层开发, 硬件, 配置兼容]  
+status: draft  
+source: null  
+\---
 
 # RV1126B 启动排障：串口日志定位卡死级
 
@@ -15,13 +15,17 @@ source: null
 
 上一篇理清了 RV1126B 的五级启动链路：BootROM → idbloader（DDR+SPL）→ U-Boot → Kernel → Rootfs。板子启动不了时，第一件事不是怀疑固件坏了，而是看串口**最后一行输出**停在哪一级。本文所有现象均在 EASY-EAI-Nano-TB（Ubuntu 24.04，串口 1500000 8N1）上人为构造并实测，故障构造前先 `dd` 备份了 eMMC 前 272MiB。
 
+![eMMC 引导区布局：备份 272MiB 覆盖的范围](images/02-emmc-layout.svg)
+
 ### 判定表
 
-| 串口最后输出 | 卡死级 | 排查方向 |
-|---|---|---|
-| 完全无输出（连 DDR 版本都没有） | idbloader | loader 损坏 / 供电 / 波特率 |
-| `Not fit magic` ×N 后停 | SPL | uboot 分区 |
-| `Failed to load DTB` / `FIT: No fit blob` | U-Boot | boot 分区 FIT |
+| 串口最后输出                                    | 卡死级       | 排查方向                 |
+| ----------------------------------------- | --------- | -------------------- |
+| 完全无输出（连 DDR 版本都没有）                        | idbloader | loader 损坏 / 供电 / 波特率 |
+| `Not fit magic` ×N 后停                     | SPL       | uboot 分区             |
+| `Failed to load DTB` / `FIT: No fit blob` | U-Boot    | boot 分区 FIT          |
+
+![卡死级判定流程：从串口最后输出到排查方向](images/01-verdict-tree.svg)
 
 ### 完全无输出：idbloader 层
 
