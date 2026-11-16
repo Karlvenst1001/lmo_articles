@@ -2,14 +2,14 @@
 post_id: null
 title: "RV1126B 启动排障：串口日志定位卡死级"
 date: 2026-11-11
-updated: 2026-11-11
+updated: 2026-11-16
 product: "EASY-EAI-Nano-TB"
 labels: [底层开发, 硬件, 配置兼容]
 status: draft
 source: null
 ---
 
-# RV1126B 启动排障：从串口最后几行日志，判定板子卡死在哪一级
+# RV1126B 启动排障：串口日志定位卡死级
 
 ### 背景
 
@@ -74,6 +74,35 @@ Net:   No ethernet found.
 ### 一个烧录翻车案例
 
 Maskrom 恢复时烧了 SDK 新编译的 `MiniLoaderAll.bin`，RKDevTool 报"下载Boot失败"，日志固定卡在 `Sended(61440), err(31)`，五次全同。这不是加密——Secure Boot 校验发生在 loader 完整接收之后，不会传到一半掉线。真因是 SDK 与厂商固件包的 **DDR bin 版本不一致**（两者相差 118KB），loader 里的 DDR 初始化一执行芯片就挂，USB 随之消失。**恢复烧录一律用厂商固件包 `rockdev/` 目录的文件**，不要拿 SDK `output/` 直接烧量产板。
+
+### 附：拿到日志别上下滑，三步定位
+
+上面引用的每一行日志，都是这样找出来的。核心思路是"限范围 → 过滤 → 上下文"，代替逐段滚动：
+
+```bash
+# 1. 阶段索引：每级引导从第几行开始
+grep -anE '^(DDR|U-Boot |NOTICE:  BL31|Starting kernel)' boot.log
+# 2. 按起止关键字只截取某一级（比按行号稳妥）
+sed -n '/U-Boot SPL/,/Starting kernel/p' boot.log
+# 3. 段内过滤异常，再带上下文细看
+sed -n '/U-Boot SPL/,/Starting kernel/p' boot.log | grep -aniE 'magic|fail|-1[0-9]{2}'
+grep -a -A8 'no bootable slot' boot.log
+# 4. 手上有正常基线时，diff 是效率最高的一招
+diff -u ok.log bad.log | less -R
+```
+
+几个关键参数：`-n` 给行号，`-E` 才支持"或"条件，`-C3` 显示匹配行前后 3 行，`--color=always` 让颜色在管道后保留、再交给 `less -R` 渲染。串口日志还有三个特有的坑：抓取常带 NUL 字节，grep 必须加 `-a`，否则只回一句 `Binary file matches`；Windows 抓取是 CRLF 行尾，匹配不上先 `tr -d '\r'`；关键词含 `-123`、`[  OK  ]` 这类正则元字符时改用 `grep -F`。
+
+我把这套动作整理成四个函数，粘贴进 `~/.bashrc` 就能用：
+
+```bash
+lg()   { grep -an -i --color=always -E "$1" "$2" | less -R; }      # 关键词+行号+高亮+分页
+lgc()  { grep -an -i -C 3 --color=always -E "$1" "$2" | less -R; } # 带前后 3 行上下文
+seg()  { sed -n "/$1/,/$2/p" "$3"; }                               # 按起止关键字截段
+phase(){ grep -anE '^(DDR|U-Boot |NOTICE:  BL31|Starting kernel)' "$1"; }  # 阶段索引
+```
+
+用起来就是：`phase boot.log` 先拿各级行号，`lgc "magic" boot.log` 直接看 A/B 槽回退过程——多数排障不再需要滚动阅读。
 
 ### 总结
 
