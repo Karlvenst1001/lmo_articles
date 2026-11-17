@@ -98,9 +98,9 @@ diff -u ok.log bad.log | less -R
 板卡能进系统时，同一套命令直接对着 `/var/log` 里的文件用，不必抓串口：
 
 ```bash
-lgc "mmc" /var/log/kern.log            # 内核相关报错（mmc/eMMC 异常在这）
-grep -ac "fail" /var/log/syslog        # 全量系统日志里先数一遍，再决定细看哪段
-zgrep -a "error" /var/log/syslog.2.gz  # 轮替出的压缩包用 zgrep
+lgc "usb" /var/log/kern.log             # 内核分组（USB 枚举、dwc3 报错在这）
+grep -ac "usbdevice" /var/log/syslog    # 全量系统日志先数一遍，再决定细看哪段
+zgrep -a "systemd" /var/log/syslog.2.gz # 轮替出的压缩包用 zgrep
 ```
 
 几个关键参数：`-n` 给行号，`-E` 才支持"或"条件，`-C3` 显示匹配行前后 3 行，`--color=always` 让颜色在管道后保留、再交给 `less -R` 渲染。串口日志还有三个特有的坑：抓取常带 NUL 字节，grep 必须加 `-a`，否则只回一句 `Binary file matches`；Windows 抓取是 CRLF 行尾，匹配不上先 `tr -d '\r'`；关键词含 `-123`、`[  OK  ]` 这类正则元字符时改用 `grep -F`。
