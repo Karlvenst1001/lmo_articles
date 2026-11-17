@@ -9,7 +9,7 @@
 
 ## logkit.sh 使用说明
 
-串口/内核日志快速检索，纯系统命令组合（grep/sed/less/diff），无第三方依赖，Git Bash 与 Linux 通用。
+串口/内核日志快速检索，纯系统命令组合（grep/sed/less/diff），无第三方依赖，Git Bash 与 Linux 通用。对象不限串口抓取文件：板卡进系统后，同样可直接用于 `/var/log` 下的日志（`syslog` 全量、`kern.log` 内核分组；`syslog.1`、`*.gz` 是 logrotate 轮替产物，压缩包用 zgrep）。
 
 **启用（一次性加载）**：
 

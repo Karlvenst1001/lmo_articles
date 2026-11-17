@@ -81,7 +81,7 @@ Maskrom 恢复时烧了 SDK 新编译的 `MiniLoaderAll.bin`，RKDevTool 报"下
 
 ### 八、附录：拿到日志别上下滑，三步定位
 
-上面引用的每一行日志，都是这样找出来的。核心思路是"限范围 → 过滤 → 上下文"，代替逐段滚动：
+先分清日志的两个来源：板卡还能进系统时，所有日志都在 `/var/log` 下——rsyslog 负责分类生成，`syslog` 存全量，`kern.log`、`auth.log` 等各管一摊；`syslog.1`、`*.2.gz` 这些则是 logrotate 每日轮替的产物（由 cron 调用），不是 rsyslog 写的，分类和轮转的细节见社区文章《系统日志管理介绍》（developer.easy-eai.com/blog-content/297）。板卡起不来时，唯一线索才是串口，把输出存成文件再定位。两个来源用同一套思路——"限范围 → 过滤 → 上下文"，代替逐段滚动：
 
 ```bash
 # 1. 阶段索引：每级引导从第几行开始
@@ -93,6 +93,14 @@ sed -n '/U-Boot SPL/,/Starting kernel/p' boot.log | grep -aniE 'magic|fail|-1[0-
 grep -a -A8 'no bootable slot' boot.log
 # 4. 手上有正常基线时，diff 是效率最高的一招
 diff -u ok.log bad.log | less -R
+```
+
+板卡能进系统时，同一套命令直接对着 `/var/log` 里的文件用，不必抓串口：
+
+```bash
+lgc "mmc" /var/log/kern.log            # 内核相关报错（mmc/eMMC 异常在这）
+grep -ac "fail" /var/log/syslog        # 全量系统日志里先数一遍，再决定细看哪段
+zgrep -a "error" /var/log/syslog.2.gz  # 轮替出的压缩包用 zgrep
 ```
 
 几个关键参数：`-n` 给行号，`-E` 才支持"或"条件，`-C3` 显示匹配行前后 3 行，`--color=always` 让颜色在管道后保留、再交给 `less -R` 渲染。串口日志还有三个特有的坑：抓取常带 NUL 字节，grep 必须加 `-a`，否则只回一句 `Binary file matches`；Windows 抓取是 CRLF 行尾，匹配不上先 `tr -d '\r'`；关键词含 `-123`、`[  OK  ]` 这类正则元字符时改用 `grep -F`。
