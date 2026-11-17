@@ -1,12 +1,12 @@
----  
-post_id: null  
-title: "RV1126B 启动排障：串口日志定位卡死级"  
-date: 2026-11-11  
-updated: 2026-11-16  
-product: "EASY-EAI-Nano-TB"  
-labels: [底层开发, 硬件, 配置兼容]  
-status: draft  
-source: null  
+---
+post_id: null
+title: "RV1126B 启动排障：串口日志定位卡死级"
+date: 2026-11-11
+updated: 2026-11-16
+product: "EASY-EAI-Nano-TB"
+labels: [底层开发, 硬件, 配置兼容]
+status: draft
+source: null
 ---
 
 # RV1126B 启动排障：串口日志定位卡死级
