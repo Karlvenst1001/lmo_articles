@@ -1,13 +1,13 @@
----
-post_id: null
-title: "RV1126B 启动排障：串口日志定位卡死级"
-date: 2026-11-11
-updated: 2026-11-16
-product: "EASY-EAI-Nano-TB"
-labels: [底层开发, 硬件, 配置兼容]
-status: draft
-source: null
----
+\---  
+post_id: null  
+title: "RV1126B 启动排障：串口日志定位卡死级"  
+date: 2026-11-11  
+updated: 2026-11-16  
+product: "EASY-EAI-Nano-TB"  
+labels: [底层开发, 硬件, 配置兼容]  
+status: draft  
+source: null  
+\---
 
 # RV1126B 启动排障：串口日志定位卡死级
 
@@ -81,7 +81,18 @@ Maskrom 恢复时烧了 SDK 新编译的 `MiniLoaderAll.bin`，RKDevTool 报"下
 
 ### 八、附录：拿到日志别上下滑，三步定位
 
-先分清日志的两个来源：板卡还能进系统时，所有日志都在 `/var/log` 下——rsyslog 负责分类生成，`syslog` 存全量，`kern.log`、`auth.log` 等各管一摊；`syslog.1`、`*.2.gz` 这些则是 logrotate 每日轮替的产物（由 cron 调用），不是 rsyslog 写的，分类和轮转的细节见社区文章《系统日志管理介绍》（developer.easy-eai.com/blog-content/297）。板卡起不来时，唯一线索才是串口，把输出存成文件再定位。两个来源用同一套思路——"限范围 → 过滤 → 上下文"，代替逐段滚动：
+先分清日志的两个来源：板卡还能进系统时，所有日志都在 `/var/log` 下——rsyslog 负责分类生成，`syslog` 存全量，`kern.log`、`auth.log` 等各管一摊；`syslog.1`、`*.2.gz` 这些则是 logrotate 每日轮替的产物（由 cron 调用），不是 rsyslog 写的，分类和轮转的细节见社区文章《系统日志管理介绍》（developer.easy-eai.com/blog-content/297）。板卡起不来时，唯一线索才是串口。两个来源用同一套思路——"限范围 → 过滤 → 上下文"，代替逐段滚动：
+
+**板卡侧和 PC 侧的分工，先说清楚再动手**：DDR、SPL、U-Boot 三个阶段都发生在内核起来**之前**，板上任何文件里都不会有它们的输出——只有串口这一条线能看到。所以涉及启动链路的命令全部在 **PC 侧**执行，`boot.log` 是串口抓取的产物，板上没有、也不会有：
+
+```bash
+# 第 0 步（PC 侧）：把串口输出抓成文件，boot.log 才存在
+# Linux 主机：
+picocom -b 1500000 /dev/ttyUSB0 | tee boot.log   # 复位板卡跑完整一轮，Ctrl+A 再按 X 退出
+# Windows：MobaXterm/串口调试助手开启 Session logging，效果相同
+```
+
+以下 1~4 全部在 PC 侧执行（Git Bash / WSL / Linux 均可），对象是抓出来的 `boot.log`：
 
 ```bash
 # 1. 阶段索引：每级引导从第几行开始
@@ -91,11 +102,11 @@ sed -n '/U-Boot SPL/,/Starting kernel/p' boot.log
 # 3. 段内过滤异常，再带上下文细看
 sed -n '/U-Boot SPL/,/Starting kernel/p' boot.log | grep -aniE 'magic|fail|-1[0-9]{2}'
 grep -a -A8 'no bootable slot' boot.log
-# 4. 手上有正常基线时，diff 是效率最高的一招
+# 4. 手上有正常基线时，diff 是效率最高的一招（ok.log/bad.log = 正常与故障两次抓取的文件名）
 diff -u ok.log bad.log | less -R
 ```
 
-板卡能进系统时，同一套命令直接对着 `/var/log` 里的文件用，不必抓串口：
+板卡能进系统时，同一套命令直接在**板上**对着 `/var/log` 里的文件用，不必抓串口：
 
 ```bash
 lgc "usb" /var/log/kern.log             # 内核分组（USB 枚举、dwc3 报错在这）
@@ -114,7 +125,7 @@ seg()  { sed -n "/$1/,/$2/p" "$3"; }                               # 按起止�
 phase(){ grep -anE '^(DDR|U-Boot |NOTICE:  BL31|Starting kernel)' "$1"; }  # 阶段索引
 ```
 
-用起来就是：`phase boot.log` 先拿各级行号，`lgc "magic" boot.log` 直接看 A/B 槽回退过程——多数排障不再需要滚动阅读。
+用起来就是：PC 上 `phase boot.log` 先拿各级行号，`lgc "magic" boot.log` 直接看 A/B 槽回退过程；板上则 `lgc "usb" /var/log/kern.log` 查内核报错——多数排障不再需要滚动阅读。
 
 ### 九、总结
 
