@@ -1,4 +1,4 @@
-\---  
+---  
 post_id: null  
 title: "RV1126B 启动排障：串口日志定位卡死级"  
 date: 2026-11-11  
@@ -7,17 +7,17 @@ product: "EASY-EAI-Nano-TB"
 labels: [底层开发, 硬件, 配置兼容]  
 status: draft  
 source: null  
-\---
+---
 
 # RV1126B 启动排障：串口日志定位卡死级
 
-### 背景
+### 一、背景
 
 上一篇理清了 RV1126B 的五级启动链路：BootROM → idbloader（DDR+SPL）→ U-Boot → Kernel → Rootfs。板子启动不了时，第一件事不是怀疑固件坏了，而是看串口**最后一行输出**停在哪一级。本文所有现象均在 EASY-EAI-Nano-TB（Ubuntu 24.04，串口 1500000 8N1）上人为构造并实测，故障构造前先 `dd` 备份了 eMMC 前 272MiB。
 
 ![eMMC 引导区布局：备份 272MiB 覆盖的范围](images/02-emmc-layout.svg)
 
-### 判定表
+### 二、判定表
 
 | 串口最后输出                                    | 卡死级       | 排查方向                 |
 | ----------------------------------------- | --------- | -------------------- |
@@ -27,11 +27,11 @@ source: null
 
 ![卡死级判定流程：从串口最后输出到排查方向](images/01-verdict-tree.svg)
 
-### 完全无输出：idbloader 层
+### 三、完全无输出：idbloader 层
 
 正常上电 2 秒内必出 `DDR 6d04c3b809 ... fwver: v1.09`。把 eMMC 32KiB 处的 idbloader（`RKNS` 魔数）清零 2MiB 后重启，串口 50 秒零输出——`reboot: Restarting system` 之后什么都没有。连 DDR banner 都没有，说明 BootROM 之后第一级就断了，只能走 Maskrom 烧录恢复。若确认 loader 没动过，先查供电和波特率。
 
-### SPL 后停：uboot 分区（注意 A/B 双槽）
+### 四、SPL 后停：uboot 分区（注意 A/B 双槽）
 
 uboot 分区只有 4MiB，但里面装了 **A/B 两份** U-Boot（A 在 0x4000 扇区、B 在 0x5000 扇区）。只清掉 A 槽后：
 
@@ -53,7 +53,7 @@ SPL: failed to boot from all boot devices
 
 SPL 自己跳回 BootROM 等烧录。此时前面的 DDR 日志是完整的，可确认 idbloader 没问题。
 
-### U-Boot 停：boot 分区 FIT 损坏
+### 五、U-Boot 停：boot 分区 FIT 损坏
 
 boot 分区是 RAW FIT（无文件系统）。清掉首 1MiB 后 U-Boot 能起来，但读不到内核：
 
@@ -67,7 +67,7 @@ Net:   No ethernet found.
 
 两个快速判据：`Model:` 退化成 **Evaluation board**（正常是 NANO V10 Board）；`No ethernet found`——网卡随 dtb 一起没了，**此时 tftp 救援不可用**，只能走 USB。
 
-### 两个免烧录自救通道
+### 六、两个免烧录自救通道
 
 **① `bootdelay=0` 也能拦。** 这块板 `bootdelay` 是 0，但 autoboot 前持续按住 Ctrl+C 依然能进 U-Boot 命令行——RK 的检测逻辑与 bootdelay 值无关。卡在内核之前的故障，都有命令行可救。
 
@@ -75,11 +75,11 @@ Net:   No ethernet found.
 
 一个反面实测：在 U-Boot 里 `setenv bootargs` 改 `root=` 是**无效**的——RK 的 `boot_fit` 会按分区表重新生成并覆盖。想改内核参数得动 boot 分区，不是改环境变量。
 
-### 一个烧录翻车案例
+### 七、一个烧录翻车案例
 
 Maskrom 恢复时烧了 SDK 新编译的 `MiniLoaderAll.bin`，RKDevTool 报"下载Boot失败"，日志固定卡在 `Sended(61440), err(31)`，五次全同。这不是加密——Secure Boot 校验发生在 loader 完整接收之后，不会传到一半掉线。真因是 SDK 与厂商固件包的 **DDR bin 版本不一致**（两者相差 118KB），loader 里的 DDR 初始化一执行芯片就挂，USB 随之消失。**恢复烧录一律用厂商固件包 `rockdev/` 目录的文件**，不要拿 SDK `output/` 直接烧量产板。
 
-### 附：拿到日志别上下滑，三步定位
+### 八、附录：拿到日志别上下滑，三步定位
 
 上面引用的每一行日志，都是这样找出来的。核心思路是"限范围 → 过滤 → 上下文"，代替逐段滚动：
 
@@ -108,13 +108,13 @@ phase(){ grep -anE '^(DDR|U-Boot |NOTICE:  BL31|Starting kernel)' "$1"; }  # 阶
 
 用起来就是：`phase boot.log` 先拿各级行号，`lgc "magic" boot.log` 直接看 A/B 槽回退过程——多数排障不再需要滚动阅读。
 
-### 总结
+### 九、总结
 
 - 排障入口是串口最后一行日志，对照判定表倒推卡死级，先别急着重烧。
 - 动手前先备份：`dd if=/dev/mmcblk0 bs=1M count=272` 一条命令保住 GPT 到 recovery 的全部引导区。
 - uboot 分区有 A/B 冗余，单槽报错可不管；boot 分区坏优先试 `ums` 自救，省一次烧录。
 - 烧录文件认准厂商 rockdev 版本。
 
-### 结语
+### 十、结语
 
 排障的全部思路，就是把"板子坏了"缩小成"哪一级坏了"：完全无输出查 idbloader，`Not fit magic` 查 uboot 分区，`No fit blob` 查 boot 分区。多数情况其实不用烧录——单槽报错是冗余在干活，boot 分区坏还能用 `ums` 从 PC 侧写回。真走到 Maskrom 那一步时，记住两件事：先有备份，再认准厂商 rockdev 版本的文件，就不会越救越坏。
