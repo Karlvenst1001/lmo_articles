@@ -86,13 +86,16 @@ Maskrom 恢复时烧了 SDK 新编译的 `MiniLoaderAll.bin`，RKDevTool 报"下
 **板卡侧和 PC 侧的分工，先说清楚再动手**：DDR、SPL、U-Boot 三个阶段都发生在内核起来**之前**，板上任何文件里都不会有它们的输出——只有串口这一条线能看到。所以涉及启动链路的命令全部在 **PC 侧**执行，`boot.log` 是串口抓取的产物，板上没有、也不会有：
 
 ```bash
-# 第 0 步（PC 侧）：把串口输出抓成文件，boot.log 才存在
-# Linux 主机：
-picocom -b 1500000 /dev/ttyUSB0 | tee boot.log   # 复位板卡跑完整一轮，Ctrl+A 再按 X 退出
-# Windows：MobaXterm/串口调试助手开启 Session logging，效果相同
+# 第 0 步：把串口输出抓成文件。在哪台机器执行？——USB 转串口线插在哪台机器，就在哪台做
+# ── 接法一：串口线插 Windows（本板常见接法）──
+#   MobaXterm：Session → Serial，选 COM 口（设备管理器里看，如 COM6）、波特率 1500000，
+#   在 Advanced settings 里把 Session logging 勾选为 Print to file 并指定保存路径；
+#   复位板卡跑完一轮启动，日志文件就存好了（后续命令在 Git Bash 里对它执行）
+# ── 接法二：串口线插 Linux 主机（或 VMware Ubuntu 已透传 USB 串口设备）──
+picocom -b 1500000 /dev/ttyUSB0 | tee boot.log    # 复位板卡跑完整一轮，Ctrl+A 再按 X 退出
 ```
 
-以下 1~4 全部在 PC 侧执行（Git Bash / WSL / Linux 均可），对象是抓出来的 `boot.log`：
+以下 1~4 在**日志文件所在的那台机器**上执行（Windows 抓的就开 Git Bash/WSL，Linux 抓的就在 Linux，对象都是抓出来的 `boot.log`）：
 
 ```bash
 # 1. 阶段索引：每级引导从第几行开始
