@@ -1,8 +1,8 @@
-\---  
+---
 post_id: null  
 title: "RV1126B 启动排障：串口日志定位卡死级"  
 date: 2026-11-11  
-updated: 2026-11-16  
+updated: 2026-11-18  
 product: "EASY-EAI-Nano-TB"  
 labels: [底层开发, 硬件, 配置兼容]  
 status: draft  
@@ -67,11 +67,27 @@ Net:   No ethernet found.
 
 两个快速判据：`Model:` 退化成 **Evaluation board**（正常是 NANO V10 Board）；`No ethernet found`——网卡随 dtb 一起没了，**此时 tftp 救援不可用**，只能走 USB。
 
-### 六、两个免烧录自救通道
+### 六、三个自救通道（逐条实测复现）
 
-**① `bootdelay=0` 也能拦。** 这块板 `bootdelay` 是 0，但 autoboot 前持续按住 Ctrl+C 依然能进 U-Boot 命令行——RK 的检测逻辑与 bootdelay 值无关。卡在内核之前的故障，都有命令行可救。
+**① `bootdelay=0` 也能拦。** 这块板 `bootdelay` 是 0，reboot 后从串口持续按 Ctrl+C，autoboot 第 0 秒就被打断：
 
-**② `ums 0 mmc 0`。** 在 U-Boot 命令行执行后，串口出现 `/ - \ |` 旋转符表示在等 USB 主机；用 USB 线连 PC，eMMC 直接变成一块磁盘，可从 PC 侧 `dd` 写回损坏的分区，全程不用 Maskrom，Ctrl+C 退出。
+```
+Hit key to stop autoboot('CTRL+C'):  0
+=>
+```
+
+RK 的检测逻辑与 bootdelay 值无关。卡在内核之前的故障，都有命令行可救。
+
+**② `ums 0 mmc 0`：eMMC 变成 PC 的一块磁盘。** 先把 boot 分区首 1MiB 清零复现故障。这里有个必须知道的坑：**U-Boot 命令行数字默认按十六进制解析**——`mmc erase 32768 2048` 里的 32768 被当成 0x32768（约 101MiB 处），擦到了别的地方；扇区号要换算成 hex 再敲，本例正确写法是 `mmc erase 8000 800`。复位后 U-Boot 停在 `=>`（现象同上一节），执行：
+
+```
+=> ums 0 mmc 0
+UMS: LUN 0, dev 0, hwpart 0, sector 0x0, count 0x747c000
+```
+
+串口出现 `/ - \ |` 旋转符表示在等 USB 主机。USB 线把板卡 OTG 口连 PC 后，eMMC 整盘枚举成一块 58.2GiB 的裸磁盘（Windows 下是 "Linux UMS disk 0"/PhysicalDrive，Linux 下是 /dev/sdX），从 PC 侧把备份写回 16MiB 偏移即完成修复，全程不用 Maskrom，Ctrl+C 退出。注意：Windows 直写 PhysicalDrive 需要管理员权限的终端，普通 PowerShell 会被拒绝。
+
+**③ U-Boot 活着就能进 Loader 模式，不用按 Maskrom 键。** `=>` 里执行 `rockusb 0 mmc 0`，芯片直接进下载模式，RKDevTool 显示「发现一个LOADER设备」——比 Maskrom 少了按键操作。本次实测就是走这条路恢复的：只烧厂商 `boot.img`（地址 0x8000），复位后完整启动链恢复，`Model:` 回到 NANO V10 Board，boot 分区 16MiB 处 FIT 魔数 `d00dfeed` 验证通过。
 
 一个反面实测：在 U-Boot 里 `setenv bootargs` 改 `root=` 是**无效**的——RK 的 `boot_fit` 会按分区表重新生成并覆盖。想改内核参数得动 boot 分区，不是改环境变量。
 
@@ -134,9 +150,9 @@ phase(){ grep -anE '^(DDR|U-Boot |NOTICE:  BL31|Starting kernel)' "$1"; }  # 阶
 
 - 排障入口是串口最后一行日志，对照判定表倒推卡死级，先别急着重烧。
 - 动手前先备份：`dd if=/dev/mmcblk0 bs=1M count=272` 一条命令保住 GPT 到 recovery 的全部引导区。
-- uboot 分区有 A/B 冗余，单槽报错可不管；boot 分区坏优先试 `ums` 自救，省一次烧录。
+- uboot 分区有 A/B 冗余，单槽报错可不管；boot 分区坏优先试 `ums` 写回，写不了就用 `rockusb` 进 Loader 模式重烧，都不用按 Maskrom 键。
 - 烧录文件认准厂商 rockdev 版本。
 
 ### 十、结语
 
-排障的全部思路，就是把"板子坏了"缩小成"哪一级坏了"：完全无输出查 idbloader，`Not fit magic` 查 uboot 分区，`No fit blob` 查 boot 分区。多数情况其实不用烧录——单槽报错是冗余在干活，boot 分区坏还能用 `ums` 从 PC 侧写回。真走到 Maskrom 那一步时，记住两件事：先有备份，再认准厂商 rockdev 版本的文件，就不会越救越坏。
+排障的全部思路，就是把"板子坏了"缩小成"哪一级坏了"：完全无输出查 idbloader，`Not fit magic` 查 uboot 分区，`No fit blob` 查 boot 分区。多数情况其实不用烧录——单槽报错是冗余在干活，boot 分区坏可以 `ums` 从 PC 侧写回；U-Boot 还活着时，`rockusb` 一条命令就进下载模式，连 Maskrom 键都不用按。真走到 Maskrom 那一步时，记住两件事：先有备份，再认准厂商 rockdev 版本的文件，就不会越救越坏。

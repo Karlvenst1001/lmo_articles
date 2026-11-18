@@ -1,0 +1,305 @@
+===== COM6@1500000 Wed Nov 18 16:07:54 2026 trigger=reboot keys=ctrl-c =====
+
+[?2004l[?2004h]0;root@EASY-EAI-NANO-TB: /root@EASY-EAI-NANO-TB:/# reboot
+[?2004l[?2004h]0;root@EASY-EAI-NANO-TB: /root@EASY-EAI-NANO-TB:/# [[0;32m  OK  [0m] Removed slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbluetooth.target[0m - Bluetooth Support.
+[[0;32m  OK  [0m] Stopped target [0;1;39mgraphical.target[0m - Graphical Interface.
+[[0;32m  OK  [0m] Stopped target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Stopped target [0;1;39mrpcbind.target[0m - RPC Port Mapper.
+[[0;32m  OK  [0m] Stopped target [0;1;39msound.target[0m - Sound Card.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Stopped [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Stopped [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Stopped [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Stopped [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Stopped [0;1;39mmotd-news.timer[0m - Message of the Day.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mtime-set.target[0m - System Time Set.
+[[0;32m  OK  [0m] Stopped target [0;1;39musb-gadget.target[0m - Hardware activated USB gadget.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-rfkill.socket[0m - Loa…ll Switch Status /dev/rfkill Watch.
+         Stopping [0;1;39malsa-restore.service[0m - Save/Restore Sound Card State...
+         Stopping [0;1;39mbluetooth.service[0m - Bluetooth service...
+         Stopping [0;1;39mcron.service[0m - Regular ba…ground program processing daemon...
+         Stopping [0;1;39mgetty@tty1.service[0m - Getty on tty1...
+         Stopping [0;1;39mnfs-blkmap.service[0m - pNFS block layout mapping daemon...
+         Stopping [0;1;39mnfs-server.service[0m - NFS server and services...
+         Stopping [0;1;39mpolkit.service[0m - Authorization Manager...
+         Stopping [0;1;39mrsyslog.service[0m - System Logging Service...
+         Stopping [0;1;39mserial-getty@ttyFIQ0.service[0m - Serial Getty on ttyFIQ0...
+         Stopping [0;1;39mssh.service[0m - OpenBSD Secure Shell server...
+         Stopping [0;1;39msystemd-logind.service[0m - User Login Management...
+         Stopping [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Stopping [0;1;39mzramswap.service[0m - Linux zramswap setup...
+[[0;32m  OK  [0m] Stopped [0;1;39mnfs-blkmap.service[0m - pNFS block layout mapping daemon.
+[[0;32m  OK  [0m] Stopped [0;1;39mbluetooth.service[0m - Bluetooth service.
+[[0;32m  OK  [0m] Stopped [0;1;39mcron.service[0m - Regular background program processing daemon.
+[[0;32m  OK  [0m] Stopped [0;1;39mrsyslog.service[0m - System Logging Service.
+[[0;32m  OK  [0m] Stopped [0;1;39mserial-getty@ttyFIQ0.service[0m - Serial Getty on ttyFIQ0.
+[[0;32m  OK  [0m] Stopped [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Stopped [0;1;39mpolkit.service[0m - Authorization Manager.
+[[0;32m  OK  [0m] Stopped [0;1;39mssh.service[0m - OpenBSD Secure Shell server.
+[[0;32m  OK  [0m] Stopped [0;1;39malsa-restore.service[0m - Save/Restore Sound Card State.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-zram0.swap[0m - /dev/zram0.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Stopped [0;1;39mrc-local.service[0m - /etc/rc.local Compatibility.
+         Stopping [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnfs-client.target[0m - NFS client services.
+[[0;32m  OK  [0m] Stopped [0;1;39mnfs-server.service[0m - NFS server and services.
+         Stopping [0;1;39mnfs-idmapd.service[0m - NFSv4 ID-name mapping service...
+         Stopping [0;1;39mnfs-mountd.service[0m - NFS Mount Daemon...
+         Stopping [0;1;39mnfsdcld.service[0m - NFSv4 Client Tracking Daemon...
+         Stopping [0;1;39mrpc-statd.service[0m - NFS s…tus monitor for NFSv2/3 locking....
+[[0;32m  OK  [0m] Stopped [0;1;39mrpc-statd.service[0m - NFS status monitor for NFSv2/3 locking..
+[[0;32m  OK  [0m] Stopped target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Stopped [0;1;39mnfs-idmapd.service[0m - NFSv4 ID-name mapping service.
+[[0;32m  OK  [0m] Stopped [0;1;39mnfsdcld.service[0m - NFSv4 Client Tracking Daemon.
+[[0;32m  OK  [0m] Stopped [0;1;39mnfs-mountd.service[0m - NFS Mount Daemon.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-online.target[0m - Network is Online.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Stopped target [0;1;39mrpc_pipefs.target[0m.
+         Unmounting [0;1;39mrun-rpc_pipefs.mount[0m - RPC Pipe File System...
+         Stopping [0;1;39mfsidd.service[0m - NFS FSID Daemon...
+         Stopping [0;1;39msystemd-networkd.service[0m - Network Configuration...
+         Stopping [0;1;39mwpa_supplicant.service[0m - WPA supplicant...
+[[0;32m  OK  [0m] Stopped [0;1;39mfsidd.service[0m - NFS FSID Daemon.
+[[0;32m  OK  [0m] Stopped [0;1;39mwpa_supplicant.service[0m - WPA supplicant.
+[[0;32m  OK  [0m] Stopped [0;1;39mzramswap.service[0m - Linux zramswap setup.
+[[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Stopped target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Stopped target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Removed slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Stopped target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Closed [0;1;39mssh.socket[0m - OpenBSD Secure Shell server socket.
+[[0;32m  OK  [0m] Stopped target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Stopped target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Stopped target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Stopped target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Closed [0;1;39msyslog.socket[0m - Syslog Socket.
+         Stopping [0;1;39msystemd-backlight@backlig…[0mrightness of backlight:backlight...
+         Stopping [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Stopping [0;1;39msystemd-timesyncd.service[0m - Network Time Synchronization...
+         Stopping [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-networkd.service[0m - Network Configuration.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-timesyncd.service[0m - Network Time Synchronization.
+[[0;32m  OK  [0m] Unmounted [0;1;39mrun-rpc_pipefs.mount[0m - RPC Pipe File System.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-backlight@backligh…[0m Brightness of backlight:backlight.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dba…[0m - Slice /system/systemd-backlight.
+[[0;32m  OK  [0m] Closed [0;1;39msystemd-networkd.socket[0m - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-update-utmp.servic…[0mecord System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup.ser…[0mate Volatile Files and Directories.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs.target[0m - Local File Systems.
+         Unmounting [0;1;39mtmp.mount[0m - /tmp...
+[[0;1;31mFAILED[0m] Failed unmounting [0;1;39mtmp.mount[0m - /tmp.
+[[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Stopped target [0;1;39mswap.target[0m - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-remount-fs.service[0m…mount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-tmpfiles-setup-dev…[0mic Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Reached target [0;1;39mshutdown.target[0m - System Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-reboot.service[0m - System Reboot.
+[[0;32m  OK  [0m] Reached target [0;1;39mreboot.target[0m - System Reboot.
+[ 2287.158540] watchdog: watchdog0: watchdog did not stop!
+[ 2287.250344] wifi:tx disassoc, code[3], peer[76:08:AA:18:XX:XX].
+[ 2287.305354] dwc3 21500000.usb: request ffffff8002963000 was not queued to ep0out
+[ 2287.313618] wifi:tx deauth, code[6], peer[76:08:AA:18:XX:XX].
+[ 2287.357482] hmac_fsm_change_state_etc state 5, vap_id 1
+[ 2287.486987] plat_soc:W]plat_reboot_cb: action[1]. 
+[ 2287.487002] plat_soc:EMERG]wlan sys_shutdown
+[ 2287.487012] frw_stop_hcc_service type:6, ret=0
+[ 2287.487019] frw_stop_hcc_service type:4, ret=0
+[ 2287.487024] [FRW] frw_timer_exit enter
+[ 2287.487030] [FRW] there are timers not destory, core[0]!!
+[ 2287.487037] [FRW] {frw_timer_exit_clean:: timer tick count[151987]
+[ 2287.487044] [FRW] frw_main_exit_etc end
+[ 2287.655147] [SDIO][I]shutdown func=-110![sdio_dev_shutdown_disable:2320]
+[ 2287.681067] reboot: Restarting system
+DDR 6d04c3b809 wesley.yao 25/11/27-14:41:46,fwver: v1.09
+In
+Derate1 tREFI1x SR93 PD13
+rgef1
+ddrconf 12
+DDR4, 324MHz
+BW=32 Col=10 Bk=4 BG=2 CS0_Row=16 CS=1 Die BW=16 Size=2048MB
+
+Change to: 324MHz
+clk skew: 0x84
+
+Change to: 630MHz
+clk skew: 0x84
+rx vref: 42.0%
+tx vref: 75.7%
+
+Change to: 780MHz
+clk skew: 0x84
+rx vref: 42.0%
+tx vref: 77.7%
+
+Change to: 1332MHz
+clk skew: 0x84
+Read gate CS0 result: Byte0 0x285, Byte1 0x25a, Byte2 0x27f, Byte3 0x269,
+rx vref: 44.0%
+Read train CS0 result:
+DQS0: 0x31
+min:   0x06 0x03 0x03 0x04 0x06 0x02 0x04 0x02
+mid:   0x1F 0x1D 0x1D 0x1F 0x1F 0x1C 0x1D 0x1D
+max:   0x39 0x38 0x37 0x3A 0x38 0x37 0x37 0x38
+range: 0x33 0x35 0x34 0x36 0x32 0x35 0x33 0x36
+DQS1: 0x2f
+min:   0x04 0x03 0x01 0x02 0x02 0x01 0x03 0x03
+mid:   0x1C 0x1D 0x1B 0x1B 0x1C 0x1A 0x1C 0x1C
+max:   0x35 0x37 0x35 0x35 0x37 0x34 0x35 0x35
+range: 0x31 0x34 0x34 0x33 0x35 0x33 0x32 0x32
+DQS2: 0x31
+min:   0x02 0x03 0x03 0x04 0x01 0x03 0x03 0x04
+mid:   0x1C 0x1D 0x1D 0x1E 0x1C 0x1D 0x1D 0x1D
+max:   0x37 0x37 0x37 0x38 0x37 0x37 0x37 0x37
+range: 0x35 0x34 0x34 0x34 0x36 0x34 0x34 0x33
+DQS3: 0x32
+min:   0x05 0x07 0x07 0x02 0x05 0x04 0x07 0x04
+mid:   0x1E 0x20 0x21 0x1D 0x1F 0x1D 0x1E 0x1D
+max:   0x38 0x39 0x3C 0x38 0x39 0x36 0x36 0x37
+range: 0x33 0x32 0x35 0x36 0x34 0x32 0x2F 0x33
+tx vref: 73.7%
+Write train CS0 result:
+DQS0: 0xad
+min:   0x95 0x91 0x94 0x94 0x94 0x93 0x92 0x92 0x94
+mid:   0xB0 0xAD 0xAE 0xAF 0xAF 0xAE 0xAE 0xAE 0xB1
+max:   0xCB 0xCA 0xC8 0xCB 0xCA 0xCA 0xCA 0xCB 0xCE
+range: 0x36 0x39 0x34 0x37 0x36 0x37 0x38 0x39 0x3A
+DQS1: 0x98
+min:   0x83 0x83 0x7F 0x7F 0x7F 0x7F 0x83 0x7F 0x82
+mid:   0x9D 0x9C 0x9A 0x99 0x99 0x99 0x9B 0x99 0x9C
+max:   0xB7 0xB6 0xB5 0xB4 0xB4 0xB4 0xB4 0xB3 0xB7
+range: 0x34 0x33 0x36 0x35 0x35 0x35 0x31 0x34 0x35
+DQS2: 0xb1
+min:   0x97 0x99 0x98 0x98 0x96 0x98 0x99 0x96 0x99
+mid:   0xB3 0xB4 0xB3 0xB3 0xB3 0xB3 0xB4 0xB2 0xB6
+max:   0xCF 0xD0 0xCF 0xCF 0xD0 0xCF 0xCF 0xCF 0xD3
+range: 0x38 0x37 0x37 0x37 0x3A 0x37 0x36 0x39 0x3A
+DQS3: 0x94
+min:   0x7D 0x7F 0x7B 0x79 0x7A 0x7B 0x7D 0x7D 0x7C
+mid:   0x97 0x9A 0x96 0x94 0x94 0x94 0x97 0x97 0x98
+max:   0xB1 0xB5 0xB1 0xAF 0xAF 0xAE 0xB1 0xB1 0xB5
+range: 0x34 0x36 0x36 0x36 0x35 0x33 0x34 0x34 0x39
+out
+U-Boot SPL board init
+U-Boot SPL next-dev-g4613569edb-250929 #zhangdexu (Sep 21 2026 - 03:22:45)
+Ram size: 80000000
+Trying to boot from MMC2
+MMC: no card present
+mmc_init: -123, time 1
+spl: mmc init failed with error: -123
+Trying to boot from MMC1
+Best phase range 270-203 (27 len)
+Successfully tuned phase to 57, used 1ms
+No bootable slots found, use lastboot.
+Trying fit image at 0x4000 sector
+## Verified-boot: 0
+## Checking atf-1 0x40000000 (lzma @0x40200000) ... sha256(d63d9bf6ba...) + sha256(b0f62cccba...) + OK
+## Checking uboot 0x40200000 (lzma @0x40400000) ... sha256(a3e3bc91ff...) + sha256(533cf2bcbb...) + OK
+## Checking fdt 0x40303528 ... sha256(c35b05800c...) + OK
+## Checking atf-2 0x3ffbb000 ... sha256(43c0a8f55e...) + OK
+## Checking atf-3 0x3ff1e000 ... sha256(96c0541dae...) + OK
+## Checking atf-4 0x3ffbd000 ... sha256(8cb1ae2802...) + OK
+Jumping to U-Boot(0x40200000) via ARM Trusted Firmware(0x40000000)
+tsadc otp bias=0x0 offset=0x0, grf offset=0x0
+tsadc width=0x209e1816 14516 lo=6166 hi=8350, bias=0x4c
+Total: 200.638/255.404 ms
+
+INFO:    Preloader serial: 0
+NOTICE:  BL31: v2.12(release):v2.12.0-84-gbe86983f3:derrick.huang, fwver: v1.13
+NOTICE:  BL31: Built : 11:56:29, Dec 10 2025
+INFO:    SOC (0x52561126)
+INFO:    soc warm boot, reset status: 0xbeef0001
+INFO:    ARM GICv2 driver initialized
+INFO:    idle_st=0x0, pd_st=0x0
+INFO:    dfs DDR fsp_param[0].freq_mhz= 1332MHz
+INFO:    dfs DDR fsp_param[1].freq_mhz= 324MHz
+INFO:    dfs DDR fsp_param[2].freq_mhz= 630MHz
+INFO:    dfs DDR fsp_param[3].freq_mhz= 780MHz
+INFO:    Using opteed sec cpu_context!
+INFO:    boot cpu mask: 1
+INFO:    BL31: Initializing runtime services
+WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC`s destined for OPTEE will return SMC_UNK
+ERROR:   Error initializing runtime service opteed_fast
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x40200000
+INFO:    SPSR = 0x3c9
+
+
+U-Boot next-dev-g4613569edb-250929 #zhangdexu (Sep 21 2026 - 03:22:45 +0000)
+
+Model: Rockchip RV1126B Evaluation board
+MPIDR: 0x0
+PreSerial: 0, raw, 0x20810000
+DRAM:  2 GiB
+Sysmem: init
+Relocation Offset: 7d95d000
+Relocation fdt: bb7fa208 - bb7fece0, kfdt: 40308000 - 40309591
+CR: M/C/I
+Using default environment
+
+Hotkey: ctrl+c
+DM: v2
+mmc@21470000: 0, mmc@21d60000: 1
+Best phase range 270-203 (27 len)
+Successfully tuned phase to 57, used 1ms
+Bootdev(atags): mmc 0
+MMC0: HS200, 200Mhz
+PartType: EFI
+boot mode: normal
+RESC: 'boot', blk@0x000140ec
+resource: sha256+
+FIT: no signed, no conf required
+DTB: rk-kernel.dtb
+HASH(ce): OK
+I2c0 speed: 100000Hz
+PMIC:  RK8013 (on=0x20, off=0x00, req_dvs: 0, act: high)
+vdd_npu 950000 uV
+vdd_logic 900000 uV
+vdd_cpu init 950000 uV
+use 0xbde00000 as drm logo base memory
+Can't get crtc id, default set to id = 0
+Could not find baseparameter partition
+Model: Rockchip RV1126B NANO V10 Board
+Rockchip UBOOT DRM driver version: v1.0.1
+Using display timing dts
+dsi@22120000:  detailed mode clock 68220 kHz, flags[a]
+    H: 0800 0815 0835 0860
+    V: 1280 1310 1314 1322
+bus_format: 100e
+VOP:0x22150000 update mode to: 800x1280p60, type: MIPI0
+VOP:0x22150000 set crtc_clock to 68220KHz, get 66000000Hz
+Unsupported bt709f at 10bit csc depth, use bt601f instead
+VOP:0x22150000 set plane [720x270->720x270@40x505] fmt[0] addr[0xbde00000]
+final DSI-Link bandwidth: 480 Mbps x 4
+CLK: (uboot. arm: enter 0 KHz, init 0 KHz, kernel 0N/A)
+  gpll 1188000 KHz
+  aupll 786431 KHz
+  cpll 1000000 KHz
+  aclk_peri_root 200000 KHz
+  pclk_peri_root 100000 KHz
+  aclk_top_root 600000 KHz
+  pclk_top_root 100000 KHz
+  aclk_bus_root 400000 KHz
+  hclk_bus_root 200000 KHz
+  pclk_bus_root 100000 KHz
+  busclk_pmu_src 100000 KHz
+Net:   eth0: ethernet@21c70000
+Hit key to stop autoboot('CTRL+C'):  0  0
+=> 
+===== 结束 Wed Nov 18 16:07:56 2026 hit=True =====
