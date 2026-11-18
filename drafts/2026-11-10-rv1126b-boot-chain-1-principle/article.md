@@ -1,13 +1,14 @@
-\---  
-post_id: null  
-title: "RV1126B 启动链路：五级引导从 BootROM 到 Rootfs"  
-date: 2026-11-11  
-updated: 2026-11-12  
-product: "EASY-EAI-Nano-TB"  
-labels: [底层开发, 硬件, 配置兼容]  
-status: draft  
-source: null  
-\---
+---
+post_id: null
+title: "RV1126B 启动链路：五级引导从 BootROM 到 Rootfs"
+date: 2026-11-11
+updated: 2026-11-12
+planned: 2026-12
+product: "EASY-EAI-Nano-TB"
+labels: [底层开发, 硬件, 配置兼容]
+status: draft
+source: null
+---
 
 # RV1126B 启动链路：五级引导从 BootROM 到 Rootfs
 
