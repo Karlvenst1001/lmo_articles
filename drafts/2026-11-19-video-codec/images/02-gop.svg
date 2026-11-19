@@ -1,67 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
-  <rect width="680" height="240" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="250" fill="#ffffff"/>
 
   <!-- 标题 -->
-  <text x="337" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">GOP 结构：I 帧开头，后面 P 帧逐个参考前帧</text>
+  <text x="337" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">GOP 结构：I 帧自包含，P/B 帧只存相对前帧的差异</text>
 
-  <!-- 七个块：I P P P P P P，宽62 高44，y=110，gap30 -->
+  <!-- GOP 范围括号（框住块与参考箭头） -->
+  <g stroke="#5f6368" stroke-width="1.5">
+    <line x1="18" y1="46" x2="18" y2="168"/>
+    <line x1="656" y1="46" x2="656" y2="168"/>
+    <line x1="18" y1="46" x2="656" y2="46"/>
+    <line x1="18" y1="168" x2="656" y2="168"/>
+  </g>
+
+  <!-- 七个块：I P P P P P P，宽62 高44，y=114，中心距92 -->
   <g stroke-width="1.5">
-    <rect x="30"  y="110" width="62" height="44" rx="8" fill="#fdeceb" stroke="#c5221f"/>
-    <rect x="122" y="110" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
-    <rect x="214" y="110" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
-    <rect x="306" y="110" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
-    <rect x="398" y="110" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
-    <rect x="490" y="110" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
-    <rect x="582" y="110" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="30"  y="114" width="62" height="44" rx="8" fill="#fdeceb" stroke="#c5221f"/>
+    <rect x="122" y="114" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="214" y="114" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="306" y="114" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="398" y="114" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="490" y="114" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="582" y="114" width="62" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
   </g>
 
   <!-- 帧字母 -->
   <g font-size="17" font-weight="bold" text-anchor="middle">
-    <text x="61"  y="138" fill="#c5221f">I</text>
-    <text x="153" y="138" fill="#1a73e8">P</text>
-    <text x="245" y="138" fill="#1a73e8">P</text>
-    <text x="337" y="138" fill="#1a73e8">P</text>
-    <text x="429" y="138" fill="#1a73e8">P</text>
-    <text x="521" y="138" fill="#1a73e8">P</text>
-    <text x="613" y="138" fill="#1a73e8">P</text>
+    <text x="61"  y="142" fill="#c5221f">I</text>
+    <text x="153" y="142" fill="#1a73e8">P</text>
+    <text x="245" y="142" fill="#1a73e8">P</text>
+    <text x="337" y="142" fill="#1a73e8">P</text>
+    <text x="429" y="142" fill="#1a73e8">P</text>
+    <text x="521" y="142" fill="#1a73e8">P</text>
+    <text x="613" y="142" fill="#1a73e8">P</text>
   </g>
 
-  <!-- 参考箭头：每个 P 折线指向前一帧 -->
+  <!-- 参考弧线箭头：每个 P 指向左邻帧（P 顶 → 前帧顶），弧顶 y=66 -->
   <g stroke="#9aa0a6" stroke-width="1.5" fill="#9aa0a6">
     <!-- P1(153) -> I(61) -->
-    <polyline points="147,108 147,82 71,82" fill="none"/>
-    <polygon points="63,82 71,78 71,86"/>
+    <path d="M 153 112 Q 107 66 67 112" fill="none"/>
+    <polygon points="55,112 67,112 61,120"/>
     <!-- P2(245) -> P1(153) -->
-    <polyline points="239,108 239,82 163,82" fill="none"/>
-    <polygon points="155,82 163,78 163,86"/>
+    <path d="M 245 112 Q 199 66 159 112" fill="none"/>
+    <polygon points="147,112 159,112 153,120"/>
     <!-- P3(337) -> P2(245) -->
-    <polyline points="331,108 331,82 255,82" fill="none"/>
-    <polygon points="247,82 255,78 255,86"/>
+    <path d="M 337 112 Q 291 66 251 112" fill="none"/>
+    <polygon points="239,112 251,112 245,120"/>
     <!-- P4(429) -> P3(337) -->
-    <polyline points="423,108 423,82 347,82" fill="none"/>
-    <polygon points="339,82 347,78 347,86"/>
+    <path d="M 429 112 Q 383 66 343 112" fill="none"/>
+    <polygon points="331,112 343,112 337,120"/>
     <!-- P5(521) -> P4(429) -->
-    <polyline points="515,108 515,82 439,82" fill="none"/>
-    <polygon points="431,82 439,78 439,86"/>
+    <path d="M 521 112 Q 475 66 435 112" fill="none"/>
+    <polygon points="423,112 435,112 429,120"/>
     <!-- P6(613) -> P5(521) -->
-    <polyline points="607,108 607,82 531,82" fill="none"/>
-    <polygon points="523,82 531,78 531,86"/>
+    <path d="M 613 112 Q 567 66 527 112" fill="none"/>
+    <polygon points="515,112 527,112 521,120"/>
   </g>
 
-  <!-- 说明 -->
+  <!-- 块下说明（括号外） -->
   <g font-size="11.5" fill="#5f6368" text-anchor="middle">
-    <text x="61"  y="172">自包含</text>
-    <text x="61"  y="188">（完整编码）</text>
-    <text x="398" y="172">参考前一帧，只存差异</text>
-    <text x="398" y="188">（运动矢量 + 残差）</text>
+    <text x="61"  y="184">自包含</text>
+    <text x="61"  y="200">（完整编码）</text>
+    <text x="398" y="184">参考前一帧，只存差异</text>
+    <text x="398" y="200">（运动矢量 + 残差）</text>
   </g>
 
-  <!-- GOP 范围括号 -->
-  <line x1="18" y1="96" x2="18" y2="196" stroke="#5f6368" stroke-width="1.5"/>
-  <line x1="656" y1="96" x2="656" y2="196" stroke="#5f6368" stroke-width="1.5"/>
-  <line x1="337" y1="96" x2="337" y2="96" stroke="#5f6368" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="337" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">一个 GOP = 1 个 I 帧 + N 个 P/B 帧</text>
+  <!-- GOP 标签（底部，避开箭头与说明） -->
+  <text x="337" y="226" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f2937">一个 GOP = 1 个 I 帧 + N 个 P/B 帧，箭头表示 P/B 帧参考前一帧</text>
 
-  <!-- 底部 -->
-  <text x="337" y="222" text-anchor="middle" font-size="11" fill="#9aa0a6">解码从最近的 I 帧开始逐帧重建——这就是拖进度条偶尔卡一下的原因</text>
+  <!-- 底部补充 -->
+  <text x="337" y="244" text-anchor="middle" font-size="10.5" fill="#9aa0a6">解码从最近的 I 帧开始逐帧重建，这就是拖进度条偶尔卡一下的原因</text>
 </svg>
