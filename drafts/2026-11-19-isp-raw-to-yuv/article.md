@@ -1,6 +1,6 @@
 ---
 post_id: null
-title: "ISP 是怎么把 RAW 变成好看图像的"
+title: "从 RAW 到 YUV：RV1126B ISP 图像处理流水线解析"
 date: 2026-11-19
 updated: 2026-11-19
 planned: 2026-12
@@ -10,7 +10,7 @@ status: draft
 source: null
 ---
 
-# ISP 是怎么把 RAW 变成好看图像的
+# 从 RAW 到 YUV：RV1126B ISP 图像处理流水线解析
 
 ### 一、简介
 
