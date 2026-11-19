@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="320" fill="#ffffff"/>
+
+  <!-- 五个关卡框 -->
+  <g stroke-width="1.5">
+    <!-- 0 摄像头方案 -->
+    <rect x="14" y="60" width="118" height="92" rx="10" fill="#fdeceb" stroke="#c5221f"/>
+    <text x="73" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">摄像头方案</text>
+    <text x="73" y="108" text-anchor="middle" font-size="11" fill="#5f6368">宽×高×帧率×路数</text>
+    <text x="73" y="126" text-anchor="middle" font-size="11" fill="#5f6368">算出总像素速率</text>
+    <text x="73" y="142" text-anchor="middle" font-size="10" fill="#9aa0a6">单位 Mpix/s</text>
+
+    <!-- 1 接口账 -->
+    <rect x="146" y="60" width="118" height="92" rx="10" fill="#e8f0fe" stroke="#1a73e8"/>
+    <text x="205" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">① 接口账</text>
+    <text x="205" y="108" text-anchor="middle" font-size="11" fill="#5f6368">CSI 每路 4-lane</text>
+    <text x="205" y="126" text-anchor="middle" font-size="11" fill="#5f6368">容量 10 Gbps</text>
+    <text x="205" y="142" text-anchor="middle" font-size="10" fill="#9aa0a6">RAW10/12 数据流</text>
+
+    <!-- 2 ISP 账 -->
+    <rect x="278" y="60" width="118" height="92" rx="10" fill="#fef7e0" stroke="#f9ab00"/>
+    <text x="337" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">② ISP 账</text>
+    <text x="337" y="108" text-anchor="middle" font-size="11" fill="#5f6368">上限 360 Mpix/s</text>
+    <text x="337" y="126" text-anchor="middle" font-size="11" fill="#5f6368">AI-ISP 上限 240</text>
+    <text x="337" y="142" text-anchor="middle" font-size="10" fill="#9aa0a6">多路合并计算</text>
+
+    <!-- 3 屏账 -->
+    <rect x="410" y="60" width="118" height="92" rx="10" fill="#e6f4ea" stroke="#188038"/>
+    <text x="469" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">③ 屏账</text>
+    <text x="469" y="108" text-anchor="middle" font-size="11" fill="#5f6368">DSI 上限 1080p@60</text>
+    <text x="469" y="126" text-anchor="middle" font-size="11" fill="#5f6368">总带宽 6 Gbps</text>
+    <text x="469" y="142" text-anchor="middle" font-size="10" fill="#9aa0a6">RGB24 数据量</text>
+
+    <!-- 4 组合可行 -->
+    <rect x="542" y="60" width="118" height="92" rx="10" fill="#f3e8fd" stroke="#8430ce"/>
+    <text x="601" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">组合可行</text>
+    <text x="601" y="108" text-anchor="middle" font-size="11" fill="#5f6368">预算按 70~80% 用</text>
+    <text x="601" y="126" text-anchor="middle" font-size="11" fill="#5f6368">留编码/NPU 余量</text>
+    <text x="601" y="142" text-anchor="middle" font-size="10" fill="#9aa0a6">板上实测确认</text>
+  </g>
+
+  <!-- 关卡间箭头 -->
+  <g stroke="#5f6368" stroke-width="2" fill="#5f6368">
+    <line x1="132" y1="106" x2="142" y2="106"/><polygon points="142,102 148,106 142,110"/>
+    <line x1="264" y1="106" x2="274" y2="106"/><polygon points="274,102 280,106 274,110"/>
+    <line x1="396" y1="106" x2="406" y2="106"/><polygon points="406,102 412,106 406,110"/>
+    <line x1="528" y1="106" x2="538" y2="106"/><polygon points="538,102 544,106 538,110"/>
+  </g>
+
+  <!-- 顶部说明条 -->
+  <rect x="14" y="26" width="646" height="22" rx="6" fill="#f1f3f4"/>
+  <text x="337" y="42" text-anchor="middle" font-size="11.5" fill="#5f6368">选型三道关卡依次过账，全部通过才算组合可行</text>
+
+  <!-- 失败回退路径 -->
+  <g stroke="#c5221f" stroke-width="1.5" stroke-dasharray="5 4" fill="#c5221f">
+    <line x1="205" y1="152" x2="205" y2="210"/>
+    <line x1="337" y1="152" x2="337" y2="210"/>
+    <line x1="469" y1="152" x2="469" y2="210"/>
+    <polygon points="463,210 469,218 475,210"/>
+  </g>
+  <text x="490" y="196" font-size="11" fill="#c5221f">任一关超出 ↓</text>
+
+  <rect x="120" y="222" width="440" height="56" rx="10" fill="#fafafa" stroke="#c5221f" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="340" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#c5221f">调整方案重新过账</text>
+  <text x="340" y="266" text-anchor="middle" font-size="11" fill="#5f6368">降分辨率 · 降帧率 · 减路数 · 换屏</text>
+</svg>
