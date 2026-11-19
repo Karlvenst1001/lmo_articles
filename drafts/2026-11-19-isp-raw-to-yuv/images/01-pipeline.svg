@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="330" fill="#ffffff"/>
+
+  <!-- 五个流水线框 -->
+  <g stroke-width="1.5">
+    <!-- 1 传感器采集 -->
+    <rect x="14" y="72" width="118" height="92" rx="10" fill="#fdeceb" stroke="#c5221f"/>
+    <text x="73" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">传感器采集</text>
+    <text x="73" y="120" text-anchor="middle" font-size="11" fill="#5f6368">输出 RAW</text>
+    <text x="73" y="138" text-anchor="middle" font-size="11" fill="#5f6368">拜耳单色点阵</text>
+    <text x="73" y="152" text-anchor="middle" font-size="10" fill="#9aa0a6">见 图2</text>
+
+    <!-- 2 RAW 域处理 -->
+    <rect x="146" y="72" width="118" height="92" rx="10" fill="#e8f0fe" stroke="#1a73e8"/>
+    <text x="205" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">RAW 域处理</text>
+    <text x="205" y="120" text-anchor="middle" font-size="11" fill="#5f6368">黑电平·坏点</text>
+    <text x="205" y="138" text-anchor="middle" font-size="11" fill="#5f6368">阴影校正</text>
+    <text x="205" y="152" text-anchor="middle" font-size="11" fill="#5f6368">去马赛克</text>
+
+    <!-- 3 3A 统计收敛 -->
+    <rect x="278" y="72" width="118" height="92" rx="10" fill="#fef7e0" stroke="#f9ab00"/>
+    <text x="337" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">3A 统计收敛</text>
+    <text x="337" y="120" text-anchor="middle" font-size="11" fill="#5f6368">AE 自动曝光</text>
+    <text x="337" y="138" text-anchor="middle" font-size="11" fill="#5f6368">AWB 白平衡·AF</text>
+    <text x="337" y="152" text-anchor="middle" font-size="11" fill="#5f6368">统计→调参闭环</text>
+
+    <!-- 4 YUV 域处理 -->
+    <rect x="410" y="72" width="118" height="92" rx="10" fill="#e6f4ea" stroke="#188038"/>
+    <text x="469" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">YUV 域处理</text>
+    <text x="469" y="120" text-anchor="middle" font-size="11" fill="#5f6368">降噪·锐化</text>
+    <text x="469" y="138" text-anchor="middle" font-size="11" fill="#5f6368">Gamma 校正</text>
+    <text x="469" y="152" text-anchor="middle" font-size="11" fill="#5f6368">RGB → YUV</text>
+
+    <!-- 5 图像输出 -->
+    <rect x="542" y="72" width="118" height="92" rx="10" fill="#f3e8fd" stroke="#8430ce"/>
+    <text x="601" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">图像输出</text>
+    <text x="601" y="120" text-anchor="middle" font-size="11" fill="#5f6368">YUV 数据</text>
+    <text x="601" y="138" text-anchor="middle" font-size="11" fill="#5f6368">交 VPU 编码</text>
+    <text x="601" y="152" text-anchor="middle" font-size="10" fill="#9aa0a6">见编解码篇</text>
+  </g>
+
+  <!-- 流水线箭头 -->
+  <g stroke="#5f6368" stroke-width="2" fill="#5f6368">
+    <line x1="132" y1="118" x2="142" y2="118"/><polygon points="142,114 148,118 142,122"/>
+    <line x1="264" y1="118" x2="274" y2="118"/><polygon points="274,114 280,118 274,122"/>
+    <line x1="396" y1="118" x2="406" y2="118"/><polygon points="406,114 412,118 406,122"/>
+    <line x1="528" y1="118" x2="538" y2="118"/><polygon points="538,114 544,118 538,122"/>
+  </g>
+
+  <!-- RV1126B 硬件锚定条 -->
+  <rect x="14" y="40" width="646" height="22" rx="6" fill="#f1f3f4"/>
+  <text x="337" y="56" text-anchor="middle" font-size="11.5" fill="#5f6368">RV1126B：12M ISP 覆盖 RAW 域 / 3A / YUV 域三级，8M AI-ISP 在其后做 AI 降噪与增强</text>
+
+  <!-- IQ 虚线框 -->
+  <rect x="170" y="240" width="340" height="56" rx="10" fill="#fafafa" stroke="#9aa0a6" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="340" y="264" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">IQ 调优文件（iqfile）</text>
+  <text x="340" y="284" text-anchor="middle" font-size="11" fill="#5f6368">流水线各级的参数表，SDK 按传感器模组加载</text>
+
+  <!-- 虚线向上供给箭头 -->
+  <g stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="5 4" fill="#9aa0a6">
+    <line x1="230" y1="240" x2="230" y2="170"/><polygon points="226,170 230,164 234,170"/>
+    <line x1="340" y1="240" x2="340" y2="170"/><polygon points="336,170 340,164 344,170"/>
+    <line x1="450" y1="240" x2="450" y2="170"/><polygon points="446,170 450,164 454,170"/>
+  </g>
+  <text x="540" y="272" text-anchor="start" font-size="10.5" fill="#9aa0a6">参数供给 ↑</text>
+</svg>

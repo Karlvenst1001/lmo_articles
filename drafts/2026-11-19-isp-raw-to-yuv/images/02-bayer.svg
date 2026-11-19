@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="240" fill="#ffffff"/>
+
+  <!-- 拜耳 2x2 大格 -->
+  <g stroke="#1f2937" stroke-width="1.5">
+    <rect x="120" y="60" width="90" height="90" fill="#fce8e6"/>
+    <rect x="210" y="60" width="90" height="90" fill="#e6f4ea"/>
+    <rect x="210" y="150" width="90" height="90" fill="#fce8e6"/>
+    <rect x="120" y="150" width="90" height="90" fill="#e6f4ea"/>
+  </g>
+  <rect x="300" y="150" width="90" height="90" fill="#e8f0fe" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- 格内字母 -->
+  <g font-size="30" font-weight="bold" text-anchor="middle">
+    <text x="165" y="115" fill="#c5221f">R</text>
+    <text x="255" y="115" fill="#188038">G</text>
+    <text x="165" y="205" fill="#188038">G</text>
+    <text x="345" y="205" fill="#1a73e8">B</text>
+  </g>
+
+  <!-- RGGB 标注 -->
+  <text x="260" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">拜耳阵列（RGGB 排列）</text>
+
+  <!-- 右侧说明 -->
+  <g font-size="12.5" fill="#1f2937">
+    <text x="430" y="90">每个像素上只盖一片滤色片，</text>
+    <text x="430" y="112">只透一种颜色——RAW 里每个</text>
+    <text x="430" y="134">像素只有一个颜色分量。</text>
+    <text x="430" y="166" fill="#5f6368">绿色占一半（人眼对亮度最敏感），</text>
+    <text x="430" y="188" fill="#5f6368">红、蓝各占四分之一。</text>
+    <text x="430" y="220" fill="#9aa0a6">全彩要靠后级去马赛克插值重建</text>
+  </g>
+
+  <!-- 光线入射箭头 -->
+  <g stroke="#f9ab00" stroke-width="2" fill="#f9ab00">
+    <line x1="40" y1="105" x2="112" y2="105"/>
+    <polygon points="112,101 120,105 112,109"/>
+  </g>
+  <text x="74" y="92" text-anchor="middle" font-size="11.5" fill="#f9ab00">光线</text>
+</svg>
