@@ -1,21 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
   <rect width="680" height="240" fill="#ffffff"/>
 
-  <!-- 拜耳 2x2 大格 -->
+  <!-- 拜耳 2x2 大格：左上R 右上G 左下G 右下B -->
   <g stroke="#1f2937" stroke-width="1.5">
     <rect x="120" y="60" width="90" height="90" fill="#fce8e6"/>
     <rect x="210" y="60" width="90" height="90" fill="#e6f4ea"/>
-    <rect x="210" y="150" width="90" height="90" fill="#fce8e6"/>
+    <rect x="210" y="150" width="90" height="90" fill="#e8f0fe"/>
     <rect x="120" y="150" width="90" height="90" fill="#e6f4ea"/>
   </g>
-  <rect x="300" y="150" width="90" height="90" fill="#e8f0fe" stroke="#1f2937" stroke-width="1.5"/>
 
   <!-- 格内字母 -->
   <g font-size="30" font-weight="bold" text-anchor="middle">
     <text x="165" y="115" fill="#c5221f">R</text>
     <text x="255" y="115" fill="#188038">G</text>
     <text x="165" y="205" fill="#188038">G</text>
-    <text x="345" y="205" fill="#1a73e8">B</text>
+    <text x="255" y="205" fill="#1a73e8">B</text>
   </g>
 
   <!-- RGGB 标注 -->
