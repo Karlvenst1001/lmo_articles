@@ -5,21 +5,21 @@
   <text x="150" y="28" font-size="12" font-weight="bold" fill="#1f2937">ISP 预算占用对比（单位：Mpix/s，360 为上限）</text>
 
   <!-- 360 上限虚线 -->
-  <line x1="503" y1="40" x2="503" y2="278" stroke="#c5221f" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="503" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c5221f">360 Mpix/s 上限（12M@30）</text>
+  <line x1="445" y1="40" x2="445" y2="278" stroke="#c5221f" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="445" y="298" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c5221f">360 Mpix/s 上限（12M@30）</text>
 
-  <!-- 条形：x0=150，0.98 px/Mpix，行高 46，条高 32 -->
+  <!-- 条形：x0=150，0.82 px/Mpix，行高 46，条高 32 -->
   <g stroke-width="1.5">
     <!-- 双目 1080p@30 = 124 -->
-    <rect x="150" y="52" width="122" height="32" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="150" y="52" width="102" height="32" fill="#e6f4ea" stroke="#188038"/>
     <!-- 4K@30 单路 = 249 -->
-    <rect x="150" y="98" width="244" height="32" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="150" y="98" width="204" height="32" fill="#e6f4ea" stroke="#188038"/>
     <!-- 12M@30 单路 = 360 -->
-    <rect x="150" y="144" width="353" height="32" fill="#fef7e0" stroke="#f9ab00"/>
+    <rect x="150" y="144" width="295" height="32" fill="#fef7e0" stroke="#f9ab00"/>
     <!-- 双目 6M@30 = 360 -->
-    <rect x="150" y="190" width="353" height="32" fill="#fef7e0" stroke="#f9ab00"/>
+    <rect x="150" y="190" width="295" height="32" fill="#fef7e0" stroke="#f9ab00"/>
     <!-- 两路 4K@30 = 498 -->
-    <rect x="150" y="236" width="488" height="32" fill="#fce8e6" stroke="#c5221f"/>
+    <rect x="150" y="236" width="408" height="32" fill="#fce8e6" stroke="#c5221f"/>
   </g>
 
   <!-- 左侧方案名 -->
@@ -31,12 +31,12 @@
     <text x="142" y="256">两路 4K@30</text>
   </g>
 
-  <!-- 条内/条右数值 -->
+  <!-- 条右数值（均在条形终点右侧，画布内） -->
   <g font-size="12" font-weight="bold">
-    <text x="280" y="72" fill="#188038">124 · 34%</text>
-    <text x="402" y="118" fill="#188038">249 · 69%</text>
-    <text x="425" y="164" fill="#b06000">360 · 100%</text>
-    <text x="425" y="210" fill="#b06000">360 · 100%</text>
-    <text x="646" y="256" text-anchor="end" fill="#c5221f">498 超限</text>
+    <text x="262" y="72" fill="#188038">124 · 34%</text>
+    <text x="364" y="118" fill="#188038">249 · 69%</text>
+    <text x="455" y="164" fill="#b06000">360 · 100%</text>
+    <text x="455" y="210" fill="#b06000">360 · 100%</text>
+    <text x="568" y="256" fill="#c5221f">498 · 超限</text>
   </g>
 </svg>
