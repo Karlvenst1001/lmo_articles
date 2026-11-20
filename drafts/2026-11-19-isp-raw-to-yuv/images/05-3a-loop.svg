@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="320" fill="#ffffff"/>
+  <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">3A 是贯穿全程的统计闭环，不是流水线里的一次性处理</text>
+
+  <rect x="14" y="38" width="652" height="22" rx="6" fill="#f1f3f4"/>
+  <text x="340" y="54" text-anchor="middle" font-size="11" fill="#5f6368">AE 管亮度 / AWB 管颜色 / AF 管清晰，三者共用同一套「统计 → 调参 → 再统计」回路</text>
+
+  <!-- 四个环节 -->
+  <g stroke-width="1.5">
+    <rect x="20"  y="84" width="132" height="74" rx="10" fill="#fdeceb" stroke="#c5221f"/>
+    <rect x="176" y="84" width="132" height="74" rx="10" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="332" y="84" width="132" height="74" rx="10" fill="#fef7e0" stroke="#f9ab00"/>
+    <rect x="488" y="84" width="132" height="74" rx="10" fill="#e6f4ea" stroke="#188038"/>
+  </g>
+  <g font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1f2937">
+    <text x="86"  y="110">① 画面采集</text>
+    <text x="242" y="110">② 硬件统计</text>
+    <text x="398" y="110">③ 算法调参</text>
+    <text x="554" y="110">④ 参数下发</text>
+  </g>
+  <g font-size="10.5" text-anchor="middle" fill="#5f6368">
+    <text x="86"  y="132">ISP 输出帧</text>
+    <text x="86"  y="148">RAW / YUV</text>
+    <text x="242" y="132">亮度直方图·色温</text>
+    <text x="242" y="148">对焦评价值</text>
+    <text x="398" y="132">AE / AWB / AF</text>
+    <text x="398" y="148">按统计调收敛</text>
+    <text x="554" y="132">曝光·增益</text>
+    <text x="554" y="148">白平衡·马达</text>
+  </g>
+
+  <!-- 环节间箭头 -->
+  <g stroke="#5f6368" stroke-width="2" fill="#5f6368">
+    <line x1="154" y1="121" x2="166" y2="121"/><polygon points="166,117 166,125 174,121"/>
+    <line x1="310" y1="121" x2="322" y2="121"/><polygon points="322,117 322,125 330,121"/>
+    <line x1="466" y1="121" x2="478" y2="121"/><polygon points="478,117 478,125 486,121"/>
+  </g>
+
+  <!-- iqfile 供给 ③ -->
+  <rect x="240" y="188" width="200" height="50" rx="10" fill="#fafafa" stroke="#9aa0a6" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="340" y="210" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">iqfile 参数 + SDK 收敛策略</text>
+  <text x="340" y="228" text-anchor="middle" font-size="10" fill="#9aa0a6">librkisp（以 SDK 实际版本为准）</text>
+  <line x1="398" y1="188" x2="398" y2="168" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polygon points="392,168 404,168 398,159" fill="#9aa0a6"/>
+
+  <!-- 回环 -->
+  <path d="M 554 160 L 554 268 L 86 268 L 86 164" fill="none" stroke="#5f6368" stroke-width="1.5"/>
+  <polygon points="80,168 92,168 86,159" fill="#5f6368"/>
+  <text x="340" y="288" text-anchor="middle" font-size="11" fill="#5f6368">每帧循环，直到统计收敛——所以它单独成级，指的是这套统计回路</text>
+
+  <text x="340" y="310" text-anchor="middle" font-size="11" fill="#5f6368">定焦模组没有可动镜头，AF 不启用，实际只跑 AE + AWB——这是正常配置，不是功能缺失。</text>
+</svg>

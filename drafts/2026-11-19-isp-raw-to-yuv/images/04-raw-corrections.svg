@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="340" fill="#ffffff"/>
+  <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">RAW 域处理：四项校正各对付一种缺陷</text>
+  <text x="340" y="44" text-anchor="middle" font-size="11" fill="#5f6368">此时仍在"单色世界"，每格左侧为校正前、右侧为校正后（示意）</text>
+
+  <!-- 卡片 A：黑电平 -->
+  <rect x="20" y="56" width="310" height="116" rx="10" fill="#fafafa" stroke="#9aa0a6" stroke-width="1.2"/>
+  <rect x="36" y="68" width="54" height="40" fill="#9aa0a6"/>
+  <text x="63" y="93" text-anchor="middle" font-size="11" fill="#ffffff">偏灰</text>
+  <line x1="96" y1="88" x2="116" y2="88" stroke="#5f6368" stroke-width="1.5"/>
+  <polygon points="116,84 116,92 122,88" fill="#5f6368"/>
+  <rect x="128" y="68" width="54" height="40" fill="#3c4043"/>
+  <text x="155" y="93" text-anchor="middle" font-size="11" fill="#ffffff">纯黑</text>
+  <text x="215" y="93" font-size="10.5" fill="#5f6368">扣掉电路底噪</text>
+  <text x="36" y="136" font-size="12" font-weight="bold" fill="#1f2937">① 黑电平扣除</text>
+  <text x="36" y="156" font-size="10.5" fill="#5f6368">像素 0 值并不真是 0，先扣底，暗部才不泛灰</text>
+
+  <!-- 卡片 B：坏点 -->
+  <rect x="350" y="56" width="310" height="116" rx="10" fill="#fafafa" stroke="#9aa0a6" stroke-width="1.2"/>
+  <rect x="366" y="68" width="54" height="40" fill="#e8f0fe"/>
+  <circle cx="393" cy="88" r="6" fill="#c5221f"/>
+  <line x1="426" y1="88" x2="446" y2="88" stroke="#5f6368" stroke-width="1.5"/>
+  <polygon points="446,84 446,92 452,88" fill="#5f6368"/>
+  <rect x="458" y="68" width="54" height="40" fill="#e8f0fe"/>
+  <text x="545" y="93" font-size="10.5" fill="#5f6368">用邻域值替换</text>
+  <text x="366" y="136" font-size="12" font-weight="bold" fill="#1f2937">② 坏点修复</text>
+  <text x="366" y="156" font-size="10.5" fill="#5f6368">个别像素因工艺缺陷恒定偏亮/偏暗</text>
+
+  <!-- 卡片 C：镜头阴影 -->
+  <rect x="20" y="180" width="310" height="116" rx="10" fill="#fafafa" stroke="#9aa0a6" stroke-width="1.2"/>
+  <rect x="36" y="192" width="54" height="40" fill="#e6f4ea"/>
+  <g fill="#5f6368" opacity="0.55">
+    <rect x="36" y="192" width="14" height="11"/>
+    <rect x="76" y="192" width="14" height="11"/>
+    <rect x="36" y="221" width="14" height="11"/>
+    <rect x="76" y="221" width="14" height="11"/>
+  </g>
+  <line x1="96" y1="212" x2="116" y2="212" stroke="#5f6368" stroke-width="1.5"/>
+  <polygon points="116,208 116,216 122,212" fill="#5f6368"/>
+  <rect x="128" y="192" width="54" height="40" fill="#e6f4ea"/>
+  <text x="215" y="217" font-size="10.5" fill="#5f6368">按标定表拉平</text>
+  <text x="36" y="260" font-size="12" font-weight="bold" fill="#1f2937">③ 镜头阴影校正</text>
+  <text x="36" y="280" font-size="10.5" fill="#5f6368">四角因镜头光学天然偏暗，与传感器无关</text>
+
+  <!-- 卡片 D：去马赛克 -->
+  <rect x="350" y="180" width="310" height="116" rx="10" fill="#fafafa" stroke="#9aa0a6" stroke-width="1.2"/>
+  <rect x="366" y="192" width="20" height="20" fill="#fce8e6"/>
+  <rect x="386" y="192" width="20" height="20" fill="#e6f4ea"/>
+  <rect x="366" y="212" width="20" height="20" fill="#e6f4ea"/>
+  <rect x="386" y="212" width="20" height="20" fill="#e8f0fe"/>
+  <line x1="412" y1="212" x2="432" y2="212" stroke="#5f6368" stroke-width="1.5"/>
+  <polygon points="432,208 432,216 438,212" fill="#5f6368"/>
+  <g>
+    <rect x="444" y="192" width="20" height="20" fill="#fafafa" stroke="#9aa0a6" stroke-width="0.8"/>
+    <rect x="448" y="194" width="4" height="16" fill="#c5221f"/>
+    <rect x="452" y="194" width="4" height="16" fill="#188038"/>
+    <rect x="456" y="194" width="4" height="16" fill="#1a73e8"/>
+    <rect x="464" y="192" width="20" height="20" fill="#fafafa" stroke="#9aa0a6" stroke-width="0.8"/>
+    <rect x="468" y="194" width="4" height="16" fill="#c5221f"/>
+    <rect x="472" y="194" width="4" height="16" fill="#188038"/>
+    <rect x="476" y="194" width="4" height="16" fill="#1a73e8"/>
+    <rect x="444" y="212" width="20" height="20" fill="#fafafa" stroke="#9aa0a6" stroke-width="0.8"/>
+    <rect x="448" y="214" width="4" height="16" fill="#c5221f"/>
+    <rect x="452" y="214" width="4" height="16" fill="#188038"/>
+    <rect x="456" y="214" width="4" height="16" fill="#1a73e8"/>
+    <rect x="464" y="212" width="20" height="20" fill="#fafafa" stroke="#9aa0a6" stroke-width="0.8"/>
+    <rect x="468" y="214" width="4" height="16" fill="#c5221f"/>
+    <rect x="472" y="214" width="4" height="16" fill="#188038"/>
+    <rect x="476" y="214" width="4" height="16" fill="#1a73e8"/>
+  </g>
+  <text x="500" y="217" font-size="10.5" fill="#5f6368">每像素 RGB 三分量</text>
+  <text x="366" y="260" font-size="12" font-weight="bold" fill="#1f2937">④ 去马赛克</text>
+  <text x="366" y="280" font-size="10.5" fill="#5f6368">按拜耳排布插值，RAW 在这一步才变成图像</text>
+
+  <text x="340" y="320" text-anchor="middle" font-size="11" fill="#5f6368">前三级修数据，最后一级重建成全彩——插值质量直接决定后面的细节观感。</text>
+</svg>
