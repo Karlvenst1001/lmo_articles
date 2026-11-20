@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="320" fill="#ffffff"/>
+  <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">三类摄像头的接入链路与延迟构成</text>
+
+  <!-- 左侧标签 -->
+  <g text-anchor="end">
+    <text x="106" y="78" font-size="12" font-weight="bold" fill="#188038">MIPI</text>
+    <text x="106" y="94" font-size="10" fill="#5f6368">直连 · 最低</text>
+    <text x="106" y="150" font-size="12" font-weight="bold" fill="#1a73e8">AHD</text>
+    <text x="106" y="166" font-size="10" fill="#5f6368">同轴 · 中</text>
+    <text x="106" y="222" font-size="12" font-weight="bold" fill="#c5221f">IP 网络</text>
+    <text x="106" y="238" font-size="10" fill="#5f6368">拉流 · 最高</text>
+  </g>
+
+  <!-- MIPI：三段，最短 -->
+  <g stroke="#ffffff" stroke-width="1.5">
+    <rect x="118" y="64" width="80" height="36" fill="#e6f4ea"/>
+    <rect x="198" y="64" width="80" height="36" fill="#e6f4ea"/>
+    <rect x="278" y="64" width="80" height="36" fill="#e6f4ea"/>
+  </g>
+  <rect x="118" y="64" width="240" height="36" fill="none" stroke="#188038" stroke-width="1.5"/>
+  <g font-size="10.5" text-anchor="middle" fill="#188038">
+    <text x="158" y="87">RAW 直进</text>
+    <text x="238" y="87">片上 ISP</text>
+    <text x="318" y="87">上屏</text>
+  </g>
+
+  <!-- AHD：四段，居中 -->
+  <g stroke="#ffffff" stroke-width="1.5">
+    <rect x="118" y="136" width="95" height="36" fill="#e8f0fe"/>
+    <rect x="213" y="136" width="95" height="36" fill="#e8f0fe"/>
+    <rect x="308" y="136" width="95" height="36" fill="#e8f0fe"/>
+    <rect x="403" y="136" width="95" height="36" fill="#e8f0fe"/>
+  </g>
+  <rect x="118" y="136" width="380" height="36" fill="none" stroke="#1a73e8" stroke-width="1.5"/>
+  <g font-size="10.5" text-anchor="middle" fill="#1a73e8">
+    <text x="165" y="159">相机 ISP</text>
+    <text x="260" y="159">同轴传输</text>
+    <text x="355" y="159">转换芯片</text>
+    <text x="450" y="159">解码处理</text>
+  </g>
+
+  <!-- IP 网络：四段，最长 -->
+  <g stroke="#ffffff" stroke-width="1.5">
+    <rect x="118" y="208" width="133" height="36" fill="#fdeceb"/>
+    <rect x="251" y="208" width="133" height="36" fill="#fdeceb"/>
+    <rect x="384" y="208" width="133" height="36" fill="#fdeceb"/>
+    <rect x="517" y="208" width="133" height="36" fill="#fdeceb"/>
+  </g>
+  <rect x="118" y="208" width="532" height="36" fill="none" stroke="#c5221f" stroke-width="1.5"/>
+  <g font-size="10.5" text-anchor="middle" fill="#c5221f">
+    <text x="184" y="231">相机端编码</text>
+    <text x="317" y="231">网络传输</text>
+    <text x="450" y="231">板端解码</text>
+    <text x="583" y="231">后处理</text>
+  </g>
+
+  <!-- 延迟递增轴 -->
+  <line x1="118" y1="258" x2="650" y2="258" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 3"/>
+  <polygon points="646,254 646,262 652,258" fill="#9aa0a6"/>
+  <text x="384" y="253" text-anchor="middle" font-size="10.5" fill="#9aa0a6">端到端延迟递增 →</text>
+
+  <text x="20" y="282" font-size="11" fill="#5f6368">延迟：MIPI（RAW 直进片上链路）最低，AHD（模拟传输 + 转换芯片）居中，IP 多出编码、网络、解码三环最高。</text>
+  <text x="20" y="302" font-size="11" fill="#5f6368">分段与条长均为示意，不代表实测毫秒数；接入方式、传输距离、画质调优差异见正文表1。</text>
+</svg>

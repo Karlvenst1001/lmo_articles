@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="300" fill="#ffffff"/>
+
+  <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">编解码完整流程：编码压缩（上），解码逆序重建（下）</text>
+
+  <text x="20" y="52" font-size="11.5" font-weight="bold" fill="#1a73e8">① 编码端 ENCODER（从左向右 →）</text>
+  <text x="20" y="176" font-size="11.5" font-weight="bold" fill="#188038">② 解码端 DECODER（逆序，从右向左 ←）</text>
+
+  <!-- 上行五框 -->
+  <g stroke-width="1.5">
+    <rect x="20"  y="62" width="108" height="42" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="148" y="62" width="108" height="42" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="276" y="62" width="108" height="42" rx="8" fill="#fdeceb" stroke="#c5221f"/>
+    <rect x="404" y="62" width="108" height="42" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+    <rect x="532" y="62" width="108" height="42" rx="8" fill="#fdeceb" stroke="#c5221f"/>
+  </g>
+  <g font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1f2937">
+    <text x="74"  y="80">原始 YUV 帧</text>
+    <text x="202" y="80">帧内 / 帧间预测</text>
+    <text x="330" y="80">变换 + 量化</text>
+    <text x="458" y="80">熵编码</text>
+    <text x="586" y="80">码流</text>
+  </g>
+  <g font-size="10" text-anchor="middle" fill="#5f6368">
+    <text x="74"  y="96">ISP 输出</text>
+    <text x="202" y="96">得到残差</text>
+    <text x="330" y="96">画质旋钮（有损）</text>
+    <text x="458" y="96">紧凑打包</text>
+    <text x="586" y="96">H.264 / H.265</text>
+  </g>
+
+  <!-- 上行箭头 -->
+  <g stroke="#5f6368" stroke-width="1.5" fill="#5f6368">
+    <line x1="130" y1="83" x2="141" y2="83"/><polygon points="141,79 141,87 147,83"/>
+    <line x1="258" y1="83" x2="269" y2="83"/><polygon points="269,79 269,87 275,83"/>
+    <line x1="386" y1="83" x2="397" y2="83"/><polygon points="397,79 397,87 403,83"/>
+    <line x1="514" y1="83" x2="525" y2="83"/><polygon points="525,79 525,87 531,83"/>
+  </g>
+
+  <!-- 中间：码流经存储 / 网络传给解码端 -->
+  <line x1="586" y1="106" x2="586" y2="180" stroke="#c5221f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="582,178 590,178 586,184" fill="#c5221f"/>
+  <text x="596" y="138" font-size="10.5" fill="#c5221f">存储 /</text>
+  <text x="596" y="152" font-size="10.5" fill="#c5221f">网络传输</text>
+
+  <!-- 下行五框 -->
+  <g stroke-width="1.5">
+    <rect x="20"  y="186" width="108" height="42" rx="8" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="148" y="186" width="108" height="42" rx="8" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="276" y="186" width="108" height="42" rx="8" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="404" y="186" width="108" height="42" rx="8" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="532" y="186" width="108" height="42" rx="8" fill="#fdeceb" stroke="#c5221f"/>
+  </g>
+  <g font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1f2937">
+    <text x="74"  y="204">重建帧 / 画面</text>
+    <text x="202" y="204">+ 参考帧重建</text>
+    <text x="330" y="204">反量化 + 反变换</text>
+    <text x="458" y="204">熵解码</text>
+    <text x="586" y="204">码流</text>
+  </g>
+  <g font-size="10" text-anchor="middle" fill="#5f6368">
+    <text x="74"  y="220">YUV 送显示</text>
+    <text x="202" y="220">P/B 需等参考帧</text>
+    <text x="330" y="220">还原残差</text>
+    <text x="458" y="220">还原系数</text>
+    <text x="586" y="220">解码输入</text>
+  </g>
+
+  <!-- 下行箭头（向左） -->
+  <g stroke="#5f6368" stroke-width="1.5" fill="#5f6368">
+    <line x1="530" y1="207" x2="519" y2="207"/><polygon points="519,203 519,211 513,207"/>
+    <line x1="402" y1="207" x2="391" y2="207"/><polygon points="391,203 391,211 385,207"/>
+    <line x1="274" y1="207" x2="263" y2="207"/><polygon points="263,203 263,211 257,207"/>
+    <line x1="146" y1="207" x2="135" y2="207"/><polygon points="135,203 135,211 129,207"/>
+  </g>
+
+  <text x="20" y="258" font-size="11" fill="#5f6368">有损只发生在量化一步：抹掉高频系数越多，体积越小、画质越差——码率控制调的就是这个旋钮。</text>
+  <text x="20" y="278" font-size="11" fill="#5f6368">解码按编码逆序走；P/B 帧要等参考帧先解出才能重建，参考链越长越后置，拖进度条卡顿即源于此。</text>
+</svg>

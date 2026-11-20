@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="290" fill="#ffffff"/>
+  <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">CBR 与 VBR：同样 4 Mbps，复杂画面为何变糊</text>
+
+  <!-- 坐标轴 -->
+  <g stroke="#9aa0a6" stroke-width="1">
+    <line x1="70" y1="54" x2="70" y2="200"/>
+    <line x1="70" y1="200" x2="652" y2="200"/>
+  </g>
+  <text x="34" y="60" font-size="11" fill="#5f6368">码率</text>
+  <text x="652" y="216" text-anchor="end" font-size="11" fill="#5f6368">时间 →</text>
+  <text x="64" y="144" text-anchor="end" font-size="10.5" fill="#9aa0a6">4 Mbps</text>
+
+  <!-- CBR 恒定线 -->
+  <line x1="70" y1="140" x2="652" y2="140" stroke="#1a73e8" stroke-width="2.5"/>
+  <text x="648" y="134" text-anchor="end" font-size="11" font-weight="bold" fill="#1a73e8">CBR：码率恒定 4 Mbps</text>
+
+  <!-- VBR 波动曲线 -->
+  <path d="M 70 162 Q 160 170 235 162 Q 300 150 330 92 Q 360 78 395 120 Q 440 168 480 162 Q 525 155 565 105 Q 600 82 630 140 Q 645 158 652 162" fill="none" stroke="#188038" stroke-width="2.5"/>
+  <text x="360" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#188038">VBR：随画面复杂度波动</text>
+
+  <!-- 批注 -->
+  <rect x="90" y="60" width="225" height="42" rx="8" fill="#fdeceb" stroke="#c5221f" stroke-width="1.2"/>
+  <text x="100" y="78" font-size="11" fill="#c5221f">CBR 封顶，复杂画面细节装不下</text>
+  <text x="100" y="94" font-size="11" fill="#c5221f">→ 量化自动加重 → 画面变糊</text>
+  <line x1="315" y1="98" x2="332" y2="136" stroke="#c5221f" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- 复杂度色带 -->
+  <rect x="70"  y="204" width="180" height="18" fill="#e6f4ea"/>
+  <rect x="250" y="204" width="180" height="18" fill="#fdeceb"/>
+  <rect x="430" y="204" width="90"  height="18" fill="#e6f4ea"/>
+  <rect x="520" y="204" width="132" height="18" fill="#fdeceb"/>
+  <g font-size="10" text-anchor="middle" fill="#5f6368">
+    <text x="160" y="217">简单画面</text>
+    <text x="340" y="217">复杂画面（树叶 / 水波 / 人群）</text>
+    <text x="475" y="217">简单</text>
+    <text x="586" y="217">复杂画面</text>
+  </g>
+
+  <text x="20" y="246" font-size="11" fill="#5f6368">CBR（蓝）：码率恒定、带宽稳定，复杂画面只能牺牲画质；VBR（绿）：复杂多给、简单少给，画质稳而码率波动。</text>
+  <text x="20" y="266" font-size="11" fill="#5f6368">选型：直播 / 固定带宽用 CBR，本地存储 / 追求画质用 VBR。曲线与色带均为示意，非实测数据。</text>
+</svg>
