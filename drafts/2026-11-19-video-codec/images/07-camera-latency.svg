@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
-  <rect width="680" height="320" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="340" fill="#ffffff"/>
   <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">三类摄像头的接入链路与延迟构成</text>
 
   <!-- 左侧标签 -->
@@ -58,8 +58,8 @@
   <!-- 延迟递增轴 -->
   <line x1="118" y1="258" x2="650" y2="258" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 3"/>
   <polygon points="646,254 646,262 652,258" fill="#9aa0a6"/>
-  <text x="384" y="253" text-anchor="middle" font-size="10.5" fill="#9aa0a6">端到端延迟递增 →</text>
+  <text x="384" y="274" text-anchor="middle" font-size="10.5" fill="#9aa0a6">端到端延迟递增 →</text>
 
-  <text x="20" y="282" font-size="11" fill="#5f6368">延迟：MIPI（RAW 直进片上链路）最低，AHD（模拟传输 + 转换芯片）居中，IP 多出编码、网络、解码三环最高。</text>
-  <text x="20" y="302" font-size="11" fill="#5f6368">分段与条长均为示意，不代表实测毫秒数；接入方式、传输距离、画质调优差异见正文表1。</text>
+  <text x="20" y="300" font-size="11" fill="#5f6368">延迟：MIPI（RAW 直进片上链路）最低，AHD（模拟传输 + 转换芯片）居中，IP 多出编码、网络、解码三环最高。</text>
+  <text x="20" y="320" font-size="11" fill="#5f6368">分段与条长均为示意，不代表实测毫秒数；接入方式、传输距离、画质调优差异见正文表1。</text>
 </svg>

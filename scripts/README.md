@@ -6,6 +6,7 @@
 | `render_index.py` | 扫描 `posts/` 重新生成 `INDEX.md` | `python scripts/render_index.py` |
 | `new_post.py` | 按模板新建文章目录（article.md + images/） | `python scripts/new_post.py <slug> <标题>` |
 | `logkit.sh` | 日志检索函数集：关键词定位 / 上下文 / 截段 / 启动阶段索引 | `source scripts/logkit.sh` |
+| `svg2png.py` | SVG→PNG 批量转换（调用本机 Chrome/Edge headless，2 倍图，中文字体无损） | `python scripts/svg2png.py <目录或 .svg ...>` |
 
 ## logkit.sh 使用说明
 
@@ -46,3 +47,22 @@ diff -u ok.log bad.log | less -R     # 4. 与正常基线对比
 - 串口抓的日志常含 NUL 字节，grep 会当二进制处理——**`lg`/`lgc`/`phase` 已内置 `-a` 自动兼容**；手写裸 grep 时需自己加：`grep -an "DDR" boot.log`
 - Windows 侧抓取是 CRLF 行尾，行尾匹配失败先转换：`tr -d '\r' < boot.log > boot-lf.log`
 - 关键词含正则元字符（`-123`、`[  OK  ]`）时用 `grep -F`，或改用不含元字符的词
+
+## svg2png.py 使用说明
+
+文章配图以 SVG 为可编辑源，社区博客上传需要 PNG。本脚本调用本机 Chrome/Edge 的 headless 模式渲染，中文按系统字体（微软雅黑）呈现，**无需安装 cairosvg / inkscape / ImageMagick**。
+
+```bash
+# 转换整个目录（默认 2 倍图，输出到同目录同名 .png）
+python scripts/svg2png.py drafts/2026-11-19-video-codec/images
+
+# 只转指定文件、改倍率、指定浏览器
+python scripts/svg2png.py a.svg b.svg --scale 1
+python scripts/svg2png.py images/ --chrome "C:/Program Files/Google/Chrome/Application/chrome.exe"
+```
+
+要点：
+
+- 输出与 SVG 同名（`01-bitrate.svg` → `01-bitrate.png`），SVG 保留为源文件
+- 按 SVG 的 `viewBox` 注入固定 `width`/`height` 再截图，输出尺寸 = viewBox × `--scale`（默认 2 倍，680 宽 → 1360 宽）
+- 文字遮挡、越界这类问题在 PNG 里比在编辑器里明显，转完建议逐张目视检查
