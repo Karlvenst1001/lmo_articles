@@ -1,12 +1,16 @@
 # 文章索引
 
 > 本文件由 `scripts/render_index.py` 自动生成，请勿手工编辑。
-> 最后更新：2026-11-10 14:32　｜　共 46 篇
+> 最后更新：2026-12-08 11:48　｜　共 50 篇
 
 ## 全部文章（按发布日期倒序）
 
 | 日期 | 标题 | ID | 机型 | 标签 | 浏览 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-19 | [从 YUV 到码流：RV1126B 视频编解码原理（下篇）](./posts/2026-11-19-video-codec/article.md) | 690 | EASY-EAI-Nano-TB | CAMERA、底层开发 | 21 |
+| 2026-11-19 | [从 RAW 到 YUV：RV1126B ISP 图像处理流水线解析（上篇）](./posts/2026-11-19-isp-raw-to-yuv/article.md) | 688 | EASY-EAI-Nano-TB | CAMERA、应用开发 | 18 |
+| 2026-11-11 | [板卡启动排障：串口日志定位卡死级](./posts/2026-11-10-rv1126b-boot-chain-2-troubleshoot/article.md) | 712 | EASY-EAI-Nano-TB | 文件系统、EMMC/SD-CARD/FLASH、UBOOT、底层开发 | 13 |
+| 2026-11-11 | [板卡启动链路：五级引导从 BootROM 到 Rootfs](./posts/2026-11-10-rv1126b-boot-chain-1-principle/article.md) | 711 | EASY-EAI-Nano-TB | 文件系统、EMMC/SD-CARD/FLASH、UBOOT、底层开发 | 10 |
 | 2026-11-07 | [嵌入式板端 U 盘自动挂载：桌面环境自动挂载完整优化实现](./posts/2026-11-07-usb-auto-mount-monster/article.md) | 670 | EASY-EAI-Monster | 硬件、文件系统、配置兼容、底层开发 | 14 |
 | 2026-10-24 | [深入解析Linux链接：软链接与硬链接的本质区别与实战指南](./posts/2026-10-24-linux-links-hard-soft/article.md) | 655 | EASY-EAI-Nano-TB | 文件系统、底层开发、应用开发 | 47 |
 | 2026-10-14 | [LRU 缓存进阶优化：面向嵌入式场景的低开销实现（三）](./posts/2026-10-14-lru-cache-series-3/article.md) | 648 | EASY-EAI-Nano-TB | 文件系统、算法、配置兼容、底层开发 | 20 |
@@ -58,18 +62,18 @@
 
 | 标签 | 篇数 |
 | --- | --- |
-| 文件系统 | 28 |
+| 文件系统 | 30 |
 | 配置兼容 | 15 |
+| 底层开发 | 12 |
 | 硬件 | 10 |
-| 底层开发 | 9 |
+| 应用开发 | 9 |
 | 驱动 | 9 |
-| 应用开发 | 8 |
+| EMMC/SD-CARD/FLASH | 6 |
+| CAMERA | 5 |
 | 算法 | 5 |
-| EMMC/SD-CARD/FLASH | 4 |
+| UBOOT | 3 |
 | 环境搭建 | 3 |
-| CAMERA | 3 |
 | ETHERNET | 2 |
-| UBOOT | 1 |
 | Qt | 1 |
 | GRAPHIC | 1 |
 | USB | 1 |
@@ -78,6 +82,6 @@
 
 | 机型 | 篇数 |
 | --- | --- |
-| EASY-EAI-Nano-TB | 38 |
+| EASY-EAI-Nano-TB | 42 |
 | EASY-EAI-Monster | 5 |
 | EASY-EAI-Orin-Nano | 3 |

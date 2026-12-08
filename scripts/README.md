@@ -54,7 +54,7 @@ diff -u ok.log bad.log | less -R     # 4. 与正常基线对比
 
 ```bash
 # 转换整个目录（默认 2 倍图，输出到同目录同名 .png）
-python scripts/svg2png.py drafts/2026-11-19-video-codec/images
+python scripts/svg2png.py posts/2026-11-19-video-codec/images
 
 # 只转指定文件、改倍率、指定浏览器
 python scripts/svg2png.py a.svg b.svg --scale 1
