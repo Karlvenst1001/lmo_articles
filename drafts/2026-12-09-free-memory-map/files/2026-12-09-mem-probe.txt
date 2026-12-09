@@ -1,0 +1,102 @@
+采集环境
+  采集机：Windows / Git Bash（SSH 客户端）
+  目标板：EASY-EAI-Nano-TB，kernel 6.1.141（aarch64），Ubuntu 24.04.5 LTS
+  登录：lmo@172.18.207.74
+  采集时间：2026-12-09 18:02（板卡 uptime 2 min，空闲）
+  采集方式：只读命令，脚本化 SSH 执行
+
+===== 1. uname / os-release =====
+Linux EASY-EAI-NANO-TB 6.1.141 #1 SMP Thu Dec  3 03:36:21 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+
+===== 2. /proc/meminfo 关键字段 =====
+MemTotal:        2037768 kB
+MemFree:         1770848 kB
+MemAvailable:    1934840 kB
+Buffers:            7664 kB
+Cached:           165256 kB
+Mlocked:               0 kB
+SwapTotal:        262140 kB
+SwapFree:         262140 kB
+AnonPages:         29820 kB
+Shmem:              1436 kB
+Slab:              41720 kB
+SReclaimable:      17700 kB
+SUnreclaim:        24020 kB
+KernelStack:        3168 kB
+PageTables:         2052 kB
+CmaTotal:          49152 kB
+CmaFree:           49072 kB
+
+===== 3. free -h =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       100Mi       1.7Gi       1.4Mi       186Mi       1.8Gi
+Swap:          255Mi          0B       255Mi
+
+===== 4. free -m =====
+               total        used        free      shared  buff/cache   available
+Mem:            1990         101        1728           1         186        1889
+Swap:            255           0         255
+
+===== 5. dmesg 中 CMA / 内存行 =====
+[    0.991440] cma: Reserved 16 MiB at 0x00000000be800000
+[    0.992485] cma: Reserved 32 MiB at 0x00000000b9c00000
+[    1.038114] Memory: 1978556K/2095104K available (9408K kernel code, 1434K rwdata, 3620K rodata, 1664K init, 450K bss, 67396K reserved, 49152K cma-reserved)
+[    1.633470] rkcifhw 21d10000.rkcif: No reserved memory region assign to CIF
+[    4.809492] kmpp_dmaheap: find heap rk-dma-heap-cma
+
+===== 6. reserved-memory 设备树节点（/proc/device-tree）=====
+#address-cells
+drm-logo@0
+name
+ranges
+#size-cells
+--- drm-logo@0 ---
+  reg: 3185573888 1556480   (= 0xBDE00000, 1.48 MiB；由 uboot 填充)
+
+===== 7. /proc/iomem（root）=====
+40200000-bfffffff : System RAM          <- 全量 2046 MiB
+  40ed0000-4106ffff : reserved          <- 1.62 MiB
+  48300000-48314fff : reserved          <- 0.08 MiB
+  4a200000-4aa33fff : reserved          <- 8.20 MiB
+  b9c00000-bbbfffff : reserved          <- 32.00 MiB  (CMA, rk-dma-heap-cma)
+  bbe00000-bdf7bfff : reserved          <- 33.48 MiB  (uboot 显示缓冲等)
+  be800000-bf7fffff : reserved          <- 16.00 MiB  (CMA, 内核默认)
+  bf830000-bfb30fff : reserved          <- 3.00 MiB
+  bfb31000-bfb7cfff : reserved          <- 0.30 MiB
+  bfb7f000-bfb7ffff : reserved
+  bfb80000-bfb80fff : reserved
+  bfb81000-bfb91fff : reserved
+  bfb92000-bfb92fff : reserved
+  bfb93000-bfffffff : reserved          <- 4.43 MiB
+
+  reserved 合计 99.20 MiB
+  其中 CMA 两段 48.00 MiB
+  非 CMA reserved 51.20 MiB
+
+===== 8. zoneinfo（Normal zone）=====
+Node 0, zone   Normal
+        min      1423
+        low      1929
+        high     2435
+        present  523776    <- x4K = 2046 MiB
+        managed  509442    <- x4K = 1990 MiB (= MemTotal)
+
+===== 9. 对账 =====
+物理 DRAM           2046.00 MiB  (System RAM 段)
+MemTotal            1990.00 MiB  (2037768 kB)
+差额                  55.99 MiB  (no-map 保留 + 内核自身)
+boot 时 available    1932.18 MiB  (1978556K)
+boot 时 reserved       65.82 MiB  (67396K，含 cma 48 MiB)
+CmaTotal / CmaFree   48.00 / 47.92 MiB  (空闲 99.8%)
+
+===== 10. 块设备（read 篇铺垫）=====
+mmcblk0      179:0    0 58.2G  0 disk
+├─mmcblk0p1  179:1    0    4M  0 part
+├─mmcblk0p2  179:2    0    4M  0 part
+├─mmcblk0p3  179:3    0  128M  0 part
+├─mmcblk0p4  179:4    0  128M  0 part
+└─mmcblk0p5  179:5    0   58G  0 part /
+zram0        254:0    0  256M  0 disk [SWAP]

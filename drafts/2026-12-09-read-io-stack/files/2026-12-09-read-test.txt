@@ -1,0 +1,75 @@
+采集环境
+  采集机：Windows / Git Bash（SSH 客户端）
+  目标板：EASY-EAI-Nano-TB，kernel 6.1.141（aarch64），Ubuntu 24.04.5 LTS
+  登录：lmo@172.18.207.74
+  采集时间：2026-12-09 18:0x
+  测试文件：/home/lmo/iotest.bin，200 MiB（dd bs=1M count=200），测完删除
+  块设备：/dev/mmcblk0（eMMC），根分区 mmcblk0p5
+
+命令序列（TARGET）：
+  dd if=/dev/zero of=$F bs=1M count=200; sync
+  sync; echo 3 > /proc/sys/vm/drop_caches      # 改变现场：丢弃干净页
+  cat $F > /dev/null                            # 第 1 次（冷）
+  cat $F > /dev/null                            # 第 2 次（热）
+  sync; echo 3 > /proc/sys/vm/drop_caches
+  cat $F > /dev/null                            # 第 3 次（重新变冷）
+  每次前后读 /sys/block/mmcblk0/stat，取第 1 列（读完成）第 3 列（读扇区）
+
+===== A. 环境 =====
+6.1.141
+/dev/mmcblk0p5   58G  1.8G   53G   4% /
+
+===== B. 造 200MB 文件 =====
+209715200 bytes (210 MB, 200 MiB) copied, 0.610637 s, 343 MB/s
+
+===== C. 清缓存后 =====
+MemFree:         1898052 kB
+MemAvailable:    1935720 kB
+Cached:            48780 kB
+CmaFree:           49072 kB
+
+===== D. 第 1 次读（冷缓存）=====
+  stat前: 读完成=5092 读扇区=496329 读tick=4468
+  耗时: 1270 ms
+  stat后: 读完成=5902 读扇区=906361 读tick=6803
+MemFree:         1694184 kB
+MemAvailable:    1937616 kB
+Cached:           254076 kB
+CmaFree:           49072 kB
+  -> 读完成 +810，读扇区 +410032（x512B = 200.21 MiB，正好等于文件大小）
+  -> Cached +205296 kB（约 200 MiB 进入页缓存）
+
+===== E. 第 2 次读（热缓存）=====
+  stat前: 读完成=5902 读扇区=906361 读tick=6803
+  耗时: 98 ms
+  stat后: 读完成=5902 读扇区=906361 读tick=6803
+MemFree:         1693680 kB
+MemAvailable:    1937140 kB
+Cached:           254192 kB
+CmaFree:           49072 kB
+  -> 读完成 +0，读扇区 +0：一个扇区都没读，全走页缓存（短路）
+  -> 耗时 1270ms -> 98ms，约 13 倍
+
+===== F. 清缓存后再读（重新变冷）=====
+  stat前: 读完成=6054 读扇区=915441 读tick=6893
+  耗时: 1272 ms
+  stat后: 读完成=6868 读扇区=1325713 读tick=9233
+  -> 读完成 +814，读扇区 +410272（= 200.33 MiB）
+  -> 缓存被刷掉后，首读重新变慢，与第 1 次一致
+
+===== G. free -m =====
+               total        used        free      shared  buff/cache   available
+Mem:            1990          96        1655           1         262        1893
+Swap:            255           0         255
+
+===== H. /proc/buddyinfo =====
+Node 0, zone   Normal    378    395    247    141     66     22     14      9      5      3    404
+
+===== I. 清理 =====
+rm -f /home/lmo/iotest.bin  -> 已删除
+
+结论
+  1. 冷读 1270 ms / 200 MiB ≈ 157 MB/s，接近 eMMC 读带宽。
+  2. 热读 98 ms ≈ 2.04 GB/s，块设备计数零增长 —— 页缓存短路的直接证据。
+  3. 410032 扇区 / 810 次 I/O ≈ 506 扇区（253 KB）/次，远大于块大小，
+     是预读 + 块层合并的结果。

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="300" fill="#ffffff"/>
+
+  <text x="24" y="30" font-size="15" font-weight="bold" fill="#202124">内存地图：1990 MiB 里的四块（EASY-EAI-Nano-TB 实测）</text>
+
+  <!-- 刻度总长虚线 = MemTotal -->
+  <line x1="128" y1="52" x2="528" y2="52" stroke="#dadce0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="532" y="56" font-size="10.5" fill="#9aa0a6">MemTotal 1990 MiB</text>
+
+  <!-- used -->
+  <text x="118" y="86" text-anchor="end" font-size="12" font-weight="bold" fill="#c5221f">used</text>
+  <rect x="128" y="72" width="19" height="20" rx="3" fill="#c5221f"/>
+  <text x="155" y="87" font-size="11" fill="#5f6368">96 MiB · 进程真在用，不能挪</text>
+
+  <!-- buff/cache -->
+  <text x="118" y="126" text-anchor="end" font-size="12" font-weight="bold" fill="#b06000">buff/cache</text>
+  <rect x="128" y="112" width="53" height="20" rx="3" fill="#f9ab00"/>
+  <text x="189" y="127" font-size="11" fill="#5f6368">262 MiB · 借给文件缓存，可回收</text>
+
+  <!-- free -->
+  <text x="118" y="166" text-anchor="end" font-size="12" font-weight="bold" fill="#188038">free</text>
+  <rect x="128" y="152" width="333" height="20" rx="3" fill="#ceead6" stroke="#188038" stroke-width="0.8"/>
+  <text x="469" y="167" font-size="11" fill="#5f6368">1655 MiB · 还没人碰</text>
+
+  <!-- CMA：虚线框，强调含在 free 内 -->
+  <rect x="284" y="196" width="172" height="30" rx="4" fill="#e6f4ea" stroke="#188038" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="370" y="215" text-anchor="middle" font-size="10.5" fill="#188038">CMA 48 MiB（含在 free 内）</text>
+  <line x1="370" y1="196" x2="370" y2="172" stroke="#188038" stroke-width="0.9" stroke-dasharray="3 2"/>
+
+  <!-- 注释 -->
+  <line x1="24" y1="244" x2="656" y2="244" stroke="#e8eaed" stroke-width="1"/>
+  <text x="24" y="264" font-size="10.5" fill="#5f6368">used + buff/cache + free = MemTotal 1990 MiB（物理 2046 MiB，差的 56 MiB 是保留区与内核）。</text>
+  <text x="24" y="282" font-size="10.5" fill="#5f6368">CMA 空闲时混在 free 里，被 ISP/NPU/VPU 占用时才从 free 消失——所以看 free 看不出它。</text>
+</svg>

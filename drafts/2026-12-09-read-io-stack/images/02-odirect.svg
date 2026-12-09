@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="360" fill="#ffffff"/>
+
+  <text x="24" y="30" font-size="15" font-weight="bold" fill="#202124">默认 read() 与 O_DIRECT：缓存的两种取舍</text>
+
+  <!-- 列标题 -->
+  <text x="165" y="56" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a73e8">默认 read()（经页缓存）</text>
+  <text x="515" y="56" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b06000">read(..., O_DIRECT)（绕过页缓存）</text>
+
+  <!-- ===== 左列 ===== -->
+  <rect x="40" y="70" width="250" height="40" rx="5" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1"/>
+  <text x="165" y="95" text-anchor="middle" font-size="11.5" fill="#1a73e8">应用 read()</text>
+
+  <rect x="40" y="134" width="250" height="40" rx="5" fill="#fef7e0" stroke="#b06000" stroke-width="1.2"/>
+  <text x="165" y="159" text-anchor="middle" font-size="11.5" fill="#b06000">页缓存</text>
+
+  <rect x="40" y="198" width="250" height="40" rx="5" fill="#f1f3f4" stroke="#5f6368" stroke-width="1"/>
+  <text x="165" y="223" text-anchor="middle" font-size="11.5" fill="#202124">块层</text>
+
+  <rect x="40" y="262" width="250" height="40" rx="5" fill="#ceead6" stroke="#188038" stroke-width="1"/>
+  <text x="165" y="287" text-anchor="middle" font-size="11.5" fill="#188038">eMMC</text>
+
+  <line x1="165" y1="110" x2="165" y2="134" stroke="#5f6368" stroke-width="1.2"/>
+  <polygon points="165,134 161,126 169,126" fill="#5f6368"/>
+  <line x1="165" y1="174" x2="165" y2="198" stroke="#5f6368" stroke-width="1.2"/>
+  <polygon points="165,198 161,190 169,190" fill="#5f6368"/>
+  <line x1="165" y1="238" x2="165" y2="262" stroke="#5f6368" stroke-width="1.2"/>
+  <polygon points="165,262 161,254 169,254" fill="#5f6368"/>
+
+  <!-- ===== 右列 ===== -->
+  <rect x="390" y="70" width="250" height="40" rx="5" fill="#fef7e0" stroke="#b06000" stroke-width="1"/>
+  <text x="515" y="95" text-anchor="middle" font-size="11.5" fill="#b06000">应用 read(..., O_DIRECT)</text>
+
+  <rect x="390" y="134" width="250" height="40" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="515" y="159" text-anchor="middle" font-size="11.5" fill="#9aa0a6">页缓存（被跳过）</text>
+
+  <rect x="390" y="198" width="250" height="40" rx="5" fill="#f1f3f4" stroke="#5f6368" stroke-width="1"/>
+  <text x="515" y="223" text-anchor="middle" font-size="11.5" fill="#202124">块层</text>
+
+  <rect x="390" y="262" width="250" height="40" rx="5" fill="#ceead6" stroke="#188038" stroke-width="1"/>
+  <text x="515" y="287" text-anchor="middle" font-size="11.5" fill="#188038">eMMC</text>
+
+  <!-- 右侧旁路：应用直接到块层 -->
+  <path d="M640,90 L664,90 L664,218 L640,218" fill="none" stroke="#b06000" stroke-width="1.8"/>
+  <polygon points="640,218 650,213 650,223" fill="#b06000"/>
+
+  <line x1="515" y1="238" x2="515" y2="262" stroke="#5f6368" stroke-width="1.2"/>
+  <polygon points="515,262 511,254 519,254" fill="#5f6368"/>
+
+  <!-- 取舍说明 -->
+  <line x1="24" y1="322" x2="656" y2="322" stroke="#e8eaed" stroke-width="1"/>
+  <text x="165" y="344" text-anchor="middle" font-size="10.5" fill="#5f6368">复读快，但占内存、会挤掉热数据</text>
+  <text x="515" y="344" text-anchor="middle" font-size="10.5" fill="#5f6368">不占缓存、不污染，但每次真读盘</text>
+</svg>

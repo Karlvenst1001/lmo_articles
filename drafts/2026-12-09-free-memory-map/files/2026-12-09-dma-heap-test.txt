@@ -1,0 +1,40 @@
+验证目的：确认"用户态 dma-heap 分配大块缓冲是否消耗 CMA"。
+采集环境：TARGET 板卡 EASY-EAI-Nano-TB（kernel 6.1.141），测试程序见下。
+
+程序（dma_heap_alloc.c，编译：gcc -O2 -o dma_heap_alloc dma_heap_alloc.c）
+  通过 /dev/dma_heap/system 的 DMA_HEAP_IOCTL_ALLOC 分配，mmap 后 memset 触碰页面，
+  每分配一块打印一次 MemFree / MemAvailable / CmaFree。
+
+运行：
+  $ ./dma_heap_alloc /dev/dma_heap/system 8 8
+
+输出：
+heap=/dev/dma_heap/system  block=8MB  count=8
+  [before    ] MemFree:         1715444 kB | MemAvailable:    1934740 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #1 ok  fd=4  len=8192KB
+  [after     ] MemFree:         1707256 kB | MemAvailable:    1926552 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #2 ok  fd=5  len=8192KB
+  [after     ] MemFree:         1699064 kB | MemAvailable:    1918360 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #3 ok  fd=6  len=8192KB
+  [after     ] MemFree:         1690620 kB | MemAvailable:    1909916 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #4 ok  fd=7  len=8192KB
+  [after     ] MemFree:         1682676 kB | MemAvailable:    1901972 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #5 ok  fd=8  len=8192KB
+  [after     ] MemFree:         1674488 kB | MemAvailable:    1893784 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #6 ok  fd=9  len=8192KB
+  [after     ] MemFree:         1666296 kB | MemAvailable:    1885592 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #7 ok  fd=10  len=8192KB
+  [after     ] MemFree:         1658104 kB | MemAvailable:    1877400 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+alloc #8 ok  fd=11  len=8192KB
+  [after     ] MemFree:         1649912 kB | MemAvailable:    1869208 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+== holding 8 blocks, 共约 64 MB ==
+  [holding   ] MemFree:         1649912 kB | MemAvailable:    1869208 kB | CmaTotal:          49152 kB | CmaFree:           49072 kB |
+(退出即释放)
+
+结论：8×8MB = 64 MiB 分配成功，MemFree 逐块下降约 8 MB，
+      CmaFree 全程保持 49072 kB 不变 —— /dev/dma_heap/system 走普通页，不消耗 CMA。
+
+对照实验（NPU）：跑 rknn_common_test + mobilenet_v1.rknn（224x224）前后，
+      CmaFree 同样保持 49072 kB 不变（推理仅占用约 12 MB 系统内存）。
+      结论：小模型推理不消耗 CMA；真正吃 CMA 的是走 rk-dma-heap-cma 的
+      MPP 编码 / ISP 大块连续 DMA（dmesg: kmpp_dmaheap: find heap rk-dma-heap-cma）。

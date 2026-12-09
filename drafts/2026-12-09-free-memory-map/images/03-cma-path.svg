@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="680" height="360" fill="#ffffff"/>
+
+  <text x="24" y="30" font-size="15" font-weight="bold" fill="#202124">CMA 从哪来、给谁用：48 MiB 的两条路径</text>
+
+  <!-- 左：启动预留 -->
+  <rect x="24" y="92" width="176" height="112" rx="6" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="40" y="118" font-size="12" font-weight="bold" fill="#202124">启动早期 memblock 预留</text>
+  <text x="40" y="140" font-size="10.5" fill="#5f6368">随后还回伙伴系统，</text>
+  <text x="40" y="156" font-size="10.5" fill="#5f6368">计入 MemTotal</text>
+  <text x="40" y="180" font-size="10" fill="#9aa0a6">dmesg | grep -i cma</text>
+  <text x="40" y="194" font-size="10" fill="#9aa0a6">可看到两行 Reserved</text>
+
+  <!-- 上支：内核 CMA 16M -->
+  <rect x="248" y="64" width="196" height="86" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.2"/>
+  <text x="264" y="88" font-size="12" font-weight="bold" fill="#1a73e8">内核默认 CMA · 16 MiB</text>
+  <text x="264" y="110" font-size="10.5" fill="#3c4043">CONFIG_CMA_SIZE_MBYTES=16</text>
+  <text x="264" y="128" font-size="10" fill="#9aa0a6">0xbe800000 起</text>
+
+  <!-- 下支：rk-dma-heap 32M -->
+  <rect x="248" y="196" width="196" height="86" rx="6" fill="#fef7e0" stroke="#b06000" stroke-width="1.2"/>
+  <text x="264" y="220" font-size="12" font-weight="bold" fill="#b06000">rk-dma-heap-cma · 32 MiB</text>
+  <text x="264" y="242" font-size="10.5" fill="#3c4043">rk-dma-cma.c 默认 SZ_32M</text>
+  <text x="264" y="260" font-size="10" fill="#9aa0a6">0xb9c00000 起</text>
+
+  <!-- 右：消费者 -->
+  <rect x="492" y="64" width="164" height="86" rx="6" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="504" y="88" font-size="10.5" font-weight="bold" fill="#202124">传统 dma_alloc_coherent</text>
+  <text x="506" y="110" font-size="10.5" fill="#5f6368">V4L2 / ISP 小 buffer</text>
+  <text x="506" y="128" font-size="10" fill="#9aa0a6">大块连续 DMA</text>
+
+  <rect x="492" y="196" width="164" height="86" rx="6" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="506" y="220" font-size="11.5" font-weight="bold" fill="#202124">kmpp / rknpu</text>
+  <text x="506" y="242" font-size="10.5" fill="#5f6368">MPP 编码 / NPU 推理</text>
+  <text x="506" y="260" font-size="10" fill="#9aa0a6">经 rk-dma-heap-cma</text>
+
+  <!-- 箭头 -->
+  <path d="M200,120 C224,120 224,107 248,107" fill="none" stroke="#9aa0a6" stroke-width="1.2"/>
+  <polygon points="248,107 240,103 240,111" fill="#9aa0a6"/>
+  <path d="M200,176 C224,176 224,239 248,239" fill="none" stroke="#9aa0a6" stroke-width="1.2"/>
+  <polygon points="248,239 240,235 240,243" fill="#9aa0a6"/>
+  <line x1="444" y1="107" x2="492" y2="107" stroke="#9aa0a6" stroke-width="1.2"/>
+  <polygon points="492,107 484,103 484,111" fill="#9aa0a6"/>
+  <line x1="444" y1="239" x2="492" y2="239" stroke="#9aa0a6" stroke-width="1.2"/>
+  <polygon points="492,239 484,235 484,243" fill="#9aa0a6"/>
+
+  <!-- 合计 -->
+  <rect x="24" y="304" width="632" height="30" rx="5" fill="#e6f4ea" stroke="#188038" stroke-width="1"/>
+  <text x="340" y="324" text-anchor="middle" font-size="11.5" fill="#188038">CmaTotal = 16 + 32 = 48 MiB　｜　实测 CmaFree 49072 kB ≈ 空闲 99.8%</text>
+
+  <text x="24" y="352" font-size="10.5" fill="#9aa0a6">注：图中地址与大小为 TARGET 实测；CmaFree 随负载变化，不在此图标出。</text>
+</svg>
