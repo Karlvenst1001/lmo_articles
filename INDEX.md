@@ -1,12 +1,14 @@
 # 文章索引
 
 > 本文件由 `scripts/render_index.py` 自动生成，请勿手工编辑。
-> 最后更新：2026-12-08 11:48　｜　共 50 篇
+> 最后更新：2026-12-16 09:41　｜　共 52 篇
 
 ## 全部文章（按发布日期倒序）
 
 | 日期 | 标题 | ID | 机型 | 标签 | 浏览 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | [从 read() 到 eMMC：Linux 块 I/O 栈与页缓存机制解析（下篇）](./posts/2026-12-15-read-io-stack/article.md) | 736 | EASY-EAI-Nano-TB | 硬件、文件系统、EMMC/SD-CARD/FLASH | 3 |
+| 2026-12-14 | [从 free 到 CMA：嵌入式 Linux 内存机制解析（上篇）](./posts/2026-12-14-free-memory-map/article.md) | 732 | EASY-EAI-Nano-TB | 文件系统、SYSTEM | 6 |
 | 2026-11-19 | [从 YUV 到码流：RV1126B 视频编解码原理（下篇）](./posts/2026-11-19-video-codec/article.md) | 690 | EASY-EAI-Nano-TB | CAMERA、底层开发 | 21 |
 | 2026-11-19 | [从 RAW 到 YUV：RV1126B ISP 图像处理流水线解析（上篇）](./posts/2026-11-19-isp-raw-to-yuv/article.md) | 688 | EASY-EAI-Nano-TB | CAMERA、应用开发 | 18 |
 | 2026-11-11 | [板卡启动排障：串口日志定位卡死级](./posts/2026-11-10-rv1126b-boot-chain-2-troubleshoot/article.md) | 712 | EASY-EAI-Nano-TB | 文件系统、EMMC/SD-CARD/FLASH、UBOOT、底层开发 | 13 |
@@ -62,18 +64,19 @@
 
 | 标签 | 篇数 |
 | --- | --- |
-| 文件系统 | 30 |
+| 文件系统 | 32 |
 | 配置兼容 | 15 |
 | 底层开发 | 12 |
-| 硬件 | 10 |
+| 硬件 | 11 |
 | 应用开发 | 9 |
 | 驱动 | 9 |
-| EMMC/SD-CARD/FLASH | 6 |
+| EMMC/SD-CARD/FLASH | 7 |
 | CAMERA | 5 |
 | 算法 | 5 |
 | UBOOT | 3 |
 | 环境搭建 | 3 |
 | ETHERNET | 2 |
+| SYSTEM | 1 |
 | Qt | 1 |
 | GRAPHIC | 1 |
 | USB | 1 |
@@ -82,6 +85,6 @@
 
 | 机型 | 篇数 |
 | --- | --- |
-| EASY-EAI-Nano-TB | 42 |
+| EASY-EAI-Nano-TB | 44 |
 | EASY-EAI-Monster | 5 |
 | EASY-EAI-Orin-Nano | 3 |

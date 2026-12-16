@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
   <rect width="680" height="400" fill="#ffffff"/>
 
-  <text x="24" y="30" font-size="15" font-weight="bold" fill="#202124">一次 read() 的六层路径：命中页缓存就短路返回</text>
+  <text x="24" y="30" font-size="15" font-weight="bold" fill="#202124">一次 read() 的六层路径：命中页缓存直接返回</text>
 
   <!-- 应用（用户态） -->
   <rect x="170" y="48" width="300" height="44" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.2"/>
@@ -43,14 +43,14 @@
   <line x1="320" y1="318" x2="320" y2="330" stroke="#5f6368" stroke-width="1.2"/>
   <polygon points="320,330 316,322 324,322" fill="#5f6368"/>
 
-  <!-- 短路：页缓存命中直接返回应用 -->
+  <!-- 命中：页缓存直接返回应用（fast path） -->
   <path d="M470,194 L556,194 L556,70 L470,70" fill="none" stroke="#c5221f" stroke-width="2"/>
   <polygon points="470,70 480,65 480,75" fill="#c5221f"/>
-  <text x="578" y="126" font-size="10.5" fill="#c5221f" transform="rotate(90 578 126)">命中即短路，直接返回应用</text>
+  <text x="578" y="126" font-size="10.5" fill="#c5221f" transform="rotate(90 578 126)">命中：直接返回应用（fast path）</text>
 
-  <!-- 未命中标注 -->
-  <text x="24" y="236" font-size="10.5" fill="#5f6368">未命中：</text>
-  <text x="24" y="252" font-size="10.5" fill="#5f6368">才往下走</text>
+  <!-- 缺失标注 -->
+  <text x="24" y="236" font-size="10.5" fill="#5f6368">缺失：</text>
+  <text x="24" y="252" font-size="10.5" fill="#5f6368">逐层下行并回填</text>
 
   <line x1="24" y1="380" x2="656" y2="380" stroke="#e8eaed" stroke-width="1"/>
   <text x="24" y="396" font-size="10" fill="#9aa0a6">示意：命中页缓存时，块层及以下完全不参与——这就是"多数 read 不碰盘"。</text>

@@ -84,6 +84,8 @@ SLUGS = {
     646: "lru-cache-series-2",
     648: "lru-cache-series-3",
     655: "linux-links-hard-soft",
+    732: "free-memory-map",
+    736: "read-io-stack",
 }
 
 
